@@ -1,0 +1,107 @@
+[
+  {
+    "id": "pmkisan-gov-in",
+    "name": "PM-KISAN",
+    "url": "https://pmkisan.gov.in/"
+  },
+  {
+    "id": "pmjay-gov-in",
+    "name": "Ayushman Bharat (PM-JAY)",
+    "url": "https://pmjay.gov.in/"
+  },
+  {
+    "id": "pmuy-gov-in",
+    "name": "PM Ujjwala Yojana",
+    "url": "https://www.pmuy.gov.in/"
+  },
+  {
+    "id": "pmaymis-gov-in",
+    "name": "PM Awas Yojana",
+    "url": "https://pmaymis.gov.in/"
+  },
+  {
+    "id": "jansuraksha-gov-in",
+    "name": "Atal Pension Yojana / PM Suraksha Bima Yojana / PM Jeevan Jyoti Bima Yojana",
+    "url": "https://www.jansuraksha.gov.in/"
+  },
+  {
+    "id": "scholarships-gov-in",
+    "name": "National Scholarship Portal",
+    "url": "https://scholarships.gov.in/"
+  },
+  {
+    "id": "pmvishwakarma-gov-in",
+    "name": "PM Vishwakarma",
+    "url": "https://pmvishwakarma.gov.in/"
+  },
+  {
+    "id": "pmsvanidhi-mohua-gov-in",
+    "name": "PM SVANidhi",
+    "url": "https://pmsvanidhi.mohua.gov.in/"
+  },
+  {
+    "id": "mudra-org-in",
+    "name": "MUDRA Loans",
+    "url": "https://www.mudra.org.in/"
+  },
+  {
+    "id": "nrega-nic-in",
+    "name": "MGNREGA",
+    "url": "https://nrega.nic.in/"
+  },
+  {
+    "id": "nsap-nic-in",
+    "name": "NSAP Old-Age Pension",
+    "url": "https://nsap.nic.in/"
+  },
+  {
+    "id": "skillindiadigital-gov-in",
+    "name": "Skill India Digital",
+    "url": "https://www.skillindiadigital.gov.in/"
+  },
+  {
+    "id": "kmut-tn-gov-in",
+    "name": "Kalaignar Magalir Urimai Thogai",
+    "url": "https://kmut.tn.gov.in/"
+  },
+  {
+    "id": "myscheme-gov-in-schemes-cmchis",
+    "name": "CM's Comprehensive Health Insurance (CMCHIS)",
+    "url": "https://myscheme.gov.in/schemes/cmchis"
+  },
+  {
+    "id": "naanmudhalvan-tn-gov-in",
+    "name": "Naan Mudhalvan",
+    "url": "https://www.naanmudhalvan.tn.gov.in/"
+  },
+  {
+    "id": "umis-tn-gov-in",
+    "name": "Post-Matric Scholarship for BC / MBC / minority students",
+    "url": "https://umis.tn.gov.in/"
+  },
+  {
+    "id": "bcmbcmw-tn-gov-in",
+    "name": "Free education for BC / MBC / DNC students",
+    "url": "https://www.bcmbcmw.tn.gov.in/"
+  },
+  {
+    "id": "dte-tn-gov-in-reservation-scheme",
+    "name": "7.5% reservation for government school students",
+    "url": "https://dte.tn.gov.in/reservation-scheme"
+  },
+  {
+    "id": "tndce-tn-gov-in-home-scholarship",
+    "name": "EVR Nagammai Scholarship / Tamil Nadu - scholarship portal",
+    "url": "https://tndce.tn.gov.in/Home/scholarship"
+  },
+  {
+    "id": "vidyadhan-org",
+    "name": "Vidyadhan Tamil Nadu (private foundation)",
+    "url": "https://www.vidyadhan.org/"
+  },
+  {
+    "id": "dbt-tn-gov-in-statedbtportal-scheme-schemelist",
+    "name": "Tamil Nadu - all schemes list (DBT portal)",
+    "url": "https://dbt.tn.gov.in/statedbtportal/scheme/schemelist"
+  }
+]
