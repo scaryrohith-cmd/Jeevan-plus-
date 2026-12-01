@@ -1,0 +1,313 @@
+{
+ "updated": "14 Nov 2026",
+ "updated_iso": "2026-11-14",
+ "central": [
+  {
+   "n": "PM-KISAN",
+   "d": "Income support of ₹6,000 a year for farmer families.",
+   "u": "https://pmkisan.gov.in/",
+   "c": {
+    "occ": [
+     "farmer"
+    ]
+   }
+  },
+  {
+   "n": "Ayushman Bharat (PM-JAY)",
+   "d": "Health cover up to ₹5 lakh per family per year at listed hospitals. Citizens aged 70+ are also covered.",
+   "u": "https://pmjay.gov.in/",
+   "c": {
+    "low": 1,
+    "or70": 1
+   }
+  },
+  {
+   "n": "PM Ujjwala Yojana",
+   "d": "LPG connection support for women from poor households.",
+   "u": "https://www.pmuy.gov.in/",
+   "c": {
+    "gen": "f",
+    "low": 1,
+    "amin": 18
+   }
+  },
+  {
+   "n": "PM Awas Yojana",
+   "d": "Housing support for eligible families without a pakka house.",
+   "u": "https://pmaymis.gov.in/",
+   "c": {
+    "nohigh": 1,
+    "amin": 18
+   }
+  },
+  {
+   "n": "Atal Pension Yojana",
+   "d": "Monthly pension after age 60 for unorganised-sector workers.",
+   "u": "https://www.jansuraksha.gov.in/",
+   "c": {
+    "amin": 18,
+    "amax": 40
+   }
+  },
+  {
+   "n": "PM Suraksha Bima Yojana",
+   "d": "Accident insurance of ₹2 lakh for a very small yearly premium.",
+   "u": "https://www.jansuraksha.gov.in/",
+   "c": {
+    "amin": 18,
+    "amax": 70
+   }
+  },
+  {
+   "n": "PM Jeevan Jyoti Bima Yojana",
+   "d": "Life insurance of ₹2 lakh for a small yearly premium.",
+   "u": "https://www.jansuraksha.gov.in/",
+   "c": {
+    "amin": 18,
+    "amax": 50
+   }
+  },
+  {
+   "n": "National Scholarship Portal",
+   "d": "Central and state scholarships for school and college students.",
+   "u": "https://scholarships.gov.in/",
+   "c": {
+    "occ": [
+     "student"
+    ]
+   }
+  },
+  {
+   "n": "PM Vishwakarma",
+   "d": "Training, toolkit support and loans for traditional artisans.",
+   "u": "https://pmvishwakarma.gov.in/",
+   "c": {
+    "occ": [
+     "artisan"
+    ],
+    "amin": 18
+   }
+  },
+  {
+   "n": "PM SVANidhi",
+   "d": "Working-capital loans for street vendors.",
+   "u": "https://pmsvanidhi.mohua.gov.in/",
+   "c": {
+    "occ": [
+     "vendor"
+    ]
+   }
+  },
+  {
+   "n": "MUDRA Loans",
+   "d": "Loans for small non-farm businesses.",
+   "u": "https://www.mudra.org.in/",
+   "c": {
+    "occ": [
+     "business",
+     "vendor",
+     "artisan"
+    ],
+    "amin": 18
+   }
+  },
+  {
+   "n": "MGNREGA",
+   "d": "Guaranteed rural wage work for adult members of rural households.",
+   "u": "https://nrega.nic.in/",
+   "c": {
+    "occ": [
+     "worker"
+    ],
+    "amin": 18
+   }
+  },
+  {
+   "n": "NSAP Old-Age Pension",
+   "d": "Pension for senior citizens from poor households.",
+   "u": "https://nsap.nic.in/",
+   "c": {
+    "amin": 60,
+    "low": 1
+   }
+  },
+  {
+   "n": "Sukanya Samriddhi Yojana",
+   "d": "Savings scheme for a girl child (account opened before she turns 10).",
+   "u": "https://www.indiapost.gov.in/",
+   "c": {
+    "gen": "f",
+    "amax": 10
+   }
+  },
+  {
+   "n": "Skill India Digital",
+   "d": "Skill training and certificates for youth.",
+   "u": "https://www.skillindiadigital.gov.in/",
+   "c": {
+    "amin": 15
+   }
+  }
+ ],
+ "states": {
+  "TN": {
+   "name": "Tamil Nadu",
+   "note": "Tamil Nadu has a new government since May 2026 and several schemes are changing (for example a promised ₹2,500 for women and new allowances for unemployed youth). Only schemes confirmed as running are listed here. For the full official list see the Tamil Nadu DBT portal.",
+   "portal": "https://dbt.tn.gov.in/statedbtportal/scheme/schemelist",
+   "schemes": [
+    {
+     "n": "Kalaignar Magalir Urimai Thogai",
+     "d": "₹1,000 a month for eligible women heads of family (woman aged 21+, family income under ₹2.5 lakh, other conditions apply). A rise to ₹2,500 has been promised but had not started when last checked. Last checked 14 Nov 2026.",
+     "u": "https://kmut.tn.gov.in/",
+     "c": {
+      "gen": "f",
+      "amin": 21,
+      "low": 1
+     }
+    },
+    {
+     "n": "CM's Comprehensive Health Insurance (CMCHIS)",
+     "d": "Free treatment at listed hospitals. News (Oct 2026) reports the cover rising to ₹25 lakh per family and the income limit to ₹2.5 lakh; the start date is not confirmed. Last checked 14 Nov 2026.",
+     "u": "https://myscheme.gov.in/schemes/cmchis",
+     "c": {
+      "low": 1
+     }
+    },
+    {
+     "n": "Free bus travel for women (Vidiyal / Vettri Payanam)",
+     "d": "Free travel for women and transgender persons in Tamil Nadu government town buses; extended on 2 Oct 2026 to more bus types (express, deluxe, mofussil ordinary). Last checked 14 Nov 2026.",
+     "u": "https://www.tn.gov.in/",
+     "c": {
+      "gen": [
+       "f",
+       "o"
+      ]
+     }
+    },
+    {
+     "n": "Pudhumai Penn",
+     "d": "₹1,000 a month for girls from government schools who go on to higher education. Continuing under the new government. Last checked 14 Nov 2026.",
+     "u": "https://www.tn.gov.in/",
+     "c": {
+      "gen": "f",
+      "occ": [
+       "student"
+      ]
+     }
+    },
+    {
+     "n": "Tamil Pudhalvan",
+     "d": "₹1,000 a month for boys from government schools who go on to higher education. Continuing under the new government. Last checked 14 Nov 2026.",
+     "u": "https://www.tn.gov.in/",
+     "c": {
+      "gen": "m",
+      "occ": [
+       "student"
+      ]
+     }
+    },
+    {
+     "n": "Free electricity (domestic)",
+     "d": "200 units free for household consumers using up to 500 units (from 10 May 2026); a part subsidy for 201–500 units. Last checked 14 Nov 2026.",
+     "u": "https://www.tn.gov.in/",
+     "c": {}
+    },
+    {
+     "n": "Naan Mudhalvan",
+     "d": "Free skill training and job-readiness courses for Tamil Nadu students and youth.",
+     "u": "https://www.naanmudhalvan.tn.gov.in/",
+     "c": {
+      "occ": [
+       "student"
+      ],
+      "amin": 15
+     }
+    }
+   ],
+   "scholarships": [
+    {
+     "n": "Post-Matric Scholarship for BC / MBC / minority students",
+     "d": "For college students from Backward Class, Most Backward Class and minority communities (income limits apply for some courses). The 2026–27 round closed on 21 Oct 2026; watch for the next round. Apply through your college scholarship coordinator. Last checked 14 Nov 2026.",
+     "u": "https://umis.tn.gov.in/",
+     "c": {
+      "occ": [
+       "student"
+      ],
+      "cm": [
+       "bc",
+       "mbc",
+       "min"
+      ]
+     }
+    },
+    {
+     "n": "Post-Matric Scholarship for SC / ST students",
+     "d": "For SC and ST students in approved courses; applied for through your college (TNSSP portal). Last checked 14 Nov 2026.",
+     "u": "https://www.tn.gov.in/",
+     "c": {
+      "occ": [
+       "student"
+      ],
+      "cm": [
+       "sc",
+       "st"
+      ]
+     }
+    },
+    {
+     "n": "Free education for BC / MBC / DNC students",
+     "d": "Free education for 3-year degree, polytechnic or professional courses; family income limit is around ₹50,000 a year. Apply at the District Backward Classes Welfare Office. Last checked 14 Nov 2026.",
+     "u": "https://www.bcmbcmw.tn.gov.in/",
+     "c": {
+      "occ": [
+       "student"
+      ],
+      "cm": [
+       "bc",
+       "mbc"
+      ],
+      "low": 1
+     }
+    },
+    {
+     "n": "7.5% reservation for government school students",
+     "d": "Students who studied Class 6–12 in a Tamil Nadu government school get 7.5% of seats in engineering (and other professional courses), with full tuition fee waiver. Last checked 14 Nov 2026.",
+     "u": "https://dte.tn.gov.in/reservation-scheme",
+     "c": {
+      "occ": [
+       "student"
+      ],
+      "amin": 15
+     }
+    },
+    {
+     "n": "EVR Nagammai Scholarship",
+     "d": "For girl students in postgraduate arts or science courses at recognised Tamil Nadu colleges. Apply through your college. Last checked 14 Nov 2026.",
+     "u": "https://tndce.tn.gov.in/Home/scholarship",
+     "c": {
+      "gen": "f",
+      "occ": [
+       "student"
+      ],
+      "amin": 20
+     }
+    },
+    {
+     "n": "Vidyadhan Tamil Nadu (private foundation)",
+     "d": "Support for Plus One and Plus Two students with good Class 10 marks and family income under ₹2 lakh. Run by the Sarojini Damodaran Foundation, not by the government. Last checked 14 Nov 2026.",
+     "u": "https://www.vidyadhan.org/",
+     "c": {
+      "occ": [
+       "student"
+      ],
+      "low": 1,
+      "amin": 15,
+      "amax": 19
+     }
+    }
+   ],
+   "scholarship_note": "More Tamil Nadu scholarships are listed on the official scholarship portal.",
+   "scholarship_portal": "https://tndce.tn.gov.in/Home/scholarship"
+  }
+ }
+}
