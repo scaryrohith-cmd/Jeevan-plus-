@@ -1,0 +1,25 @@
+name: Monthly scheme check
+
+on:
+  schedule:
+    - cron: '0 4 1 * *'   # 1st of every month, 09:30 India time
+  workflow_dispatch:       # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test links and build the report
+        run: node scripts/check-schemes.mjs
+      - name: Open an issue with the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Scheme check $(date +%F)" --body-file report.md
