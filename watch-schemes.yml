@@ -1,0 +1,52 @@
+name: Daily official-page watch
+
+on:
+  schedule:
+    - cron: '30 0 * * *'   # every day, 06:00 India time
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Read the official pages
+        id: scan
+        run: node scripts/watch-pages.mjs
+
+      - name: Save first copies of new pages
+        if: steps.scan.outputs.baseline == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add watch
+          git commit -m "Save first copies of official pages"
+          git push origin HEAD:${{ github.event.repository.default_branch }}
+
+      - name: Open or update the review pull request
+        if: steps.scan.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B scheme-watch
+          cp -r pending/. watch/
+          git add watch
+          git commit -m "Official pages changed - please review"
+          git push -f origin scheme-watch
+          if [ -n "$(gh pr list --head scheme-watch --state open --json number --jq '.[0].number')" ]; then
+            gh pr edit scheme-watch --body-file pr-body.md
+          else
+            gh pr create --head scheme-watch --base "${{ github.event.repository.default_branch }}" \
+              --title "Official pages changed - please review" --body-file pr-body.md
+          fi
