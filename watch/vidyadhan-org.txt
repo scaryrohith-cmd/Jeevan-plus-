@@ -399,4 +399,4 @@ the lives
 2024
 20 State/UT
 10000 Students
-50000Scholarships
+50000 Scholarships
