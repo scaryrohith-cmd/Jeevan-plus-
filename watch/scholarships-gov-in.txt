@@ -17,7 +17,7 @@ Aadhaar Seva Kendra
 Check Aadhaar Seeding Status
 NSP OTR APP
 Check UDID details
- to seed Aadhaar with the Bank Account
+How to seed Aadhaar with the Bank Account
 Institute
 Institutes
 How to fill Registration Form
