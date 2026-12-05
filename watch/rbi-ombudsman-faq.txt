@@ -254,7 +254,7 @@ The CMS portal enables filing of complaints in Hindi and English. Facts / descri
 Disclaimer
 These FAQs are for information and general guidance. They cannot be quoted in any legal proceeding and do not constitute legal advice or legal opinion. Readers should be guided by the Reserve Bank - Integrated Ombudsman Scheme, 2026 and the relevant circulars, directions, notifications and instructions issued from time to time by the Reserve Bank and the Government.
 Back to previous page
-More Links :
+More Links
 Bank Holidays
 Banking Glossary
 Citizen's Charter
@@ -271,7 +271,7 @@ Important Websites
 Opportunities @ RBI
 RBI Clarifications
 RBI Kehta Hai
-RBI’s Vision and Values (652 KB)
+RBI’s Vision and Values (652 kb)
 Right to Information Act
 Tenders
 Follow RBI
