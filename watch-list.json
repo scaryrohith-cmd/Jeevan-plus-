@@ -103,5 +103,30 @@
     "id": "dbt-tn-gov-in-statedbtportal-scheme-schemelist",
     "name": "Tamil Nadu - all schemes list (DBT portal)",
     "url": "https://dbt.tn.gov.in/statedbtportal/scheme/schemelist"
+  },
+  {
+    "id": "rbi-ombudsman-faq",
+    "name": "RBI Ombudsman questions and answers",
+    "url": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153"
+  },
+  {
+    "id": "rbi-customer-liability",
+    "name": "RBI rule: customer liability in unauthorised electronic transactions",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11040"
+  },
+  {
+    "id": "dicgc-home",
+    "name": "DICGC deposit insurance",
+    "url": "https://www.dicgc.org.in/"
+  },
+  {
+    "id": "india-gov-helplines",
+    "name": "India.gov.in helpline directory (emergency numbers)",
+    "url": "https://india.gov.in/directory/helpline"
+  },
+  {
+    "id": "incredible-india-emergency",
+    "name": "Incredible India emergency numbers",
+    "url": "https://incredibleindia.gov.in/en/emergency"
   }
 ]
