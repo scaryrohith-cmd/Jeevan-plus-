@@ -58,21 +58,6 @@ CPGRAMS
 Calendar
 Share
 Colour Color
-Loading ...
-Toggle FAQ Section
-Content Sources
-India Portal 2.0 Brochure
-Content Sources
-India Portal 2.0 Brochure
-View on Mobile
-Follow Us
-Translation
-Disclaimer
-Translations of the content into languages other than English are generated using automated tools and may not always be accurate. These translations are provided for informational purposes only and should not be considered authoritative.
-National Informatics Centre (NIC) logo
-India Portal is developed under the Digital India Programme to provide citizens with open and easy access to information. It is designed, developed, and maintained by the National Informatics Centre (NIC), under the Ministry of Electronics & Information Technology, Government of India. The content available on India Portal is owned and managed by the respective Ministries and Departments.
-December
-2026
 Helpline
 Emergency Numbers
 112 Loading... Integrated Helpline (Emergency Response Support System (ERSS) Police, Fire & Rescue, Health services etc)
@@ -156,3 +141,17 @@ States and Union Territories
 For essential contacts, including Boards/Undertakings, District offices, Directorates/Commissionerates, PSUs/JVs/Companies/Societies, Government Departments, Commissions/Committees/Missions, Statutory/Autonomous Bodies, Academies/Institutions, and others.
 Select State/UTs
 Explore
+Toggle FAQ Section
+Content Sources
+India Portal 2.0 Brochure
+Content Sources
+India Portal 2.0 Brochure
+View on Mobile
+Follow Us
+Translation
+Disclaimer
+Translations of the content into languages other than English are generated using automated tools and may not always be accurate. These translations are provided for informational purposes only and should not be considered authoritative.
+National Informatics Centre (NIC) logo
+India Portal is developed under the Digital India Programme to provide citizens with open and easy access to information. It is designed, developed, and maintained by the National Informatics Centre (NIC), under the Ministry of Electronics & Information Technology, Government of India. The content available on India Portal is owned and managed by the respective Ministries and Departments.
+December
+2026
