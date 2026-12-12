@@ -1,43 +1,7 @@
 # India.gov.in helpline directory (emergency numbers)
 # https://india.gov.in/directory/helpline
-says
-Okay Cancel
-Close Search
-Area/ Topics
-Citizen Engagements
-Directory
-Explore India
-Government Datasets
-Helplines
-News
-Public Utilities
-Schemes
-Services
-Others
-Search
-All Categories Citizen Engagements Directory Explore India Government Datasets Helplines News Public Utilities Schemes Services Others
-Search
-Close Search
-Area/ Topics
-Citizen Engagements
-Directory
-Explore India
-Government Datasets
-Helplines
-News
-Public Utilities
-Schemes
-Services
-Others
-Search
-All Categories Citizen Engagements Directory Explore India Government Datasets Helplines News Public Utilities Schemes Services Others
-Search
-| Skip to main content
-Current year text/heading, 2026
-December
-SUN MON TUE WED THU FRI SAT
-Select a holiday
-View More
+Okay
+Cancel
 Accessibility Tools
 Contrast Adjustment
 High Contrast
@@ -52,107 +16,21 @@ Others
 Hide Images
 Big Cursor
 Screen Reader
-| Loading...
-Loading... Translation Feedback
-CPGRAMS
-Calendar
-Share
-Colour Color
-Loading ...
-Toggle FAQ Section
-Content Sources
-India Portal 2.0 Brochure
-Content Sources
-India Portal 2.0 Brochure
-View on Mobile
-Follow Us
-Translation
-Disclaimer
-Translations of the content into languages other than English are generated using automated tools and may not always be accurate. These translations are provided for informational purposes only and should not be considered authoritative.
+Scroll
+Where Government Information Converges
+Online Services
+Government Schemes
+Citizen Engagements
+ODOP Products
+Government Schemes
+Find Personalised Schemes
+Check Your Eligibility
+News / Press Release
+Press Information Bureau
+News on All India Radio
+Doordarshan News
+Web Directory
+India.gov.in is currently under maintenance
+Some sections of the portal are temporarily unavailable while we carry out scheduled maintenance. We apologise for the inconvenience and appreciate your patience.
 National Informatics Centre (NIC) logo
 India Portal is developed under the Digital India Programme to provide citizens with open and easy access to information. It is designed, developed, and maintained by the National Informatics Centre (NIC), under the Ministry of Electronics & Information Technology, Government of India. The content available on India Portal is owned and managed by the respective Ministries and Departments.
-December
-2026
-Helpline
-Emergency Numbers
-112 Loading... Integrated Helpline (Emergency Response Support System (ERSS) Police, Fire & Rescue, Health services etc)
-102 Loading... National Ambulance Service (NAS).
-100 Loading... Police Helpline
-101 Loading... Fire Helpline
-1930 - Cyber Crime Helpline
-1906 - LPG Leak Helpline
-1070 - Relief Commissioner For Natural Calamities
-011-24363260 - Earthquake/Flood/Disaster/N.D.R.F
-1915 - National Consumer Helpline (NCH)
-1073 - Road Accident Helpline
-1933 - National Narcotics Helpline (MANAS)
-Loading... Women Helpline
-7827170170 National Commission for Women Helpline
-10920 Shakti Shalini Helpline
-011-24619821 Sakhi Women's Helpline
-181 Domestic Violence Helpline
-1800-2000-737 Rape Crisis Helpline
-181 Women Helpline Number
-14678 SUBHADRA Yojana
-Loading... Child Helpline
-1098 Child Help Line
-14433 National Human Rights Commission (NHRC) Toll Free Helpline
-1091 Anti-Obscene Calls Cell
-Loading... Sr Citizen / Person With Disabilities
-011-20893999, 14567 Senior Citizens Helpline
-14456 Persons with Disabilities Helpline
-For Enquiry
-139 Railway Security/Medical Assistance Helpline
-3800 Bank (State Bank of India)
-0120 - 6619540 National Scholarship Portal Helpdesk (Technical )
-1800-258-1800 Passport-Seva For National
-040-66720567(paid) for J&K, 040-66720581(paid) for NE states
-Passport-Seva For J&K and North-East
-Other Helpline Number
-011-23978046, Toll Free : 1075
-Central Helpline Number for Covid 19
-1800-11-1363, Short Code: 1363
-Tourist Helpline No
-1947 UIDAI Toll Free No
-1800110396 PM Daksh Helpline No
-1800112100 FSSAI Helpdesk
-Delhi (DL)
-Andhra Pradesh (AP)
-Bihar (BR)
-Dadra and Nagar Haveli and Daman and Diu (ND)
-Andaman and Nicobar Islands (AN)
-Arunachal Pradesh (AR)
-Chhattisgarh (CG)
-Chandigarh (CH)
-Assam (AS)
-Goa (GA)
-Himachal Pradesh (HP)
-Haryana (HR)
-Jammu and Kashmir (JK)
-Jharkhand (JH)
-Karnataka (KA)
-Kerala (KL)
-Gujarat (GJ)
-Ladakh (LA)
-Madhya Pradesh (MP)
-Lakshadweep (LD)
-Maharashtra (MH)
-Manipur (MN)
-Meghalaya (ML)
-Punjab (PB)
-Odisha (OD)
-Sikkim (SK)
-Nagaland (NL)
-Mizoram (MZ)
-Rajasthan (RJ)
-Puducherry (PY)
-Tamil Nadu (TN)
-Uttar Pradesh (UP)
-Telangana (TS)
-Tripura (TR)
-Uttarakhand (UK)
-West Bengal (WB)
-States and Union Territories
-For essential contacts, including Boards/Undertakings, District offices, Directorates/Commissionerates, PSUs/JVs/Companies/Societies, Government Departments, Commissions/Committees/Missions, Statutory/Autonomous Bodies, Academies/Institutions, and others.
-Select State/UTs
-Explore
