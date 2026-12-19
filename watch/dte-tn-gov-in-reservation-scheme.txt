@@ -139,6 +139,8 @@ CONTACT US
 HELP DESK
 Click here
 Title
+PDF Viewer
+&times;
 Screen Reader Access
 The website complies with World Wide Web Consortium (W3C) Web Content Accessibility Guidelines (WCAG) 2.0 level AA. This will enable people with visual impairments access the website using assistive technologies, such as screen readers. The information of the website is accessible with different screen readers, such as JAWS, NVDA, SAFA, Supernova and Window-Eyes.
 Sl. No.
@@ -165,8 +167,6 @@ WebAnywhere
 http://webinsight.cs.washington.edu/
 (External website that opens in a new window)
 Free
-PDF Viewer
-&times;
 7.5% Reservation scheme – Engineering
 Overview
 The 7.5% Reservation Scheme in Tamil Nadu was introduced to provide equal educational opportunities for students from
@@ -197,7 +197,6 @@ DIRECTORATE OF TECHNICAL EDUCATION (DoTE)
 53, SARDAR PATEL ROAD,
 GUINDY,
 CHENNAI – 600025.
-5845107
 Quick Links
 Home
 Login
