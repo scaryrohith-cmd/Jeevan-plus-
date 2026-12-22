@@ -1,0 +1,721 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>jeevan.plus</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1120" id="tc"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="format-detection" content="telephone=no"><meta name="description" content="jeevan.plus - Your Everyday Companion"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="jeevan.plus">
+<style>
+:root{--bg:#0B1120;--side:#0F1726;--card:#151E2E;--el:#1B2638;--pri:#3B82F6;--tx:#F1F5F9;--tx2:#94A3B8;--bd:#263449;--saf:#F59E0B;--grn:#22C55E;--err:#F87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{--bg:#F8FAFC;--side:#fff;--card:#fff;--el:#F1F5F9;--tx:#0F172A;--tx2:#475569;--bd:#E2E8F0;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}body{overscroll-behavior-y:none}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,'Noto Sans Tamil',sans-serif}
+a{color:var(--pri)}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}p{margin:0 0 8px}.m{color:var(--tx2);font-size:13px}
+#side{position:fixed;top:0;bottom:0;left:0;width:210px;background:var(--side);border-right:1px solid var(--bd);padding:16px 10px;overflow:auto}
+.logo{display:flex;gap:10px;align-items:center;padding:0 6px 14px}.logo b{display:block;font-size:15px}.logo span{font-size:11px;color:var(--tx2)}
+#side a.n{display:block;padding:10px 10px;border-radius:10px;color:var(--tx2);text-decoration:none;margin-bottom:2px}
+a.n.on{background:rgba(59,130,246,.16);color:var(--pri)}
+#main{margin-left:210px;padding:16px 24px 40px}#main>*{max-width:1100px;margin-left:auto;margin-right:auto}
+#top{display:flex;gap:8px;margin-bottom:18px}#top input{flex:1}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--tx);background:var(--el);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;min-height:40px;max-width:100%}
+button{cursor:pointer}button.p{background:var(--pri);border-color:var(--pri);color:#fff}button.d{color:var(--err)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:14px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.15)}.g .c{margin:0}
+.big{font-size:24px;font-weight:600}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 130px}
+.li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}.li>div{min-width:0;overflow-wrap:anywhere}.li button{flex:none}
+.bar{height:8px;background:var(--el);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--grn)}
+.emp{color:var(--tx2);text-align:center;padding:18px;border:1px dashed var(--bd);border-radius:12px}
+.tag{font-size:11px;padding:2px 8px;border-radius:8px;background:rgba(245,158,11,.15);color:var(--saf)}
+#toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:var(--el);border:1px solid var(--bd);padding:8px 14px;border-radius:10px;display:none;z-index:9}
+.sc{overflow-x:auto}pre,textarea.x{width:100%;min-height:140px}button.s{padding:2px 10px;font-size:18px;color:var(--saf)}.li a button{min-width:96px;white-space:nowrap}.c ol{padding-left:20px;margin:0 0 8px}.c ol li{margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(max-width:760px){#side{top:auto;right:0;bottom:0;left:0;width:auto;display:flex;border-right:0;border-top:1px solid var(--bd);padding:6px;z-index:5;overflow-x:auto;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+.logo{display:none}#side a.n{white-space:nowrap;margin:0 2px;font-size:13px}#main{margin:0;padding:12px 14px 90px}}
+#aif{position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:12;width:54px;height:54px;border-radius:50%;background:var(--pri);color:#fff;font-size:24px;border:0;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}#aif.on{outline:3px solid var(--grn)}
+#aip{position:fixed;z-index:20;right:20px;bottom:20px;width:390px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 40px);background:var(--card);border:1px solid var(--bd);border-radius:16px;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.45)}#aip[hidden]{display:none}
+.aih{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--bd)}.aiht{flex:1;min-width:0}.aiht b{display:block}
+.aiib{min-width:40px;height:40px;padding:0;border-radius:10px;font-size:18px}.aiib.on{background:var(--grn);color:#fff}
+.aim{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.aib{max-width:88%;padding:9px 12px;border-radius:14px;overflow-wrap:anywhere;font-size:14.5px}.aibot{background:var(--el);align-self:flex-start}.aime{background:var(--pri);color:#fff;align-self:flex-end}
+.aich{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.aichip{display:inline-block;padding:7px 11px;border:1px solid var(--pri);border-radius:999px;background:transparent;color:var(--pri);font-size:13px;text-decoration:none;cursor:pointer}.aitel{background:var(--err);border-color:var(--err);color:#fff}
+.aiform{display:flex;gap:6px;padding:10px;border-top:1px solid var(--bd)}.aiform input{flex:1;min-width:0}.aisend{min-width:44px;height:40px;border-radius:10px}
+@media(max-width:760px){#aip{left:0;right:0;bottom:0;width:auto;max-width:none;height:80vh;max-height:none;border-radius:16px 16px 0 0}}
+</style></head><body>
+<nav id="side" aria-label="Main"></nav><main id="main"></main><div id="toast" role="status"></div>
+<script>
+const T={en:{home:'Home',gov:'Government Services',jobs:'Jobs & Education',near:'Nearby Services',tools:'Utility Tools',weather:'Weather',notes:'Notes & Tasks',set:'Settings',help:'Help & Support',welcome:'Welcome to jeevan.plus',sub:'Your everyday services, all in one place.',tag:'Your Everyday Companion',search:'Search features, tools, schemes…',del:'Delete',none:'Nothing here yet.',invalid:'Please enter valid values.',saved:'Saved',all:'All',lang:'Language',theme:'Theme',dark:'Dark',light:'Light',wipe:'Delete all my data',disc:'jeevan.plus is an independent informational platform. It is not an official Indian government application.',pending:'Pending',done:'Completed',title:'Title',due:'Due date',add:'Add',quick:'Quick Actions',go:'Search',ru:'Recent Updates',ruE:'No verified updates feed is configured. Check official sources in Government Services.',inst:'Install app',insth:'Add jeevan.plus to your home screen to use it like a normal app, even offline.',iosH:'iPhone / iPad (Safari): tap the Share button, then Add to Home Screen.',andH:'Android (Chrome): open the menu (three dots), then tap Install app.',macH:'Mac (Safari): open the File menu, then Add to Dock.',ffH:'Firefox on computers cannot install apps. Open this page in Chrome or Edge to install it.',deskH:'Computer (Chrome / Edge): click the install icon at the right end of the address bar.',instb:'Install',insta:'Already installed.',city:'City',hum:'Humidity',wind:'Wind',rain:'Rain',nf:'City not found.',wf:'Could not load weather. Check your connection.',here:'Your location',myloc:'Use my location',denied:'Location permission denied.',wset:'Search a city in Weather',elig:'Scheme Finder',eligs:'Answer 4 questions to see central schemes you may be eligible for.',find:'Find schemes',sp:'Read aloud',bk:'Backup',exp:'Export my notes & tasks',imp:'Import backup',bkh:'Data is saved only on this phone. Export a backup file so you do not lose it.',loc:'Use my location',w0:'Clear sky',w1:'Partly cloudy',w2:'Fog',w3:'Drizzle',w4:'Rain',w5:'Snow',w6:'Rain showers',w7:'Thunderstorm',favs:'Saved schemes',favE:'No saved schemes yet. Tap ☆ on a scheme to save it here.',stale:'This scheme list may be out of date. Please confirm every scheme on its official website.',lastc:'Schemes last checked',cen:'India (central)',schol:'Scholarships',schp:'Scholarship portal',tndbt:'Tamil Nadu DBT portal',bank:'Bank Rules & Complaints',sos:'Emergency Numbers'},
+ta:{home:'முகப்பு',gov:'அரசு சேவைகள்',jobs:'வேலை & கல்வி',near:'அருகிலுள்ள சேவைகள்',tools:'பயன்பாட்டு கருவிகள்',weather:'வானிலை',notes:'குறிப்புகள் & பணிகள்',set:'அமைப்புகள்',help:'உதவி & ஆதரவு',welcome:'jeevan.plus-க்கு வரவேற்கிறோம்',sub:'உங்கள் அன்றாட சேவைகள் அனைத்தும் ஒரே இடத்தில்.',tag:'உங்கள் அன்றாடத் துணை',search:'அம்சங்கள், கருவிகள், திட்டங்களைத் தேடுங்கள்…',del:'நீக்கு',none:'இங்கு எதுவும் இல்லை.',invalid:'சரியான மதிப்புகளை உள்ளிடவும்.',saved:'சேமிக்கப்பட்டது',all:'அனைத்தும்',lang:'மொழி',theme:'தீம்',dark:'இருண்ட',light:'ஒளி',wipe:'என் தரவை அழி',disc:'jeevan.plus ஒரு சுயாதீனமான தகவல் தளம். இது இந்திய அரசின் அதிகாரப்பூர்வ செயலி அல்ல.',pending:'நிலுவை',done:'முடிந்தது',title:'தலைப்பு',due:'முடிவு தேதி',add:'சேர்',quick:'விரைவு செயல்கள்',go:'தேடு',ru:'சமீபத்திய அறிவிப்புகள்',ruE:'சரிபார்க்கப்பட்ட அறிவிப்பு ஊட்டம் இல்லை. அரசு சேவைகளில் உள்ள அதிகாரப்பூர்வ தளங்களைப் பார்க்கவும்.',inst:'செயலியை நிறுவுக',insth:'jeevan.plus-ஐ முகப்புத் திரையில் சேர்த்து, சாதாரண செயலியாக (இணையம் இல்லாமலும்) பயன்படுத்துங்கள்.',iosH:'ஐபோன் / ஐபேட் (Safari): Share அழுத்தி, Add to Home Screen தேர்வு செய்யவும்.',andH:'ஆண்ட்ராய்டு (Chrome): மெனு (⋮) அழுத்தி, Install app தேர்வு செய்யவும்.',macH:'Mac (Safari): File மெனுவில் Add to Dock தேர்வு செய்யவும்.',ffH:'கணினியில் Firefox செயலிகளை நிறுவ ஆதரிக்காது. Chrome அல்லது Edge-ல் திறந்து நிறுவவும்.',deskH:'கணினி (Chrome / Edge): முகவரிப் பட்டையின் வலது முனையில் உள்ள நிறுவு ஐகானை அழுத்தவும்.',instb:'நிறுவு',insta:'ஏற்கனவே நிறுவப்பட்டுள்ளது.',city:'நகரம்',hum:'ஈரப்பதம்',wind:'காற்று',rain:'மழை',nf:'நகரம் கிடைக்கவில்லை.',wf:'வானிலையை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்க்கவும்.',here:'உங்கள் இடம்',myloc:'என் இடத்தைப் பயன்படுத்து',denied:'இட அனுமதி மறுக்கப்பட்டது.',wset:'வானிலையில் நகரத்தைத் தேடுங்கள்',elig:'திட்டம் தேடல்',eligs:'4 கேள்விகளுக்கு பதிலளித்து, உங்களுக்குப் பொருந்தும் மத்திய அரசுத் திட்டங்களைப் பாருங்கள்.',find:'திட்டங்களைத் தேடு',sp:'படித்துக் காட்டு',bk:'காப்புப்பிரதி',exp:'குறிப்புகள் & பணிகளை ஏற்றுமதி செய்',imp:'காப்புப்பிரதியை இறக்குமதி செய்',bkh:'தரவு இந்தத் தொலைபேசியில் மட்டுமே சேமிக்கப்படும். இழக்காமல் இருக்க காப்புப்பிரதி எடுக்கவும்.',loc:'என் இடத்தைப் பயன்படுத்து',w0:'தெளிவான வானம்',w1:'ஓரளவு மேகமூட்டம்',w2:'பனிமூட்டம்',w3:'தூறல்',w4:'மழை',w5:'பனி',w6:'இடைவெளி மழை',w7:'இடியுடன் கூடிய மழை',favs:'சேமித்த திட்டங்கள்',favE:'சேமித்த திட்டங்கள் இல்லை. ஒரு திட்டத்தில் ☆ அழுத்தி இங்கே சேமிக்கவும்.',stale:'இந்தத் திட்டப் பட்டியல் பழையதாக இருக்கலாம். ஒவ்வொரு திட்டத்தையும் அதிகாரப்பூர்வ தளத்தில் உறுதிசெய்யவும்.',lastc:'திட்டங்கள் கடைசியாகச் சரிபார்த்தது',cen:'இந்தியா (மத்திய அரசு)',schol:'உதவித்தொகைகள்',schp:'உதவித்தொகை தளம்',tndbt:'தமிழ்நாடு DBT தளம்',bank:'வங்கி விதிகளும் புகாரும்',sos:'அவசர எண்கள்'},
+hi:{home:'होम',gov:'सरकारी सेवाएँ',jobs:'नौकरी और शिक्षा',near:'पास की सेवाएँ',tools:'उपयोगी टूल',weather:'मौसम',notes:'नोट्स और कार्य',set:'सेटिंग्स',help:'मदद',elig:'योजना खोजें',welcome:'jeevan.plus में आपका स्वागत है',sub:'आपकी रोज़मर्रा की सेवाएँ, एक ही जगह।',tag:'आपका रोज़ का साथी',search:'सुविधा, टूल, योजना खोजें…',del:'हटाएँ',none:'यहाँ अभी कुछ नहीं है।',invalid:'सही मान दर्ज करें।',saved:'सहेजा गया',all:'सभी',lang:'भाषा',theme:'थीम',dark:'डार्क',light:'लाइट',wipe:'मेरा डेटा मिटाएँ',disc:'jeevan.plus एक स्वतंत्र जानकारी मंच है। यह भारत सरकार का आधिकारिक ऐप नहीं है।',pending:'बाकी',done:'पूरा',title:'शीर्षक',due:'अंतिम तिथि',add:'जोड़ें',quick:'त्वरित कार्य',go:'खोजें',eligs:'4 सवालों के जवाब दें और जानें कौन-सी केंद्रीय योजनाएँ आपके लिए हो सकती हैं।',find:'योजनाएँ खोजें',sp:'पढ़कर सुनाएँ',bk:'बैकअप',exp:'नोट्स और कार्य निर्यात करें',imp:'बैकअप आयात करें',bkh:'डेटा केवल इसी फ़ोन में सहेजा जाता है। खोने से बचने के लिए बैकअप लें।',loc:'मेरी लोकेशन उपयोग करें',city:'शहर',hum:'नमी',wind:'हवा',rain:'बारिश',myloc:'मेरी लोकेशन',nf:'शहर नहीं मिला।',wf:'मौसम लोड नहीं हो सका।',here:'आपकी लोकेशन',denied:'लोकेशन अनुमति नहीं मिली।',inst:'ऐप इंस्टॉल करें',instb:'इंस्टॉल',insta:'पहले से इंस्टॉल है।',w0:'साफ़ आसमान',w1:'आंशिक बादल',w2:'कोहरा',w3:'बूँदाबाँदी',w4:'बारिश',w5:'बर्फ़',w6:'बौछारें',w7:'आँधी-तूफ़ान',ru:'नई जानकारी',ruE:'कोई सत्यापित अपडेट फ़ीड सेट नहीं है। सरकारी सेवाओं में आधिकारिक स्रोत देखें।',insth:'jeevan.plus को होम स्क्रीन पर जोड़ें और सामान्य ऐप की तरह इस्तेमाल करें, इंटरनेट के बिना भी।',iosH:'iPhone / iPad (Safari): Share दबाएँ, फिर Add to Home Screen चुनें।',andH:'Android (Chrome): मेनू (⋮) दबाएँ, फिर Install app चुनें।',macH:'Mac (Safari): File मेनू में Add to Dock चुनें।',ffH:'कंप्यूटर पर Firefox ऐप इंस्टॉल नहीं करता। Chrome या Edge में खोलकर इंस्टॉल करें।',deskH:'कंप्यूटर (Chrome / Edge): एड्रेस बार के दाएँ सिरे पर इंस्टॉल आइकन दबाएँ।',wset:'मौसम में शहर खोजें',favs:'सहेजी गई योजनाएँ',favE:'अभी कोई योजना सहेजी नहीं है। किसी योजना पर ☆ दबाकर यहाँ सहेजें।',stale:'यह योजना सूची पुरानी हो सकती है। हर योजना की पुष्टि उसकी आधिकारिक वेबसाइट पर करें।',lastc:'योजनाएँ अंतिम बार जाँची गईं',cen:'भारत (केंद्र सरकार)',schol:'छात्रवृत्तियाँ',schp:'छात्रवृत्ति पोर्टल',tndbt:'तमिलनाडु DBT पोर्टल',bank:'बैंक नियम और शिकायत',sos:'आपातकालीन नंबर'}};
+let S={notes:[],tasks:[],fav:[],lang:'en',theme:'dark'};
+try{Object.assign(S,JSON.parse(localStorage.getItem('bs')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('bs',JSON.stringify(S))}catch(e){toast('Storage unavailable')}};
+const t=k=>(T[S.lang]||T.en)[k]||T.en[k]||k,$=id=>document.getElementById(id);
+const X=(e,a,h)=>S.lang==='ta'?a:S.lang==='hi'?h:e;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(n||0);
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),td=()=>iso(new Date());
+function toast(m){const e=$('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+const R=['home','elig','gov','jobs','bank','near','sos','tools','weather','notes','set','help'];
+function nav(){const cur=location.hash.slice(1)||'home';$('side').innerHTML=`<div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12" fill="none" stroke="#3B82F6" stroke-width="2.5"/><circle cx="17" cy="17" r="2.5" fill="#3B82F6"/><g stroke="#3B82F6" stroke-width="1.4"><path d="M17 5v24M5 17h24M8.5 8.5l17 17M25.5 8.5l-17 17"/></g><rect x="3" y="30" width="14" height="3" rx="1.5" fill="#F59E0B"/><rect x="17" y="30" width="14" height="3" rx="1.5" fill="#22C55E"/></svg><div><b>jeevan.plus</b><span>${t('tag')}</span></div></div>`+R.map(r=>`<a class="n ${r===cur?'on':''}" href="#${r}"${r===cur?' aria-current="page"':''}>${t(r)}</a>`).join('')}
+const isF=n=>S.fav.includes(n);
+const link=(u,n,d,f)=>`<div class="li"><div><a href="${u}" target="_blank" rel="noopener noreferrer"><b>${esc(n)}</b></a><div class="m">${esc(d)}</div></div>${f?`<button class="s" data-k="${esc(n)}" aria-pressed="${isF(n)}" aria-label="Save" onclick="tog(this)">${isF(n)?'★':'☆'}</button>`:''}<span class="tag">${/private foundation/i.test(n)?X('Private','தனியார்','निजी'):X('Official site','அதிகாரப்பூர்வ தளம்','आधिकारिक साइट')}</span></div>`;
+const allSch=()=>[...DATA.central,...Object.values(DATA.states).flatMap(s=>[...(s.schemes||[]),...(s.scholarships||[])])];
+function tog(b){const k=b.dataset.k,i=S.fav.indexOf(k);if(i<0)S.fav.push(k);else S.fav.splice(i,1);save();const on=i<0;b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on);if(on)toast(t('saved'));if((location.hash.slice(1)||'home')==='home')draw()}
+const favList=()=>{const l=allSch().filter(x=>S.fav.includes(x.n));return l.length?l.map(x=>link(x.u,x.n,x.d,1)).join(''):`<div class="emp">${t('favE')}</div>`};
+const ageD=()=>{const d=new Date((DATA.updated_iso||'')+'T00:00:00');return isNaN(d)?null:Math.floor((Date.now()-d)/864e5)};
+const GOV=[['https://services.india.gov.in/','Government Services Portal','Gateway to central and state government services.'],['https://web.umang.gov.in/','UMANG','Unified app/portal for many government services.'],['https://www.digilocker.gov.in/','DigiLocker','Store and share official digital documents.'],['https://www.myscheme.gov.in/','MyScheme','Search government schemes by your profile.'],['https://scholarships.gov.in/','National Scholarship Portal','Apply for central and state scholarships.']];
+const JOB=[['https://www.ncs.gov.in/','National Career Service','Government job-matching and career portal.'],['https://upsc.gov.in/','UPSC','Civil services and other central recruitment exams.'],['https://ssc.gov.in/','Staff Selection Commission','Central government recruitment examinations.'],['https://internship.aicte-india.org/','AICTE Internship Portal','Internships for students.'],['https://swayam.gov.in/','SWAYAM','Free online courses from Indian institutions.'],['https://www.skillindiadigital.gov.in/','Skill India Digital','Skill-development programmes and certificates.']];
+const INFO_DATE='4 Dec 2026';
+const SOS=[
+['General emergency','பொது அவசரம்','आम आपातकाल',[
+['112','One number for any emergency: police, fire, ambulance. Works across India.','எந்த அவசரத்துக்கும் ஒரே எண்: காவல், தீயணைப்பு, ஆம்புலன்ஸ். இந்தியா முழுவதும் செயல்படும்.','किसी भी आपात स्थिति के लिए एक नंबर: पुलिस, फायर, एम्बुलेंस। पूरे भारत में चालू।'],
+['100','Police','காவல்துறை','पुलिस'],
+['101','Fire','தீயணைப்புத் துறை','फायर ब्रिगेड'],
+['102','Ambulance (national ambulance service)','ஆம்புலன்ஸ் (தேசிய ஆம்புலன்ஸ் சேவை)','एम्बुलेंस (राष्ट्रीय एम्बुलेंस सेवा)'],
+['108','Emergency ambulance / disaster. Runs in many states, including Tamil Nadu.','அவசர ஆம்புலன்ஸ் / பேரிடர். தமிழ்நாடு உட்பட பல மாநிலங்களில் உள்ளது.','आपातकालीन एम्बुलेंस / आपदा। तमिलनाडु सहित कई राज्यों में चालू।']]],
+['Women and children','பெண்கள் மற்றும் குழந்தைகள்','महिला और बच्चे',[
+['181','Women helpline and domestic violence helpline','பெண்கள் உதவி எண் மற்றும் குடும்ப வன்முறை உதவி எண்','महिला हेल्पलाइन और घरेलू हिंसा हेल्पलाइन'],
+['1091','Women in distress (police). Works in many states.','ஆபத்தில் உள்ள பெண்களுக்கு (காவல்துறை). பல மாநிலங்களில் செயல்படும்.','संकट में महिलाओं के लिए (पुलिस)। कई राज्यों में चालू।'],
+['1098','Child helpline (children in danger or in need)','குழந்தைகள் உதவி எண் (ஆபத்து அல்லது தேவையில் உள்ள குழந்தைகள்)','चाइल्डलाइन (संकट या ज़रूरत में बच्चे)'],
+['7827170170','National Commission for Women','தேசிய மகளிர் ஆணையம்','राष्ट्रीय महिला आयोग']]],
+['Health and support','சுகாதாரம் மற்றும் உதவி','स्वास्थ्य और सहायता',[
+['104','Medical helpline (health advice, run by states)','மருத்துவ உதவி எண் (சுகாதார ஆலோசனை, மாநில அரசால் நடத்தப்படுகிறது)','चिकित्सा हेल्पलाइन (स्वास्थ्य सलाह, राज्य द्वारा संचालित)'],
+['14567','Senior citizens helpline','மூத்த குடிமக்கள் உதவி எண்','वरिष्ठ नागरिक हेल्पलाइन'],
+['14456','Persons with disabilities helpline','மாற்றுத்திறனாளிகள் உதவி எண்','दिव्यांगजन हेल्पलाइन'],
+['1933','Drug abuse helpline (MANAS)','போதைப்பொருள் உதவி எண் (MANAS)','नशा-मुक्ति हेल्पलाइन (MANAS)']]],
+['Crime and money','குற்றம் மற்றும் பணம்','अपराध और पैसा',[
+['1930','Cyber crime and online money fraud. Call quickly, and also report at cybercrime.gov.in.','சைபர் குற்றம் மற்றும் ஆன்லைன் பண மோசடி. உடனே அழைக்கவும்; cybercrime.gov.in-லும் புகார் செய்யவும்.','साइबर अपराध और ऑनलाइन पैसे की धोखाधड़ी। जल्दी कॉल करें और cybercrime.gov.in पर भी शिकायत करें।'],
+['1915','National Consumer Helpline','தேசிய நுகர்வோர் உதவி எண்','राष्ट्रीय उपभोक्ता हेल्पलाइन']]],
+['Disaster, road, travel and gas','பேரிடர், சாலை, பயணம் மற்றும் எரிவாயு','आपदा, सड़क, यात्रा और गैस',[
+['1070','Relief commissioner for natural calamities (state disaster control)','இயற்கைப் பேரிடர் நிவாரண ஆணையர் (மாநிலப் பேரிடர் கட்டுப்பாடு)','प्राकृतिक आपदा राहत आयुक्त (राज्य आपदा नियंत्रण)'],
+['011-24363260','National disaster control room (earthquake, flood, NDRF)','தேசியப் பேரிடர் கட்டுப்பாட்டு அறை (நிலநடுக்கம், வெள்ளம், NDRF)','राष्ट्रीय आपदा नियंत्रण कक्ष (भूकंप, बाढ़, NDRF)'],
+['1073','Road accident helpline','சாலை விபத்து உதவி எண்','सड़क दुर्घटना हेल्पलाइन'],
+['139','Railway helpline (security, medical help, enquiries)','ரயில்வே உதவி எண் (பாதுகாப்பு, மருத்துவ உதவி, விசாரணை)','रेलवे हेल्पलाइन (सुरक्षा, चिकित्सा सहायता, पूछताछ)'],
+['1800-11-1363','Tourist helpline (short number 1363)','சுற்றுலாப் பயணிகள் உதவி எண் (சுருக்க எண் 1363)','पर्यटक हेल्पलाइन (छोटा नंबर 1363)'],
+['1906','LPG gas leak','எல்பிஜி எரிவாயு கசிவு','एलपीजी गैस रिसाव']]]
+];
+const SLINKS=[['https://india.gov.in/directory/helpline','India.gov.in helpline directory','Official list of Indian government helpline numbers.'],['https://incredibleindia.gov.in/en/emergency','Incredible India: emergency numbers','Government of India tourism list of emergency numbers.']];
+const BRULES=[
+['Your deposits are insured','உங்கள் வைப்புத்தொகை காப்பீடு செய்யப்பட்டுள்ளது','आपकी जमा राशि बीमित है','If a bank fails, DICGC (a subsidiary of the Reserve Bank of India) pays each depositor up to ₹5 lakh per bank. This covers savings, current, fixed and recurring deposits, in government and private banks.','வங்கி தோல்வியடைந்தால், ஒவ்வொரு வங்கியிலும் ஒரு வைப்பாளருக்கு ₹5 லட்சம் வரை DICGC (ரிசர்வ் வங்கியின் துணை நிறுவனம்) வழங்கும். இது சேமிப்பு, நடப்பு, நிலை மற்றும் தொடர் வைப்புகளுக்குப் பொருந்தும்; அரசு மற்றும் தனியார் வங்கிகள் இரண்டிலும்.','यदि कोई बैंक विफल हो जाए, तो DICGC (भारतीय रिज़र्व बैंक की सहायक संस्था) हर बैंक में प्रत्येक जमाकर्ता को ₹5 लाख तक देती है। इसमें बचत, चालू, सावधि और आवर्ती जमा शामिल हैं, सरकारी और निजी दोनों बैंकों में।'],
+['Fraud and money taken without your consent','உங்கள் ஒப்புதல் இல்லாமல் பணம் எடுக்கப்படுதல்','आपकी सहमति के बिना पैसे निकलना','If money leaves your account without your OTP or consent, tell your bank immediately and call 1930. Under RBI\'s customer-protection rules, a fraud that is not your fault and is reported within 3 working days generally costs you nothing. Reporting late can increase your liability. RBI has also issued newer digital-fraud compensation rules, so check the latest notice on rbi.org.in.','உங்கள் OTP அல்லது ஒப்புதல் இல்லாமல் கணக்கிலிருந்து பணம் போனால், உடனே வங்கிக்குத் தெரிவித்து 1930-ஐ அழைக்கவும். ரிசர்வ் வங்கியின் வாடிக்கையாளர் பாதுகாப்பு விதிகளின்படி, உங்கள் தவறு இல்லாத மோசடியை 3 வேலை நாட்களுக்குள் தெரிவித்தால் பொதுவாக நீங்கள் இழப்பை ஏற்க வேண்டியதில்லை. தாமதித்தால் உங்கள் பொறுப்பு அதிகரிக்கக்கூடும். டிஜிட்டல் மோசடி இழப்பீடு தொடர்பான புதிய விதிகளையும் ரிசர்வ் வங்கி வெளியிட்டுள்ளது; rbi.org.in-ல் சமீபத்திய அறிவிப்பைப் பாருங்கள்.','यदि आपके OTP या सहमति के बिना खाते से पैसे निकल जाएँ, तो तुरंत बैंक को बताएँ और 1930 पर कॉल करें। RBI के ग्राहक-सुरक्षा नियमों के अनुसार, आपकी गलती के बिना हुई धोखाधड़ी की सूचना 3 कार्य-दिवस के भीतर देने पर आम तौर पर आपको कोई नुकसान नहीं उठाना पड़ता। देर करने पर आपकी ज़िम्मेदारी बढ़ सकती है। RBI ने डिजिटल धोखाधड़ी मुआवज़े के नए नियम भी जारी किए हैं; rbi.org.in पर ताज़ा सूचना देखें।'],
+['Government and private banks follow the same RBI system','அரசு மற்றும் தனியார் வங்கிகள் ஒரே ரிசர்வ் வங்கி அமைப்பைப் பின்பற்றுகின்றன','सरकारी और निजी बैंक एक ही RBI व्यवस्था का पालन करते हैं','The RBI Ombudsman complaint system covers all commercial banks (government and private), regional rural banks, some co-operative banks, some NBFCs and prepaid payment companies. Customers of government banks can also use the government grievance portal CPGRAMS.','ரிசர்வ் வங்கி ஒம்புட்ஸ்மேன் புகார் அமைப்பு அனைத்து வணிக வங்கிகளையும் (அரசு மற்றும் தனியார்), மண்டல ஊரக வங்கிகள், சில கூட்டுறவு வங்கிகள், சில NBFC-கள் மற்றும் முன்பணம் செலுத்தும் கட்டண நிறுவனங்களையும் உள்ளடக்கியது. அரசு வங்கி வாடிக்கையாளர்கள் அரசின் குறைதீர் தளமான CPGRAMS-ஐயும் பயன்படுத்தலாம்.','RBI लोकपाल की शिकायत व्यवस्था सभी वाणिज्यिक बैंकों (सरकारी और निजी), क्षेत्रीय ग्रामीण बैंकों, कुछ सहकारी बैंकों, कुछ NBFC और प्रीपेड भुगतान कंपनियों पर लागू होती है। सरकारी बैंकों के ग्राहक सरकारी शिकायत पोर्टल CPGRAMS का भी उपयोग कर सकते हैं।'],
+['Free basic account','இலவச அடிப்படைக் கணக்கு','मुफ़्त बेसिक खाता','Banks must offer a Basic Savings Bank Deposit Account (BSBDA) that needs no minimum balance. Ask your branch for it if you are charged for a low balance.','குறைந்தபட்ச இருப்பு தேவையில்லாத அடிப்படை சேமிப்புக் கணக்கை (BSBDA) வங்கிகள் வழங்க வேண்டும். குறைந்த இருப்புக்காகக் கட்டணம் வசூலிக்கப்பட்டால், உங்கள் கிளையில் இந்தக் கணக்கைக் கேளுங்கள்.','बैंकों को बेसिक सेविंग्स बैंक डिपॉज़िट अकाउंट (BSBDA) देना होता है, जिसमें न्यूनतम बैलेंस की शर्त नहीं होती। कम बैलेंस पर शुल्क लगे तो अपनी शाखा से यह खाता माँगें।']
+];
+const BSTEPS=[
+['Complain to your bank first (branch, customer care, email or app). Keep the complaint number and a copy as proof.','முதலில் உங்கள் வங்கியிடம் புகார் செய்யுங்கள் (கிளை, வாடிக்கையாளர் சேவை, மின்னஞ்சல் அல்லது செயலி). புகார் எண்ணையும் ஒரு நகலையும் ஆதாரமாக வைத்திருங்கள்.','पहले अपने बैंक में शिकायत करें (शाखा, कस्टमर केयर, ईमेल या ऐप)। शिकायत नंबर और एक प्रति सबूत के रूप में रखें।'],
+['Wait 30 days for the bank\'s reply. Some UPI and card complaints have a different time set by RBI or NPCI. If the bank replies and you are not satisfied, you can go ahead sooner.','வங்கியின் பதிலுக்கு 30 நாட்கள் காத்திருங்கள். சில UPI மற்றும் கார்டு புகார்களுக்கு ரிசர்வ் வங்கி அல்லது NPCI வேறு காலம் நிர்ணயித்திருக்கலாம். வங்கி பதிலளித்து நீங்கள் திருப்தி அடையவில்லை என்றால், முன்கூட்டியே தொடரலாம்.','बैंक के जवाब के लिए 30 दिन प्रतीक्षा करें। कुछ UPI और कार्ड शिकायतों के लिए RBI या NPCI अलग समय तय कर सकते हैं। यदि बैंक जवाब दे और आप संतुष्ट न हों, तो आप जल्दी आगे बढ़ सकते हैं।'],
+['No reply, or not satisfied? File a free complaint with the RBI Ombudsman within 90 days: online at cms.rbi.org.in, by email to crpc@rbi.org.in, or by post to the Centralised Receipt and Processing Centre, Chandigarh.','பதில் இல்லையா அல்லது திருப்தி இல்லையா? 90 நாட்களுக்குள் ரிசர்வ் வங்கி ஒம்புட்ஸ்மேனிடம் இலவசமாகப் புகார் செய்யுங்கள்: cms.rbi.org.in-ல் ஆன்லைனில், crpc@rbi.org.in-க்கு மின்னஞ்சல் மூலம், அல்லது சண்டிகரில் உள்ள மையப்படுத்தப்பட்ட பெறுதல் மற்றும் செயலாக்க மையத்துக்கு அஞ்சல் மூலம்.','जवाब नहीं मिला या संतुष्ट नहीं? 90 दिनों के भीतर RBI लोकपाल के पास मुफ़्त शिकायत करें: cms.rbi.org.in पर ऑनलाइन, crpc@rbi.org.in पर ईमेल से, या चंडीगढ़ के केंद्रीकृत प्राप्ति एवं प्रसंस्करण केंद्र को डाक से।'],
+['Need help? Call the RBI contact centre on 14448. It guides you and tells you the status, but complaints cannot be filed by phone.','உதவி வேண்டுமா? ரிசர்வ் வங்கி தொடர்பு மையத்தை 14448-ல் அழைக்கவும். அது வழிகாட்டும், நிலையைச் சொல்லும்; ஆனால் தொலைபேசியில் புகார் பதிவு செய்ய முடியாது.','मदद चाहिए? RBI संपर्क केंद्र को 14448 पर कॉल करें। यह मार्गदर्शन देता है और स्थिति बताता है, लेकिन फ़ोन पर शिकायत दर्ज नहीं होती।']
+];
+const BLINKS=[
+['https://cms.rbi.org.in/','RBI complaint portal (CMS)','Official place to file a complaint against a bank, NBFC or payment company.'],
+['https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153','RBI Ombudsman questions and answers','Official explanation of the complaint process.'],
+['https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11040','RBI rule: customer liability in unauthorised electronic transactions','The official rule on fraud and money taken without your consent.'],
+['https://www.dicgc.org.in/','DICGC deposit insurance','Official site of the deposit insurance corporation.'],
+['https://www.rbi.org.in/','Reserve Bank of India','Find all RBI rules, circulars and notices for banks.'],
+['https://pgportal.gov.in/','CPGRAMS government grievance portal','Complaints about government departments and public sector banks.'],
+['https://cybercrime.gov.in/','National Cyber Crime Reporting Portal','Report online fraud and cyber crime.'],
+['https://consumerhelpline.gov.in/','National Consumer Helpline','Consumer complaints and guidance.']
+];
+const note=()=>`<p class="m">${X('Links go to official sites. Details such as eligibility and deadlines are not stored here — confirm them on the official source (not live-verified in this app).','இணைப்புகள் அதிகாரப்பூர்வ தளங்களுக்குச் செல்லும். தகுதி, கடைசி தேதி போன்ற விவரங்கள் இங்கே சேமிக்கப்படவில்லை — அதிகாரப்பூர்வ மூலத்தில் உறுதிசெய்யவும் (இந்தச் செயலியில் நேரடியாகச் சரிபார்க்கப்படவில்லை).','लिंक आधिकारिक साइटों पर जाते हैं। पात्रता और अंतिम तारीख़ जैसी जानकारी यहाँ सहेजी नहीं गई है — कृपया आधिकारिक स्रोत पर पुष्टि करें (इस ऐप में लाइव सत्यापित नहीं)।')}</p>`;
+let DATA={"updated": "14 Nov 2026", "updated_iso": "2026-11-14", "central": [{"n": "PM-KISAN", "d": "Income support of ₹6,000 a year for farmer families.", "u": "https://pmkisan.gov.in/", "c": {"occ": ["farmer"]}}, {"n": "Ayushman Bharat (PM-JAY)", "d": "Health cover up to ₹5 lakh per family per year at listed hospitals. Citizens aged 70+ are also covered.", "u": "https://pmjay.gov.in/", "c": {"low": 1, "or70": 1}}, {"n": "PM Ujjwala Yojana", "d": "LPG connection support for women from poor households.", "u": "https://www.pmuy.gov.in/", "c": {"gen": "f", "low": 1, "amin": 18}}, {"n": "PM Awas Yojana", "d": "Housing support for eligible families without a pakka house.", "u": "https://pmaymis.gov.in/", "c": {"nohigh": 1, "amin": 18}}, {"n": "Atal Pension Yojana", "d": "Monthly pension after age 60 for unorganised-sector workers.", "u": "https://www.jansuraksha.gov.in/", "c": {"amin": 18, "amax": 40}}, {"n": "PM Suraksha Bima Yojana", "d": "Accident insurance of ₹2 lakh for a very small yearly premium.", "u": "https://www.jansuraksha.gov.in/", "c": {"amin": 18, "amax": 70}}, {"n": "PM Jeevan Jyoti Bima Yojana", "d": "Life insurance of ₹2 lakh for a small yearly premium.", "u": "https://www.jansuraksha.gov.in/", "c": {"amin": 18, "amax": 50}}, {"n": "National Scholarship Portal", "d": "Central and state scholarships for school and college students.", "u": "https://scholarships.gov.in/", "c": {"occ": ["student"]}}, {"n": "PM Vishwakarma", "d": "Training, toolkit support and loans for traditional artisans.", "u": "https://pmvishwakarma.gov.in/", "c": {"occ": ["artisan"], "amin": 18}}, {"n": "PM SVANidhi", "d": "Working-capital loans for street vendors.", "u": "https://pmsvanidhi.mohua.gov.in/", "c": {"occ": ["vendor"]}}, {"n": "MUDRA Loans", "d": "Loans for small non-farm businesses.", "u": "https://www.mudra.org.in/", "c": {"occ": ["business", "vendor", "artisan"], "amin": 18}}, {"n": "MGNREGA", "d": "Guaranteed rural wage work for adult members of rural households.", "u": "https://nrega.nic.in/", "c": {"occ": ["worker"], "amin": 18}}, {"n": "NSAP Old-Age Pension", "d": "Pension for senior citizens from poor households.", "u": "https://nsap.nic.in/", "c": {"amin": 60, "low": 1}}, {"n": "Sukanya Samriddhi Yojana", "d": "Savings scheme for a girl child (account opened before she turns 10).", "u": "https://www.indiapost.gov.in/", "c": {"gen": "f", "amax": 10}}, {"n": "Skill India Digital", "d": "Skill training and certificates for youth.", "u": "https://www.skillindiadigital.gov.in/", "c": {"amin": 15}}], "states": {"TN": {"name": "Tamil Nadu", "note": "Tamil Nadu has a new government since May 2026 and several schemes are changing (for example a promised ₹2,500 for women and new allowances for unemployed youth). Only schemes confirmed as running are listed here. For the full official list see the Tamil Nadu DBT portal.", "portal": "https://dbt.tn.gov.in/statedbtportal/scheme/schemelist", "schemes": [{"n": "Kalaignar Magalir Urimai Thogai", "d": "₹1,000 a month for eligible women heads of family (woman aged 21+, family income under ₹2.5 lakh, other conditions apply). A rise to ₹2,500 has been promised but had not started when last checked. Last checked 14 Nov 2026.", "u": "https://kmut.tn.gov.in/", "c": {"gen": "f", "amin": 21, "low": 1}}, {"n": "CM's Comprehensive Health Insurance (CMCHIS)", "d": "Free treatment at listed hospitals. News (Oct 2026) reports the cover rising to ₹25 lakh per family and the income limit to ₹2.5 lakh; the start date is not confirmed. Last checked 14 Nov 2026.", "u": "https://myscheme.gov.in/schemes/cmchis", "c": {"low": 1}}, {"n": "Free bus travel for women (Vidiyal / Vettri Payanam)", "d": "Free travel for women and transgender persons in Tamil Nadu government town buses; extended on 2 Oct 2026 to more bus types (express, deluxe, mofussil ordinary). Last checked 14 Nov 2026.", "u": "https://www.tn.gov.in/", "c": {"gen": ["f", "o"]}}, {"n": "Pudhumai Penn", "d": "₹1,000 a month for girls from government schools who go on to higher education. Continuing under the new government. Last checked 14 Nov 2026.", "u": "https://www.tn.gov.in/", "c": {"gen": "f", "occ": ["student"]}}, {"n": "Tamil Pudhalvan", "d": "₹1,000 a month for boys from government schools who go on to higher education. Continuing under the new government. Last checked 14 Nov 2026.", "u": "https://www.tn.gov.in/", "c": {"gen": "m", "occ": ["student"]}}, {"n": "Free electricity (domestic)", "d": "200 units free for household consumers using up to 500 units (from 10 May 2026); a part subsidy for 201–500 units. Last checked 14 Nov 2026.", "u": "https://www.tn.gov.in/", "c": {}}, {"n": "Naan Mudhalvan", "d": "Free skill training and job-readiness courses for Tamil Nadu students and youth.", "u": "https://www.naanmudhalvan.tn.gov.in/", "c": {"occ": ["student"], "amin": 15}}], "scholarships": [{"n": "Post-Matric Scholarship for BC / MBC / minority students", "d": "For college students from Backward Class, Most Backward Class and minority communities (income limits apply for some courses). The 2026–27 round closed on 21 Oct 2026; watch for the next round. Apply through your college scholarship coordinator. Last checked 14 Nov 2026.", "u": "https://umis.tn.gov.in/", "c": {"occ": ["student"], "cm": ["bc", "mbc", "min"]}}, {"n": "Post-Matric Scholarship for SC / ST students", "d": "For SC and ST students in approved courses; applied for through your college (TNSSP portal). Last checked 14 Nov 2026.", "u": "https://www.tn.gov.in/", "c": {"occ": ["student"], "cm": ["sc", "st"]}}, {"n": "Free education for BC / MBC / DNC students", "d": "Free education for 3-year degree, polytechnic or professional courses; family income limit is around ₹50,000 a year. Apply at the District Backward Classes Welfare Office. Last checked 14 Nov 2026.", "u": "https://www.bcmbcmw.tn.gov.in/", "c": {"occ": ["student"], "cm": ["bc", "mbc"], "low": 1}}, {"n": "7.5% reservation for government school students", "d": "Students who studied Class 6–12 in a Tamil Nadu government school get 7.5% of seats in engineering (and other professional courses), with full tuition fee waiver. Last checked 14 Nov 2026.", "u": "https://dte.tn.gov.in/reservation-scheme", "c": {"occ": ["student"], "amin": 15}}, {"n": "EVR Nagammai Scholarship", "d": "For girl students in postgraduate arts or science courses at recognised Tamil Nadu colleges. Apply through your college. Last checked 14 Nov 2026.", "u": "https://tndce.tn.gov.in/Home/scholarship", "c": {"gen": "f", "occ": ["student"], "amin": 20}}, {"n": "Vidyadhan Tamil Nadu (private foundation)", "d": "Support for Plus One and Plus Two students with good Class 10 marks and family income under ₹2 lakh. Run by the Sarojini Damodaran Foundation, not by the government. Last checked 14 Nov 2026.", "u": "https://www.vidyadhan.org/", "c": {"occ": ["student"], "low": 1, "amin": 15, "amax": 19}}], "scholarship_note": "More Tamil Nadu scholarships are listed on the official scholarship portal.", "scholarship_portal": "https://tndce.tn.gov.in/Home/scholarship"}}};
+fetch('schemes.json',{cache:'no-cache'}).then(r=>r.ok?r.json():0).then(x=>{if(x&&x.central&&x.states)DATA=x}).catch(()=>{});
+const okS=(c,a,g,o,i,cm)=>(!c.cm||c.cm.includes(cm))&&(!c.amin||a>=c.amin)&&(!c.amax||a<=c.amax)&&(!c.gen||[].concat(c.gen).includes(g))&&(!c.occ||c.occ.includes(o))&&(!c.low||i==='low'||(c.or70&&a>=70))&&(!c.nohigh||i!=='high');
+function findSch(){const a=parseInt($('ea').value),g=$('eg').value,o=$('eo').value,i=$('ei').value,st=$('es').value,cm=$('ec').value;if(!(a>0&&a<120))return toast(t('invalid'));S.st=st;save();const m=l=>l.filter(x=>okS(x.c,a,g,o,i,cm)).map(x=>link(x.u,x.n,x.d,1)).join(''),e=`<div class="emp">${t('none')}</div>`;let h=`<h2>${t('cen')}</h2><div class="c">${m(DATA.central)||e}</div>`;if(st==='TN'){const T=DATA.states.TN;h+=`<h2>${esc(X(T.name,'தமிழ்நாடு','तमिलनाडु'))}</h2><div class="c">${m(T.schemes)||e}</div>${o==='student'?`<h2>${esc(X(T.name,'தமிழ்நாடு','तमिलनाडु'))} – ${t('schol')}</h2><div class="c">${m(T.scholarships)||e}</div><p class="m">${esc(T.scholarship_note)} <a href="${T.scholarship_portal}" target="_blank" rel="noopener noreferrer">${t('schp')}</a></p>`:''}<p class="m">${esc(T.note)} <a href="${T.portal}" target="_blank" rel="noopener noreferrer">${t('tndbt')}</a></p>`;}else if(st==='OT')h+=`<div class="c"><p>${X('State schemes for your state: open ','உங்கள் மாநிலத் திட்டங்களுக்கு: ','अपने राज्य की योजनाओं के लिए: ')}<a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener noreferrer">MyScheme</a>${X(' and choose your state.',' ஐத் திறந்து உங்கள் மாநிலத்தைத் தேர்வு செய்யவும்.',' खोलें और अपना राज्य चुनें।')}</p></div>`;{const d=esc(DATA.updated),ag=ageD();h+=(ag!==null&&ag>30?`<p class="m" style="color:var(--saf)">⚠ ${t('stale')}</p>`:'')+`<p class="m">${X(`Possible matches from the basic details you gave. Schemes last checked: ${d}. Final eligibility, amounts and dates are decided by the official portal; please confirm there.`,`நீங்கள் கொடுத்த அடிப்படை விவரங்களின்படி சாத்தியமான திட்டங்கள். திட்டங்கள் கடைசியாகச் சரிபார்த்தது: ${d}. இறுதித் தகுதி, தொகை, தேதிகளை அதிகாரப்பூர்வ தளமே முடிவு செய்யும்; அங்கு உறுதிசெய்யவும்.`,`आपकी दी गई बुनियादी जानकारी के आधार पर संभावित योजनाएँ। योजनाएँ अंतिम बार जाँची गईं: ${d}। अंतिम पात्रता, राशि और तारीख़ें आधिकारिक पोर्टल तय करता है; कृपया वहाँ पुष्टि करें।`)}</p>`}$('er').innerHTML=h}
+function speak(){if(!window.speechSynthesis)return toast('Not supported');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('main').innerText.slice(0,3000));u.lang={en:'en-IN',ta:'ta-IN',hi:'hi-IN'}[S.lang]||'en-IN';speechSynthesis.speak(u)}
+function expData(){const b=new Blob([JSON.stringify({notes:S.notes,tasks:S.tasks,fav:S.fav})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='jeevan-plus-backup.json';a.click()}
+function impData(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.notes)||!Array.isArray(d.tasks))throw 0;S.notes=d.notes;S.tasks=d.tasks;if(Array.isArray(d.fav))S.fav=d.fav;save();draw();toast(t('saved'))}catch(e){toast(t('invalid'))}};r.readAsText(f)}
+const P={
+home(){
+return`<h1>${t('welcome')}</h1><p class="m">${t('sub')}</p><div class="g"><div class="c"><div class="m">${t('weather')}</div><div id="hw">${S.wx?'…':`<div class="big">—</div><a href="#weather">${t('wset')}</a>`}</div></div></div>
+<div class="c"><a href="tel:112"><button class="d" style="width:100%">📞 ${X('Emergency: call 112','அவசரம்: 112-ஐ அழைக்கவும்','आपातकाल: 112 पर कॉल करें')}</button></a></div>
+<div class="c"><h2>${t('quick')}</h2><div class="row">${['elig','gov','jobs','bank','near','sos','tools'].map(r=>`<a href="#${r}"><button class="p" style="width:100%">${t(r)}</button></a>`).join('')}</div></div>
+<div class="c"><h2>${X('All government schemes','அனைத்து அரசுத் திட்டங்களும்','सभी सरकारी योजनाएँ')}</h2><p class="m">${X('Search every scheme on myScheme, the official national platform.','அதிகாரப்பூர்வ தேசிய தளமான myScheme-ல் அனைத்துத் திட்டங்களையும் தேடுங்கள்.','आधिकारिक राष्ट्रीय मंच myScheme पर सभी योजनाएँ खोजें।')}</p><a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener noreferrer"><button class="p">myScheme ↗</button></a></div>
+<div class="c"><h2>★ ${t('favs')}</h2>${favList()}</div>
+<div class="c"><h2>${t('elig')}</h2><p class="m">${t('eligs')}</p><a href="#elig"><button class="p">${t('find')}</button></a></div><p class="m">${t('disc')}</p>`},
+elig(){const o=(a)=>a.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');return`<h1>${t('elig')}</h1><p class="m">${t('eligs')}</p><div class="c"><div class="row"><input id="ea" type="number" min="1" max="119" placeholder="${X('Age','வயது','आयु')}" aria-label="${X('Age','வயது','आयु')}"><select id="eg" aria-label="${X('Gender','பாலினம்','लिंग')}">${o([['m',X('Male','ஆண்','पुरुष')],['f',X('Female','பெண்','महिला')],['o',X('Other','மற்றவை','अन्य')]])}</select></div><div class="row" style="margin-top:8px"><select id="eo" aria-label="${X('Occupation','தொழில்','व्यवसाय')}">${o([['student',X('Student','மாணவர்','छात्र')],['farmer',X('Farmer','விவசாயி','किसान')],['worker',X('Daily-wage / rural worker','தினக்கூலி / ஊரக தொழிலாளர்','दिहाड़ी / ग्रामीण मज़दूर')],['business',X('Small business owner','சிறு தொழில் உரிமையாளர்','छोटे व्यवसायी')],['artisan',X('Artisan / craftsperson','கைவினைஞர்','कारीगर')],['vendor',X('Street vendor','தெருவோர வியாபாரி','रेहड़ी-पटरी विक्रेता')],['other',X('Other / unemployed','மற்றவை / வேலையின்மை','अन्य / बेरोज़गार')]])}</select><select id="ei" aria-label="${X('Family income','குடும்ப வருமானம்','पारिवारिक आय')}">${o([['low',X('Family income below ₹3 lakh / year','குடும்ப வருமானம் ஆண்டுக்கு ₹3 லட்சத்திற்குக் கீழ்','पारिवारिक आय ₹3 लाख / वर्ष से कम')],['mid',X('₹3 – 8 lakh / year','₹3 – 8 லட்சம் / ஆண்டு','₹3 – 8 लाख / वर्ष')],['high',X('Above ₹8 lakh / year','₹8 லட்சத்திற்கு மேல் / ஆண்டு','₹8 लाख / वर्ष से ऊपर')]])}</select></div><div class="row" style="margin-top:8px"><select id="ec" aria-label="${X('Community','சமூகம்','वर्ग')}"><option value="gen">${X('Community: General / OC','சமூகம்: பொது / OC','वर्ग: सामान्य / OC')}</option><option value="bc">BC</option><option value="mbc">MBC / DNC</option><option value="sc">SC</option><option value="st">ST</option><option value="min">${X('Minority','சிறுபான்மையினர்','अल्पसंख्यक')}</option></select></div><div class="row" style="margin-top:8px"><select id="es" aria-label="${X('State','மாநிலம்','राज्य')}"><option value="" ${S.st===''?'selected':''}>${X('All India (central only)','இந்தியா முழுவதும் (மத்தியத் திட்டங்கள் மட்டும்)','पूरा भारत (केवल केंद्रीय)')}</option><option value="TN" ${S.st===undefined||S.st==='TN'?'selected':''}>${X('Tamil Nadu','தமிழ்நாடு','तमिलनाडु')}</option><option value="OT" ${S.st=='OT'?'selected':''}>${X('Other state','மற்ற மாநிலம்','अन्य राज्य')}</option></select></div><button class="p" style="margin-top:10px;width:100%" onclick="findSch()">${t('find')}</button></div><div id="er"></div><p class="m">${t('lastc')}: ${esc(DATA.updated)}</p><p class="m">${t('disc')}</p>`},
+gov(){return`<h1>${t('gov')}</h1><div class="c">${GOV.map(x=>link(...x)).join('')}</div>${note()}<p class="m">${t('disc')}</p>`},
+jobs(){return`<h1>${t('jobs')}</h1><div class="c">${JOB.map(x=>link(...x)).join('')}</div>${note()}<p class="m">${X('No live vacancy listings are shown, to avoid presenting unverified openings.','சரிபார்க்கப்படாத வேலை வாய்ப்புகளைக் காட்டாமல் இருக்க, நேரடி காலிப்பணி பட்டியல்கள் காட்டப்படுவதில்லை.','असत्यापित रिक्तियाँ न दिखाने के लिए यहाँ लाइव रिक्ति सूची नहीं दिखाई जाती।')}</p>`},
+bank(){const c=r=>`<div class="c"><h2>${esc(X(r[0],r[1],r[2]))}</h2><p>${esc(X(r[3],r[4],r[5]))}</p></div>`;return`<h1>${X('Do banks follow the rules?','வங்கிகள் விதிகளைப் பின்பற்றுகின்றனவா?','क्या बैंक नियमों का पालन करते हैं?')}</h1><p class="m">${X('The same Reserve Bank of India (RBI) rules apply to government and private banks. If a bank does not follow them, you can complain. These are the rules that matter most to customers, and how to complain.','ஒரே ரிசர்வ் வங்கி (RBI) விதிகள் அரசு மற்றும் தனியார் வங்கிகளுக்குப் பொருந்தும். ஒரு வங்கி அவற்றைப் பின்பற்றவில்லை என்றால் நீங்கள் புகார் செய்யலாம். வாடிக்கையாளர்களுக்கு முக்கியமான விதிகளும், புகார் செய்யும் முறையும் இங்கே.','सरकारी और निजी बैंकों पर भारतीय रिज़र्व बैंक (RBI) के एक जैसे नियम लागू होते हैं। यदि कोई बैंक उनका पालन न करे, तो आप शिकायत कर सकते हैं। ग्राहकों के लिए सबसे ज़रूरी नियम और शिकायत का तरीका यहाँ है।')}</p>`+BRULES.map(c).join('')+`<div class="c"><h2>${X('How to complain','புகார் செய்வது எப்படி','शिकायत कैसे करें')}</h2><ol>${BSTEPS.map(s=>`<li>${esc(X(...s))}</li>`).join('')}</ol><p>${X('The Ombudsman can order compensation of up to ₹30 lakh for loss caused by the bank, and up to ₹3 lakh for harassment or mental agony (RBI Integrated Ombudsman Scheme 2026, in force from 1 July 2026).','வங்கியால் ஏற்பட்ட இழப்புக்கு ₹30 லட்சம் வரையும், துன்புறுத்தல் அல்லது மன உளைச்சலுக்கு ₹3 லட்சம் வரையும் இழப்பீடு வழங்க ஒம்புட்ஸ்மேன் உத்தரவிடலாம் (ரிசர்வ் வங்கி ஒருங்கிணைந்த ஒம்புட்ஸ்மேன் திட்டம் 2026, 1 ஜூலை 2026 முதல் அமலில்).','बैंक की वजह से हुए नुकसान के लिए ₹30 लाख तक और उत्पीड़न या मानसिक पीड़ा के लिए ₹3 लाख तक का मुआवज़ा देने का आदेश लोकपाल दे सकता है (RBI एकीकृत लोकपाल योजना 2026, 1 जुलाई 2026 से लागू)।')}</p></div><div class="c"><h2>${X('Other ways to complain','புகார் செய்ய மற்ற வழிகள்','शिकायत के अन्य तरीके')}</h2><p>${X('Online fraud: call 1930 and report at cybercrime.gov.in. Consumer complaints: National Consumer Helpline 1915. Government banks: CPGRAMS (pgportal.gov.in).','ஆன்லைன் மோசடி: 1930-ஐ அழைத்து cybercrime.gov.in-ல் புகார் செய்யுங்கள். நுகர்வோர் புகார்: தேசிய நுகர்வோர் உதவி எண் 1915. அரசு வங்கிகள்: CPGRAMS (pgportal.gov.in).','ऑनलाइन धोखाधड़ी: 1930 पर कॉल करें और cybercrime.gov.in पर शिकायत करें। उपभोक्ता शिकायत: राष्ट्रीय उपभोक्ता हेल्पलाइन 1915। सरकारी बैंक: CPGRAMS (pgportal.gov.in)।')}</p><div class="row"><a href="tel:14448"><button>📞 14448 RBI</button></a><a href="tel:1930"><button>📞 1930 ${X('Cyber fraud','சைபர் மோசடி','साइबर धोखाधड़ी')}</button></a></div></div><div class="c"><h2>${X('Official links','அதிகாரப்பூர்வ இணைப்புகள்','आधिकारिक लिंक')}</h2>${BLINKS.map(x=>link(...x)).join('')}</div><p class="m">${X(`General information, not legal advice. Rules change, so confirm on rbi.org.in. RBI publishes many more rules; this page shows the main ones for customers. Last checked ${INFO_DATE}.`,`இது பொதுவான தகவல், சட்ட ஆலோசனை அல்ல. விதிகள் மாறும்; rbi.org.in-ல் உறுதிசெய்யுங்கள். ரிசர்வ் வங்கி இன்னும் பல விதிகளை வெளியிடுகிறது; இந்தப் பக்கம் வாடிக்கையாளர்களுக்கான முக்கிய விதிகளை மட்டும் காட்டுகிறது. கடைசியாகச் சரிபார்த்தது ${INFO_DATE}.`,`यह सामान्य जानकारी है, कानूनी सलाह नहीं। नियम बदलते हैं, इसलिए rbi.org.in पर पुष्टि करें। RBI और भी कई नियम जारी करता है; यह पेज ग्राहकों के लिए मुख्य नियम दिखाता है। अंतिम जाँच ${INFO_DATE}।`)}</p><p class="m">${t('disc')}</p>`},
+sos(){return`<h1>${t('sos')}</h1><div class="c"><a href="tel:112"><button class="d" style="width:100%;font-size:20px">📞 ${X('In danger? Call 112','ஆபத்தா? 112-ஐ அழைக்கவும்','खतरे में? 112 पर कॉल करें')}</button></a></div><p class="m">${X('Tap Call to open your phone dialer. Nothing is dialled until you press the call button on your phone.','அழை என்பதை அழுத்தினால் உங்கள் தொலைபேசியின் டயலர் திறக்கும். உங்கள் தொலைபேசியில் அழைப்புப் பொத்தானை அழுத்தும் வரை எதுவும் அழைக்கப்படாது.','कॉल दबाने पर आपके फ़ोन का डायलर खुलता है। जब तक आप फ़ोन पर कॉल बटन नहीं दबाते, कुछ भी डायल नहीं होता।')}</p>`+SOS.map(g=>`<div class="c"><h2>${esc(X(g[0],g[1],g[2]))}</h2>${g[3].map(i=>`<div class="li"><div><b style="font-size:20px">${esc(i[0])}</b><div class="m">${esc(X(i[1],i[2],i[3]))}</div></div><a href="tel:${i[0].replace(/[^0-9+]/g,'')}"><button class="p" aria-label="${esc(X('Call','அழை','कॉल'))} ${esc(i[0])}">📞 ${X('Call','அழை','कॉल')}</button></a></div>`).join('')}</div>`).join('')+`<div class="c"><h2>${X('Where these numbers come from','இந்த எண்கள் எங்கிருந்து','ये नंबर कहाँ से हैं')}</h2>${SLINKS.map(x=>link(...x)).join('')}</div><p class="m">${X(`Last checked ${INFO_DATE} on official government pages. Some numbers are run by state governments and may not work in every state. If a number does not connect, call 112.`,`அதிகாரப்பூர்வ அரசுப் பக்கங்களில் ${INFO_DATE} அன்று சரிபார்க்கப்பட்டது. சில எண்களை மாநில அரசுகள் நடத்துகின்றன; எல்லா மாநிலங்களிலும் செயல்படாமல் போகலாம். ஓர் எண் இணையவில்லை என்றால் 112-ஐ அழைக்கவும்.`,`आधिकारिक सरकारी पेजों पर ${INFO_DATE} को जाँचा गया। कुछ नंबर राज्य सरकारें चलाती हैं और हर राज्य में काम नहीं कर सकते। नंबर न लगे तो 112 पर कॉल करें।`)}</p>`},
+near(){return`<h1>${t('near')}</h1><div class="c"><div class="row"><input id="nl" placeholder="${X('City / area (or leave empty to use GPS)','நகரம் / பகுதி (அல்லது GPS-க்கு காலியாக விடவும்)','शहर / इलाका (या GPS के लिए खाली छोड़ें)')}" aria-label="Location"></div><p class="m">${X(`${t('loc')}: leave the box empty and tap a button.`,`${t('loc')}: பெட்டியைக் காலியாக விட்டு ஒரு பொத்தானை அழுத்தவும்.`,`${t('loc')}: बॉक्स खाली छोड़कर कोई बटन दबाएँ।`)}</p><div class="row" style="margin-top:10px">${[['Hospitals','மருத்துவமனைகள்','अस्पताल'],['Clinics','கிளினிக்குகள்','क्लिनिक'],['Pharmacies','மருந்தகங்கள்','दवा की दुकानें'],['Government offices','அரசு அலுவலகங்கள்','सरकारी कार्यालय'],['ATMs','ஏடிஎம்','एटीएम'],['Police stations','காவல் நிலையங்கள்','पुलिस थाने'],['Bus stations','பேருந்து நிலையங்கள்','बस स्टेशन']].map(x=>`<button onclick="nearGo('${x[0]}')">${X(...x)}</button>`).join('')}</div></div><p class="m">${X('Opens Google Maps search in a new tab, which shows real addresses, phone numbers and directions. A built-in places API is not configured.','புதிய தாவலில் Google Maps தேடலைத் திறக்கும்; அதில் உண்மையான முகவரிகள், தொலைபேசி எண்கள், வழிகள் காட்டப்படும். உள்ளமைந்த இடங்கள் API இல்லை.','नए टैब में Google Maps खोज खुलती है, जिसमें असली पते, फ़ोन नंबर और रास्ते दिखते हैं। ऐप में अलग से प्लेसेज़ API नहीं है।')}</p>`},
+weather(){return`<h1>${t('weather')}</h1><div class="c"><div class="row"><input id="wc" placeholder="${t('city')}" aria-label="${t('city')}" onkeydown="if(event.key==='Enter')getWeather()"><button class="p" onclick="getWeather()">${t('go')}</button><button onclick="myLoc()">${t('myloc')}</button></div><div id="wr" style="margin-top:12px"></div><p class="m" style="margin-top:10px">Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · Official forecasts: <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener noreferrer">India Meteorological Department</a></p></div>`},
+tools(){const s=(h,b)=>`<div class="c"><h2>${h}</h2>${b}</div>`,i=(id,p,ty='number')=>`<input id="${id}" type="${ty}" placeholder="${p}" aria-label="${p}" oninput="calc()" step="any">`;
+return`<h1>${t('tools')}</h1><div class="g">`+
+s(X('Calculator','கணிப்பான்','कैलकुलेटर'),`<input id="k" placeholder="e.g. (12+8)*3" aria-label="Expression" oninput="calc()"><p id="r0" class="big"></p>`)+
+s(X('Percentage','சதவீதம்','प्रतिशत'),`<div class="row">${i('p1','Percent %')}${i('p2','Of value')}</div><p id="r1" class="big"></p>`)+
+s(X('Age','வயது','आयु'),`<input id="ag" type="date" aria-label="Birth date" oninput="calc()"><p id="r2" class="big"></p>`)+
+s(X('Date difference','தேதி வேறுபாடு','तारीख़ का अंतर'),`<div class="row"><input id="d1" type="date" oninput="calc()" aria-label="From"><input id="d2" type="date" oninput="calc()" aria-label="To"></div><p id="r3" class="big"></p>`)+
+s(X('Unit converter','அலகு மாற்றி','इकाई बदलें'),`<div class="row">${i('u1','Value')}<select id="u2" onchange="calc()"><option value="2.20462">kg → lb</option><option value="0.453592">lb → kg</option><option value="0.621371">km → mi</option><option value="1.609344">mi → km</option><option value="C">°C → °F</option><option value="F">°F → °C</option></select></div><p id="r4" class="big"></p>`)+
+s(X('GST','ஜிஎஸ்டி','जीएसटी'),`<div class="row">${i('g1','Amount ₹')}<select id="g2" onchange="calc()"><option>5</option><option>12</option><option selected>18</option><option>28</option></select></div><label class="m"><input type="checkbox" id="g3" onchange="calc()" style="min-height:0"> Amount includes GST</label><p id="r5" class="big"></p>`)+
+s(X('EMI','இஎம்ஐ','ईएमआई'),`<div class="row">${i('e1','Loan ₹')}${i('e2','Rate % p.a.')}${i('e3','Months')}</div><p id="r6" class="big"></p><p class="m">Standard reducing-balance formula; actual lender figures may differ.</p>`)+
+s(X('Savings goal','சேமிப்பு இலக்கு','बचत लक्ष्य'),`<div class="row">${i('s1','Goal ₹')}${i('s2','Saved ₹')}${i('s3','Months')}</div><p id="r7" class="big"></p><p class="m">Simple estimate without interest; not guaranteed.</p>`)+`</div>`},
+notes(){return`<h1>${t('notes')}</h1><div class="g"><div class="c"><h2>${X('Notes','குறிப்புகள்','नोट्स')}</h2><input id="nt" placeholder="${t('title')}" maxlength="80" aria-label="${t('title')}"><textarea id="nb" rows="3" style="width:100%;margin:8px 0" aria-label="Note"></textarea><button class="p" onclick="addNote()">${t('add')}</button><div id="nl2"></div></div>
+<div class="c"><h2>${X('Tasks','பணிகள்','कार्य')}</h2><div class="row"><input id="tt" placeholder="${t('title')}" maxlength="80" aria-label="${t('title')}"><input id="tdue" type="date" aria-label="${t('due')}"><button class="p" onclick="addTask()">${t('add')}</button></div><select id="tf" onchange="tasks()" style="margin:8px 0" aria-label="Filter"><option value="">${t('all')}</option><option value="p">${t('pending')}</option><option value="c">${t('done')}</option></select><div id="tl"></div><p class="m">${X('Reminders are not sent in the background; due dates are for your reference.','நினைவூட்டல்கள் பின்னணியில் அனுப்பப்படாது; முடிவு தேதிகள் உங்கள் குறிப்புக்கு மட்டும்.','रिमाइंडर बैकग्राउंड में नहीं भेजे जाते; अंतिम तिथियाँ केवल आपके संदर्भ के लिए हैं।')}</p></div></div>`},
+set(){return`<h1>${t('set')}</h1><div class="c"><div class="row"><label>${t('lang')}<br><select onchange="S.lang=this.value;save();draw()"><option value="en" ${S.lang=='en'?'selected':''}>English</option><option value="ta" ${S.lang=='ta'?'selected':''}>தமிழ்</option><option value="hi" ${S.lang=='hi'?'selected':''}>हिन्दी</option></select></label><label>${t('theme')}<br><select onchange="S.theme=this.value;save();draw()"><option value="dark" ${S.theme=='dark'?'selected':''}>${t('dark')}</option><option value="light" ${S.theme=='light'?'selected':''}>${t('light')}</option></select></label></div></div>
+<div class="c"><h2>${t('inst')}</h2><p class="m">${t('insth')}</p><button id="ib" class="p" onclick="doInstall()" style="${DP&&!isApp()?'':'display:none'}">${t('instb')}</button>${isApp()?`<p class="m">${t('insta')}</p>`:`<p class="m">${t(plat())}</p>`}</div>
+<div class="c"><h2>${t('bk')}</h2><p class="m">${t('bkh')}</p><div class="row"><button onclick="expData()">${t('exp')}</button><label><button onclick="this.nextElementSibling.click()">${t('imp')}</button><input type="file" accept=".json,application/json" hidden onchange="impData(this.files[0])"></label></div></div>
+<div class="c"><h2>${X('Privacy','தனியுரிமை','गोपनीयता')}</h2><p>${X('All data stays in this browser on this device (local storage). Your notes and tasks are never sent to a server. Only the city or approximate location you use for weather is sent to Open-Meteo. Nothing syncs between devices. It is not encrypted or backed up. Never enter Aadhaar numbers, bank passwords, OTPs or UPI PINs. If you use the Jeeva helper microphone, the speech service of your phone (usually Google) may process your voice; this app does not record or keep it. When you are online, the Jeeva helper sends your question text to an AI service (Google Gemini, through a relay server) to answer; on Google’s free service this text may be used to improve their products, so never type personal details.','எல்லா தரவும் இந்தச் சாதனத்தின் உலாவியில் (local storage) மட்டுமே இருக்கும். உங்கள் குறிப்புகளும் பணிகளும் எந்த சர்வருக்கும் அனுப்பப்படாது. வானிலைக்கு நீங்கள் பயன்படுத்தும் நகரம் அல்லது தோராயமான இடம் மட்டும் Open-Meteo-க்கு அனுப்பப்படும். சாதனங்களுக்கு இடையே ஒத்திசைவு இல்லை. தரவு மறைகுறியாக்கப்படவோ காப்புப்பிரதி எடுக்கப்படவோ இல்லை. ஆதார் எண், வங்கி கடவுச்சொல், OTP, UPI PIN ஆகியவற்றை ஒருபோதும் உள்ளிடாதீர்கள். ஜீவா உதவியாளரின் மைக்கைப் பயன்படுத்தினால், உங்கள் தொலைபேசியின் பேச்சு சேவை (பொதுவாக Google) உங்கள் குரலைச் செயலாக்கலாம்; இந்தச் செயலி அதைப் பதிவு செய்யாது, சேமிக்காது. இணையத்தில் இருக்கும்போது, ஜீவா உதவியாளர் பதில் சொல்ல உங்கள் கேள்வியின் உரையை ஒரு AI சேவைக்கு (Google Gemini, ஒரு இடைநிலை சர்வர் வழியாக) அனுப்புகிறது; Google-இன் இலவச சேவையில் இந்த உரை அவர்கள் தயாரிப்புகளை மேம்படுத்தப் பயன்படுத்தப்படலாம், எனவே தனிப்பட்ட விவரங்களை ஒருபோதும் உள்ளிடாதீர்கள்.','सारा डेटा इसी डिवाइस के ब्राउज़र (लोकल स्टोरेज) में रहता है। आपके नोट्स और कार्य कभी किसी सर्वर पर नहीं भेजे जाते। मौसम के लिए आप जो शहर या अनुमानित लोकेशन इस्तेमाल करते हैं, केवल वही Open-Meteo को भेजी जाती है। डिवाइसों के बीच सिंक नहीं होता। डेटा एन्क्रिप्ट या बैकअप नहीं होता। आधार नंबर, बैंक पासवर्ड, OTP या UPI PIN कभी दर्ज न करें। जीवा सहायक का माइक इस्तेमाल करने पर आपके फ़ोन की स्पीच सेवा (आमतौर पर Google) आपकी आवाज़ प्रोसेस कर सकती है; यह ऐप उसे रिकॉर्ड या सेव नहीं करता। ऑनलाइन होने पर जीवा सहायक जवाब देने के लिए आपके सवाल का टेक्स्ट एक AI सेवा (Google Gemini, एक रिले सर्वर के ज़रिए) को भेजता है; Google की मुफ़्त सेवा में यह टेक्स्ट उनके उत्पाद बेहतर करने में इस्तेमाल हो सकता है, इसलिए निजी जानकारी कभी न लिखें।')}</p><button class="d" onclick="wipe()">${t('wipe')}</button></div><p class="m">${t('disc')}</p>`},
+help(){return`<h1>${t('help')}</h1><div class="c"><div class="row"><input id="hq" placeholder="Ask: where can I find schemes?" aria-label="Question"><button class="p" onclick="ask()">Ask</button></div><div id="ha" style="margin-top:10px"></div><p class="m">Basic keyword guide, not an AI service; it only points you to the right feature.</p></div>`}};
+const IDX=[['eligible eligibility finder','elig'],['scheme scholarship pension aadhaar digilocker umang govt government','gov'],['job exam internship career resume','jobs'],['hospital pharmacy atm police nearby','near'],['calculator gst emi age percent unit savings','tools'],['weather rain temperature','weather'],['note task todo reminder','notes'],['bank rbi complaint ombudsman fraud loan atm upi account deposit refund rules','bank'],['emergency police ambulance fire helpline number 112 100 108 sos women child','sos'],['language theme tamil dark light delete privacy','set']];
+function route(q){q=q.trim().toLowerCase();if(!q)return;const m=IDX.find(([k])=>q.split(/\s+/).some(w=>w.length>2&&k.includes(w)))||R.map(r=>[r,r]).find(([k,r])=>t(r).toLowerCase().includes(q));return m&&m[1]}
+function ask(){const r=route($('hq').value);$('ha').innerHTML=r?`Try <a href="#${r}"><b>${t(r)}</b></a>.`:'No match. Try words like scheme, job, calculator.'}
+const WC=c=>t(c===0?'w0':c<=3?'w1':c<=48?'w2':c<=57?'w3':c<=67?'w4':c<=77?'w5':c<=82?'w6':'w7');
+async function wxFetch(la,lo){const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation,weather_code&timezone=auto`);if(!r.ok)throw 0;return (await r.json()).current}
+const wxHtml=(k,n)=>`<div class="big">${esc(k.temperature_2m)}°C</div><div>${WC(k.weather_code)}</div><div class="m">${esc(n)}</div><div class="m">${t('hum')} ${esc(k.relative_humidity_2m)}% · ${t('wind')} ${esc(k.wind_speed_10m)} km/h · ${t('rain')} ${esc(k.precipitation)} mm</div>`;
+async function getWeather(){const c=$('wc').value.trim(),o=$('wr');if(!c)return toast(t('invalid'));o.textContent='…';try{const g=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language='+S.lang+'&name='+encodeURIComponent(c))).json();if(!g.results)return o.textContent=t('nf');const p=g.results[0];S.wx={la:p.latitude,lo:p.longitude,n:p.name+(p.admin1?', '+p.admin1:'')};save();o.innerHTML=wxHtml(await wxFetch(p.latitude,p.longitude),S.wx.n)}catch(e){o.textContent=t('wf')}}
+function myLoc(){const o=$('wr');if(!navigator.geolocation)return o.textContent=t('wf');o.textContent='…';navigator.geolocation.getCurrentPosition(async p=>{try{const la=+p.coords.latitude.toFixed(2),lo=+p.coords.longitude.toFixed(2);S.wx={la,lo,n:''};save();o.innerHTML=wxHtml(await wxFetch(la,lo),t('here'))}catch(e){o.textContent=t('wf')}},()=>o.textContent=t('denied'))}
+async function savedWx(id){if(!S.wx||!$(id))return;try{const k=await wxFetch(S.wx.la,S.wx.lo);if($(id))$(id).innerHTML=wxHtml(k,S.wx.n||t('here'))}catch(e){if($(id))$(id).textContent=t('wf')}}
+function evalExp(src){const s=src.replace(/\s+/g,'').replace(/×/g,'*').replace(/÷/g,'/');if(!/^[0-9+\-*/%^().]+$/.test(s))return null;let i=0;
+const num=()=>{const m=/^\d*\.?\d+/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;return parseFloat(m[0])};
+const atom=()=>{if(s[i]==='('){i++;const v=add();if(s[i]!==')')throw 0;i++;return v}if(s[i]==='-'){i++;return -atom()}if(s[i]==='+'){i++;return atom()}return num()};
+const pow=()=>{let b=atom();if(s[i]==='^'||(s[i]==='*'&&s[i+1]==='*')){i+=s[i]==='^'?1:2;return Math.pow(b,pow())}return b};
+const mul=()=>{let v=pow();while('*/%'.includes(s[i]||'#')){const o=s[i++];const r=pow();v=o==='*'?v*r:o==='/'?v/r:v%r}return v};
+const add=()=>{let v=mul();while(s[i]==='+'||s[i]==='-'){const o=s[i++];const r=mul();v=o==='+'?v+r:v-r}return v};
+try{const v=add();if(i!==s.length||!isFinite(v))return null;return +v.toFixed(8)}catch(e){return null}}
+const plat=()=>{const u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios)return'iosH';if(/Android/.test(u))return'andH';if(/Firefox/.test(u))return'ffH';if(/Safari/.test(u)&&!/Chrome|Chromium|Edg|OPR/.test(u))return'macH';return'deskH'};
+let DP=null;const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;const b=$('ib');if(b&&!isApp())b.style.display=''});
+addEventListener('appinstalled',()=>{DP=null;toast(t('saved'));if(location.hash==='#set')draw()});
+function doInstall(){if(!DP)return;DP.prompt();DP.userChoice.finally(()=>{DP=null;const b=$('ib');if(b)b.style.display='none'})}
+function nearGo(x){const l=$('nl').value.trim();if(l)return void window.open('https://www.google.com/maps/search/'+encodeURIComponent(x+' near '+l),'_blank','noopener');if(!navigator.geolocation)return toast('Enter a location');navigator.geolocation.getCurrentPosition(p=>window.open('https://www.google.com/maps/search/'+encodeURIComponent(x)+'/@'+p.coords.latitude.toFixed(4)+','+p.coords.longitude.toFixed(4)+',14z','_blank','noopener'),()=>toast(t('denied')))}
+function addNote(){const a=$('nt').value.trim(),b=$('nb').value.trim();if(!a&&!b)return toast(t('invalid'));S.notes.unshift({id:Date.now(),a,b});save();draw()}
+function addTask(){const a=$('tt').value.trim();if(!a)return toast(t('invalid'));S.tasks.push({id:Date.now(),a,due:$('tdue').value,done:false});save();draw()}
+function notes(){$('nl2').innerHTML=S.notes.length?S.notes.map(n=>`<div class="li"><div><b>${esc(n.a)}</b><div class="m">${esc(n.b)}</div></div><button class="d" onclick="S.notes=S.notes.filter(x=>x.id==${n.id}?0:1);save();draw()">${t('del')}</button></div>`).join(''):`<div class="emp">${t('none')}</div>`}
+function tasks(){const f=$('tf').value,l=S.tasks.filter(x=>!f||(f==='c')===x.done);$('tl').innerHTML=l.length?l.map(x=>`<div class="li"><label style="flex:1"><input type="checkbox" style="min-height:0" ${x.done?'checked':''} onchange="S.tasks.find(y=>y.id==${x.id}).done=this.checked;save();tasks()"> <span style="${x.done?'text-decoration:line-through':''}">${esc(x.a)}</span>${x.due?` <span class="m">(${x.due})</span>`:''}</label><button class="d" onclick="S.tasks=S.tasks.filter(y=>y.id!=${x.id});save();draw()">${t('del')}</button></div>`).join(''):`<div class="emp">${t('none')}</div>`}
+function wipe(){if(confirm(t('wipe')+'?')){S={notes:[],tasks:[],fav:[],lang:S.lang,theme:S.theme};save();draw();toast(t('saved'))}}
+const v=id=>parseFloat($(id).value),set=(id,x)=>$(id).textContent=x;
+function calc(){let k=$('k').value.trim();if(!k)set('r0','');else{const r=evalExp(k);set('r0',r===null?'Invalid':r)}
+set('r1',isNaN(v('p1'))||isNaN(v('p2'))?'':+(v('p1')*v('p2')/100).toFixed(4));
+const b=$('ag').value?new Date($('ag').value+'T00:00:00'):null;if(!b||b>new Date())set('r2','');else{const n=new Date();let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}set('r2',`${y}y ${m}m ${d}d`)}
+set('r3',$('d1').value&&$('d2').value?Math.round((new Date($('d2').value+'T00:00:00')-new Date($('d1').value+'T00:00:00'))/864e5)+' days':'');
+const x=v('u1'),u=$('u2').value;set('r4',isNaN(x)?'':+(u==='C'?x*9/5+32:u==='F'?(x-32)*5/9:x*u).toFixed(4));
+const g=v('g1'),r=+$('g2').value;if(isNaN(g)||g<0)set('r5','');else{const base=$('g3').checked?g/(1+r/100):g;set('r5',`GST ${inr(base*r/100)} · Total ${inr(base*(1+r/100))}`)}
+const P0=v('e1'),Ra=v('e2'),N=v('e3');if(!(P0>0)||isNaN(Ra)||Ra<0||!(N>0))set('r6','');else{const i=Ra/1200,e=i?P0*i*Math.pow(1+i,N)/(Math.pow(1+i,N)-1):P0/N;set('r6',`EMI ${inr(e)} · Interest ${inr(e*N-P0)}`)}
+const G=v('s1'),Sv=v('s2')||0,M=v('s3');set('r7',G>0&&M>0&&Sv>=0?(G<=Sv?'Goal reached':inr((G-Sv)/M)+' / month'):'')}
+function draw(){document.documentElement.dataset.theme=S.theme;{const m=$('tc');if(m)m.content=S.theme==='light'?'#F8FAFC':'#0B1120'}document.documentElement.lang=S.lang;nav();const p=R.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+$('main').innerHTML=`<div id="top"><input id="gs" type="search" placeholder="${t('search')}" aria-label="Search" onkeydown="if(event.key==='Enter'){const r=route(this.value);r?location.hash=r:toast('No match')}"><button onclick="speak()" aria-label="${t('sp')}" title="${t('sp')}">🔊</button></div>`+P[p]();
+{const a=document.querySelector('#side a.on');a&&a.scrollIntoView&&a.scrollIntoView({block:'nearest',inline:'center'})}window.scrollTo(0,0);if(p==='notes'){notes();tasks()}if(p==='weather')savedWx('wr');if(p==='home')savedWx('hw');aiRefresh()}
+/* ===== Jeeva: offline helper for jeevan.plus (rule-based, no server, no external AI) ===== */
+var AI_NAME='Jeeva';
+/* EDIT THIS LIST when you release something new. Each item: [English, Tamil, Hindi] */
+var WHATSNEW=[
+['Jeeva, a talking and typing helper (this one!).','ஜீவா: பேசியும் தட்டச்சு செய்தும் பயன்படுத்தக்கூடிய உதவியாளர் (இதுதான்!).','जीवा: बोलकर और लिखकर इस्तेमाल होने वाला सहायक (यही!)।'],
+['Emergency Numbers section with call buttons.','அழைப்புப் பொத்தான்களுடன் அவசர எண்கள் பகுதி.','कॉल बटन के साथ आपातकालीन नंबर सेक्शन।'],
+['Bank Rules and Complaints section (RBI complaint steps).','வங்கி விதிகள் & புகார்கள் பகுதி (RBI புகார் படிகள்).','बैंक नियम और शिकायतें सेक्शन (RBI शिकायत के कदम)।'],
+['Saved (starred) schemes, Tamil Nadu schemes, a MyScheme button, and a warning when scheme data is old.','சேமித்த (நட்சத்திர) திட்டங்கள், தமிழ்நாட்டுத் திட்டங்கள், MyScheme பொத்தான், திட்டத் தரவு பழையதானால் எச்சரிக்கை.','सहेजी (स्टार) योजनाएँ, तमिलनाडु की योजनाएँ, MyScheme बटन, और योजना डेटा पुराना होने पर चेतावनी।']
+];
+var PAGEINFO={
+home:['The home page: quick buttons, your saved schemes and the emergency call button.','முகப்புப் பக்கம்: விரைவுப் பொத்தான்கள், சேமித்த திட்டங்கள், அவசர அழைப்புப் பொத்தான்.','होम पेज: त्वरित बटन, सहेजी योजनाएँ और आपातकालीन कॉल बटन।'],
+elig:['Scheme Finder: give your age, gender, work, family income and community, and it lists central and Tamil Nadu schemes that may suit you.','திட்ட தேடல்: வயது, பாலினம், தொழில், குடும்ப வருமானம், சமூகம் ஆகியவற்றைக் கொடுத்தால் உங்களுக்குப் பொருந்தக்கூடிய மத்திய மற்றும் தமிழ்நாட்டுத் திட்டங்களைக் காட்டும்.','योजना खोज: उम्र, लिंग, काम, पारिवारिक आय और वर्ग बताइए, यह आपके लिए संभावित केंद्रीय और तमिलनाडु की योजनाएँ दिखाएगा।'],
+gov:['Government Services: links to official sites like DigiLocker and UMANG, and the list of all schemes you can save.','அரசு சேவைகள்: DigiLocker, UMANG போன்ற அதிகாரப்பூர்வ தளங்களின் இணைப்புகளும், சேமிக்கக்கூடிய அனைத்துத் திட்டங்களின் பட்டியலும்.','सरकारी सेवाएँ: DigiLocker, UMANG जैसी आधिकारिक साइटों के लिंक और सहेजने लायक सभी योजनाओं की सूची।'],
+jobs:['Jobs and Education: official exam, job and learning links.','வேலை & கல்வி: தேர்வுகள், வேலைகள், கற்றலுக்கான அதிகாரப்பூர்வ இணைப்புகள்.','नौकरी और शिक्षा: परीक्षा, नौकरी और पढ़ाई के आधिकारिक लिंक।'],
+bank:['Bank Rules and Complaints: what RBI rules protect you and how to complain about a government or private bank.','வங்கி விதிகள் & புகார்: RBI விதிகள் உங்களை எப்படிப் பாதுகாக்கின்றன, அரசு அல்லது தனியார் வங்கி மீது எப்படிப் புகார் செய்வது.','बैंक नियम और शिकायत: RBI के नियम आपको कैसे बचाते हैं और सरकारी या निजी बैंक की शिकायत कैसे करें।'],
+near:['Nearby Services: find hospitals, pharmacies, ATMs and police stations near you on a map.','அருகிலுள்ள சேவைகள்: மருத்துவமனை, மருந்தகம், ஏடிஎம், காவல் நிலையத்தை வரைபடத்தில் தேடலாம்.','पास की सेवाएँ: नक्शे पर अस्पताल, दवाखाना, ATM और थाना ढूँढिए।'],
+sos:['Emergency Numbers: all Indian emergency and helpline numbers, with call buttons.','அவசர எண்கள்: இந்தியாவின் அனைத்து அவசர மற்றும் உதவி எண்களும், அழைப்புப் பொத்தான்களுடன்.','आपातकालीन नंबर: भारत के सभी आपातकालीन और हेल्पलाइन नंबर, कॉल बटन के साथ।'],
+tools:['Utility Tools: calculators for EMI, GST, age, percentage, units and savings.','பயன்பாட்டு கருவிகள்: EMI, GST, வயது, சதவீதம், அலகுகள், சேமிப்புக் கணிப்பான்கள்.','उपयोगी टूल: EMI, GST, उम्र, प्रतिशत, यूनिट और बचत के कैलकुलेटर।'],
+weather:['Weather: type a city to see the forecast. This needs internet.','வானிலை: நகரத்தைத் தட்டச்சு செய்தால் முன்னறிவிப்பைக் காட்டும். இதற்கு இணையம் தேவை.','मौसम: शहर लिखिए और पूर्वानुमान देखिए। इसके लिए इंटरनेट चाहिए।'],
+notes:['Notes and Tasks: your own notes and to-do list, stored only on this phone.','குறிப்புகள் & பணிகள்: உங்கள் சொந்தக் குறிப்புகளும் செய்ய வேண்டியவை பட்டியலும், இந்தத் தொலைபேசியில் மட்டுமே சேமிக்கப்படும்.','नोट्स और कार्य: आपके अपने नोट्स और टू-डू सूची, सिर्फ़ इसी फ़ोन में सहेजे जाते हैं।'],
+set:['Settings: language, theme, install, backup and delete my data.','அமைப்புகள்: மொழி, தீம், நிறுவல், காப்புப்பிரதி, என் தரவை அழி.','सेटिंग्स: भाषा, थीम, इंस्टॉल, बैकअप और मेरा डेटा मिटाएँ।'],
+help:['Help and Support page.','உதவி & ஆதரவுப் பக்கம்.','मदद पेज।']
+};
+var aiCtx=null,aiLog=[],aiRecog=null,aiWakeOn=false,aiSpeaking=0,aiLocalOK=true,aiVoiceNote=false,aiListening=false;
+var AIW=/(^|\s)((hey|hi|ok|okay|hello|ஹே|ஏய்|ஓகே|हे|ओके|हेलो)\s+)?(jeevaa|jeeva|jeevan|jiva|jeva|geeva|ஜீவா|ஜீவன்|ஜீவ|जीवा|जीवन|जिवा)(?=\s|$)/g;
+var AIN=/(^|\s)(jeevaa|jeeva|jeevan|jiva|jeva|geeva|ஜீவா|ஜீவன்|ஜீவ|जीवा|जीवन|जिवा)(?=\s|$)/;
+var _rc={};
+function aiRe(w){if(_rc[w])return _rc[w];var pre=w.slice(-1)==='*',b=pre?w.slice(0,-1):w;return _rc[w]=new RegExp('(^|[^a-z0-9])'+b.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(pre?'':'([^a-z0-9]|$)'))}
+function has(s,a){for(var i=0;i<a.length;i++){var w=a[i];if(/^[\x00-\x7f]+$/.test(w)?aiRe(w).test(s):s.indexOf(w)>=0)return true}return false}
+function aiNorm(s){return String(s||'').normalize('NFC').toLowerCase()
+.replace(/jeevan\.plus|jeevan plus|jeevan\s*dot\s*plus|ஜீவன் பிளஸ்|ஜீவன் ப்ளஸ்|जीवन प्लस/g,' theapp ')
+.replace(/[௦-௯]/g,function(c){return c.charCodeAt(0)-0x0BE6}).replace(/[०-९]/g,function(c){return c.charCodeAt(0)-0x0966})
+.replace(/(?<!\d)\.|\.(?!\d)/g,' ').replace(/[,!?;:।"“”()\[\]_\-]/g,' ').replace(/\s+/g,' ').trim()}
+var Y=function(e,a,h){return X(e,a,h)};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+/* ---------- topic words (English / Tamil / Hindi) ---------- */
+var W={
+cancel:['cancel','never mind','nevermind','forget it','வேண்டாம்','விடு','रहने दो','छोड़ो','छोड़ दो','नहीं चाहिए'],
+stop:['stop','quiet','be quiet','shut up','நிறுத்து','அமைதி','रुको','चुप','बंद करो'],
+thanks:['thanks','thank you','thank u','நன்றி','धन्यवाद','शुक्रिया'],
+bye:['bye','goodbye','see you','போய் வருகிறேன்','டாட்டா','अलविदा','बाय'],
+greet:['hi','hello','hey','good morning','good evening','good afternoon','வணக்கம்','நமஸ்காரம்','नमस्ते','नमस्कार','हेलो','हाय'],
+how:['how are you','how r you','எப்படி இருக்கிறாய்','எப்படி இருக்கிற','நலமா','कैसे हो','कैसी हो','आप कैसे हैं'],
+who:['who are you','your name','what are you','what can you do','what do you know','what all can you','how to use','how do i use','capabilities','help me','need help','help','நீ யார்','நீங்கள் யார்','உன் பெயர்','உங்கள் பெயர்','என்ன செய்ய முடியும்','என்ன செய்வாய்','உதவி செய்','உதவி வேண்டும்','உதவி','तुम कौन','आप कौन','आपका नाम','तुम्हारा नाम','क्या कर सकते','क्या कर सकती','मदद करो','मदद चाहिए','मदद'],
+neww:["what's new",'whats new','what is new','new update*','latest','recent update*','new feature*','last updated','when was','updated','என்ன புதிது','புதிது','புதிய என்ன','புதியவை','புதுப்பிப்பு','புதுப்பித்','புதிதாக','नया क्या','क्या नया','नई सुविधा','अपडेट','नवीनतम'],
+explain:['what is','what are','what does','tell me about','tell about','explain','describe','about','how does','என்ன','பற்றி சொல்','பற்றிச் சொல்','விளக்கு','சொல்லு','சொல்','क्या है','क्या हैं','के बारे में','बताओ','बताइए','समझाओ','समझाइए'],
+read:['read this','read aloud','read the page','read page','read it','read out','படித்து','படி ','உரக்கப் படி','पढ़ो','पढ़कर','पढ़ कर','सुनाओ'],
+back:['go back','back','previous','பின்னால்','பின்னே','திரும்பு','वापस','पीछे'],
+dark:['dark','night mode','இருண்ட','இருள்','டார்க்','डार्क','अंधेरा','अँधेरा'],
+light:['light mode','light theme','bright','white theme','ஒளி','லைட்','லைட் மோட்','लाइट','उजाला','सफ़ेद'],
+langw:['language','மொழி','भाषा','speak in','talk in','reply in','in tamil','in hindi','in english','தமிழில்','இந்தியில்','ஆங்கிலத்தில்','हिंदी में','हिन्दी में','अंग्रेज़ी में','अंग्रेजी में','तमिल में'],
+ta:['tamil','தமிழ்','तमिल'],hi:['hindi','இந்தி','ஹிந்தி','हिंदी','हिन्दी'],en:['english','ஆங்கிலம்','ஆங்கிலத்தில்','अंग्रेज़ी','अंग्रेजी','इंग्लिश'],
+nadu:['nadu','நாடு','नाडु','नाडू'],
+add:['add','write','save','create','make','take','put','new','சேர்','எழுது','சேமி','உருவாக்கு','போடு','जोड़','लिख','सेव','बना','डाल'],
+note:['note','notes','குறிப்பு','नोट','नोट्स','टिप्पणी'],
+task:['task','todo','to do','reminder','remind me','பணி','நினைவூட்டு','நினைவூட்டல்','कार्य','टास्क','याद दिला','रिमाइंडर'],
+weather:['weather','temperature','forecast','rain','வானிலை','வெப்பநிலை','மழை','मौसम','तापमान','बारिश'],
+near:['near me','nearby','near by','nearest','close to me','அருகில்','அருகிலுள்ள','பக்கத்தில்','पास में','पास की','नज़दीक','नजदीक','आसपास'],
+call:['call','number','numbers','dial','helpline','எண்','எண்கள்','அழை','ஹெல்ப்லைன்','नंबर','नम्बर','कॉल','हेल्पलाइन'],
+sosw:['emergency','emergencies','sos','danger','urgent','அவசர','அவசரம்','ஆபத்து','आपात','आपातकालीन','आपातकाल','खतरा','खतरे'],
+bankw:['bank','banks','rbi','ombudsman','loan','atm card','வங்கி','வங்கிகள்','ரிசர்வ் வங்கி','பேங்க்','बैंक','रिज़र्व बैंक','आरबीआई'],
+complain:['complain*','complaint*','grievance','ombudsman','புகார்','முறையீடு','शिकायत','लोकपाल'],
+fraud:['fraud','scam','unauthori*','stolen','money deducted','money debited','cheated','otp fraud','மோசடி','ஏமாற்று','பணம் திருட','பணம் எடுக்கப்பட்ட','धोखा','धोखाधड़ी','ठगी','फ्रॉड','पैसे कट'],
+dicgc:['dicgc','bank fail*','bank clos*','bank collaps*','bank sink*','deposit insur*','5 lakh insurance','வங்கி மூழ்','வைப்புத்தொகை காப்பீடு','डीआईसीजीसी','बैंक डूब','जमा बीमा'],
+free:['zero balance','basic account','bsbda','minimum balance','no balance','free account','இலவச கணக்கு','குறைந்தபட்ச இருப்பு','ஜீரோ பேலன்ஸ்','जीरो बैलेंस','न्यूनतम','मुफ़्त खाता','मुफ्त खाता'],
+pvt:['private bank*','government bank*','public sector bank*','govt bank*','தனியார் வங்கி','அரசு வங்கி','निजी बैंक','सरकारी बैंक','प्राइवेट बैंक'],
+offline:['offline','without internet','no internet','without network','இணையம் இல்லாமல்','இணையம் இல்லை','ஆஃப்லைன்','ஆப்லைன்','इंटरनेट के बिना','बिना इंटरनेट','ऑफलाइन','ऑफ़लाइन'],
+install:['install','add to home','home screen','இன்ஸ்டால்','நிறுவ','முகப்புத் திரையில்','इंस्टॉल','होम स्क्रीन'],
+privacy:['privacy','data safe','is my data','my data','தனியுரிமை','என் தரவு','डेटा सुरक्षित','गोपनीयता','मेरा डेटा'],
+backup:['backup','back up','export','import','restore','காப்புப்','ஏற்றுமதி','இறக்குமதி','बैकअप','एक्सपोर्ट','इम्पोर्ट'],
+wipe:['delete all','erase','wipe','delete my data','என் தரவை அழி','தரவை அழி','டேட்டாவை அழி','डेटा मिटा','सब मिटा','डेटा डिलीट'],
+official:['official','government app','is this real','can i trust','trust','அதிகாரப்பூர்வ','நம்பலாமா','आधिकारिक','भरोसा'],
+sch:['scheme','schemes','yojana','scholarship','pension','திட்டம்','திட்டங்கள்','திட்ட','உதவித்தொகை','ஓய்வூதியம்','योजना','योजनाएँ','योजनाएं','छात्रवृत्ति','पेंशन'],
+find:['find','finder','eligib*','qualify','qualified','suit','suitable','which scheme','for me','தேட','தேடு','தேடல்','தகுதி','கண்டறி','கண்டுபிடி','எனக்கு ஏற்ற','खोज','खोजो','ढूँढ','ढूंढ','पात्र','पात्रता','मेरे लिए'],
+myscheme:['myscheme','my scheme portal','மைஸ்கீம்','माईस्कीम','मायस्कीम'],
+gonow:['go to','open','show','take me','navigate','move to','போ','செல்','திற','காட்டு','காண்பி','கூட்டிச் செல்','खोल','जाओ','चलो','दिखा','ले चलो','ले जाओ']
+};
+var PG=[
+['elig',function(s){return has(s,['scheme finder','scheem finder','sceme finder','scheme finder','schemes finder','eligibility','eligible','योजना खोज','पात्रता','திட்ட தேடல்','திட்டத் தேடல்','தகுதி','திட்ட தேடலுக்கு','திட்டம் தேட'])||(has(s,W.sch)&&has(s,W.find))}],
+['sos',function(s){return has(s,W.sosw)||has(s,['helpline numbers','emergency','अवसर'])}],
+['bank',function(s){return has(s,W.bankw)||has(s,W.complain)}],
+['near',function(s){return has(s,W.near)}],
+['tools',function(s){return has(s,['tools','tool','calculator','calculators','emi','gst','கருவி','கருவிகள்','கணிப்பான்','கால்குலேட்டர்','टूल','टूल्स','कैलकुलेटर'])}],
+['weather',function(s){return has(s,W.weather)}],
+['notes',function(s){return has(s,W.note)||has(s,W.task)}],
+['jobs',function(s){return has(s,['job','jobs','exam','exams','career','education','study','வேலை','கல்வி','தேர்வு','नौकरी','शिक्षा','परीक्षा','पढ़ाई'])}],
+['gov',function(s){return has(s,['government service*','digilocker','umang','all schemes','schemes list','அரசு சேவை','அனைத்துத் திட்ட','சர்க்கார்','सरकारी सेवा','सभी योजना'])||has(s,W.sch)}],
+['set',function(s){return has(s,['settings','setting','அமைப்புகள்','அமைப்பு','सेटिंग','सेटिंग्स'])}],
+['home',function(s){return has(s,['home','home page','main page','முகப்பு','முகப்புப் பக்கம்','होम','मुख्य पृष्ठ','मुख्य'])}],
+['help',function(s){return has(s,['help page','support page','help and support','உதவிப் பக்கம்','மदद पेज','मदद पेज','सपोर्ट'])}]
+];
+var ALIAS=[
+['PM-KISAN',['pm kisan','pmkisan','kisan samman','kisan','கிசான்','கிஸான்','பிஎம் கிசான்','पीएम किसान','किसान सम्मान']],
+['Ayushman',['ayushman','pmjay','pm jay','ஆயுஷ்மான்','आयुष्मान']],
+['Ujjwala',['ujjwala','ujwala','உஜ்வலா','उज्ज्वला','उज्जवला']],
+['Awas',['awas','pm awas','housing scheme','ஆவாஸ்','आवास']],
+['Atal Pension',['atal pension','atal','அடல்','अटल']],
+['Suraksha Bima',['suraksha bima','pmsby','சுரக்ஷா','सुरक्षा बीमा']],
+['Jeevan Jyoti',['jeevan jyoti','jyoti','ஜீவன் ஜோதி','जीवन ज्योति']],
+['National Scholarship',['national scholarship','nsp','தேசிய கல்வி உதவித்தொகை','தேசிய உதவித்தொகை','राष्ट्रीय छात्रवृत्ति']],
+['Vishwakarma',['vishwakarma','viswakarma','விஸ்வகர்மா','विश्वकर्मा']],
+['SVANidhi',['svanidhi','swanidhi','ஸ்வநிதி','स्वनिधि']],
+['MUDRA',['mudra','முத்ரா','मुद्रा']],
+['MGNREGA',['mgnrega','nrega','100 days work','100 day work','வேலை உறுதி','நூறு நாள் வேலை','मनरेगा','नरेगा']],
+['Old-Age Pension',['old age pension','nsap','முதியோர் ஓய்வூதியம்','முதியோர் உதவித்தொகை','वृद्धावस्था पेंशन','वृद्ध पेंशन']],
+['Sukanya',['sukanya','சுகன்யா','सुकन्या']],
+['Skill India',['skill india','ஸ்கில் இந்தியா','स्किल इंडिया']],
+['Magalir',['magalir','urimai','1000 rupees','மகளிர் உரிமை','மகளிர் உரிமைத் தொகை','मगलिर']],
+['CMCHIS',['cmchis','chief minister health','முதலமைச்சர் காப்பீடு','முதல்வர் காப்பீடு','मुख्यमंत्री स्वास्थ्य']],
+['Free bus',['free bus','vidiyal','vettri payanam','இலவசப் பேருந்து','இலவச பேருந்து','விடியல்','मुफ्त बस','फ्री बस','मुफ़्त बस']],
+['Pudhumai',['pudhumai','puthumai','புதுமைப் பெண்','புதுமைப்பெண்','पुदुमई']],
+['Pudhalvan',['pudhalvan','puthalvan','தமிழ் புதல்வன்','புதல்வன்']],
+['Free electricity',['free electricity','free current','இலவச மின்சாரம்','मुफ्त बिजली','मुफ़्त बिजली']],
+['Naan Mudhalvan',['naan mudhalvan','நான் முதல்வன்','नान मुधलवन']],
+['Post-Matric Scholarship for BC',['bc scholarship','mbc scholarship','post matric','post-matric']],
+['Post-Matric Scholarship for SC',['sc scholarship','st scholarship']],
+['EVR Nagammai',['evr','nagammai','நாகம்மை']],
+['Vidyadhan',['vidyadhan','வித்யாதன்','विद्याधन']],
+['7.5%',['7.5','7 5 reservation','medical reservation','7.5 இட ஒதுக்கீடு']]
+];
+var SVC=[
+[['100'],['police','காவல்','போலீஸ்','पुलिस','पुलीस']],
+[['101'],['fire','fire brigade','தீயணைப்பு','தீ விபத்து','தீ ','दमकल','आग']],
+[['108','102'],['ambulance','ஆம்புலன்ஸ்','एम्बुलेंस','एंबुलेंस']],
+[['181','1091'],['women helpline','womens helpline','woman in danger','women in danger','domestic violence','பெண்கள் உதவி','பெண்கள் ஹெல்ப்லைன்','महिला हेल्पलाइन','घरेलू हिंसा']],
+[['1098'],['child helpline','child in danger','child abuse','குழந்தைகள் உதவி','குழந்தை உதவி','बच्चों की हेल्पलाइन','चाइल्ड हेल्पलाइन']],
+[['14567'],['senior citizen','elder helpline','மூத்த குடிமக்கள்','முதியோர் உதவி','वरिष्ठ नागरिक','बुजुर्ग']],
+[['1930'],['cyber','online fraud','cyber crime','சைபர்','இணைய மோசடி','साइबर','ऑनलाइन फ्रॉड']],
+[['1915'],['consumer','நுகர்வோர்','उपभोक्ता']],
+[['1906'],['gas leak','lpg','cylinder leak','எரிவாயு','சிலிண்டர்','गैस लीक','सिलेंडर']],
+[['139'],['railway','train help','ரயில்','रेल','ट्रेन']],
+[['1073'],['road accident','accident','highway','விபத்து','சாலை விபத்து','दुर्घटना','सड़क हादसा']],
+[['104'],['medical helpline','health helpline','medical advice','மருத்துவ உதவி','स्वास्थ्य हेल्पलाइन','चिकित्सा सलाह']],
+[['1933'],['drug','drugs','addiction','போதை','नशा','ड्रग']],
+[['14456'],['disabled','disability','disabilities','மாற்றுத்திறனாளி','दिव्यांग','विकलांग']],
+[['1800-11-1363'],['tourist','tourism','சுற்றுலா','पर्यटक']],
+[['1070','011-24363260'],['flood','earthquake','disaster','cyclone','பேரிடர்','வெள்ளம்','நிலநடுக்கம்','புயல்','आपदा','बाढ़','भूकंप','तूफान']],
+[['112'],['112','one number','ஒரே எண்','एक नंबर']]
+];
+/* ---------- parsing helpers ---------- */
+function aiProfile(s,expect){
+var p={},m,r;
+r=s.replace(/(\d+(?:\.\d+)?)\s*(lakh|lakhs|lac|lacs|லட்சம்|லட்ச|லட்சத்து|लाख)/,function(a,n){p.inc=parseFloat(n);return ' '});
+if(p.inc==null){m=s.match(/(\d+(?:\.\d+)?)\s*(thousand|ஆயிரம்|हज़ार|हजार)/);if(m){p.inc=parseFloat(m[1])/100;r=r.replace(m[0],' ')}}
+if(p.inc==null){m=r.match(/(\d{4,8})/);if(m&&(has(s,['income','rupees','rs','₹','salary','earn*','வருமானம்','ரூபாய்','சம்பளம்','आय','रुपये','कमाई','वेतन'])||expect==='income')){p.inc=parseInt(m[1])/1e5;if(has(s,['month','monthly','மாதம்','महीना','मासिक']))p.inc*=12;r=r.replace(m[0],' ')}}
+if(p.inc==null){if(has(s,['low income','poor','bpl','குறைந்த வருமானம்','ஏழை','गरीब','कम आय']))p.inc=1;else if(has(s,['high income','above 8','அதிக வருமானம்','ज्यादा आय','अधिक आय','ज़्यादा आय']))p.inc=10}
+m=r.match(/(?:age|aged|is|i am|i'm|வயது|வயசு|उम्र|आयु)\s*(?:is\s*)?(\d{1,3})(?!\d|\s*(?:lakh|lac|லட்|लाख))/)||r.match(/(\d{1,3})\s*(?:years?|yrs?|yr|year old|வயது|வயசு|வருடம்|ஆண்டு|वर्ष|साल|साल का|साल की|उम्र)/);
+if(m&&+m[1]>0&&+m[1]<120)p.age=+m[1];
+else if(expect==='age'){m=r.match(/(?:^|\s)(\d{1,3})(?:\s|$)/);if(m&&+m[1]>0&&+m[1]<120)p.age=+m[1]}
+if(has(s,['female','woman','women','girl','lady','mother','பெண்','மகள்','அம்மா','महिला','लड़की','औरत','स्त्री']))p.g='f';
+else if(has(s,['male','man','boy','father','ஆண்','ஆணாக','पुरुष','लड़का','आदमी','मर्द']))p.g='m';
+if(has(s,['student','studying','school','college','மாணவ','மாணவி','படிக்கிறேன்','छात्र','छात्रा','विद्यार्थी','स्टूडेंट']))p.o='student';
+else if(has(s,['farmer','farming','agricultur*','விவசாய','விவசாயி','किसान','खेती']))p.o='farmer';
+else if(has(s,['street vendor','vendor','hawker','தெருவோர','வியாபாரி','रेहड़ी','पटरी','फेरीवाला']))p.o='vendor';
+else if(has(s,['artisan','craft*','weaver','carpenter','potter','கைவினை','நெசவாளர்','கொல்லர்','कारीगर','बुनकर','बढ़ई']))p.o='artisan';
+else if(has(s,['business','shop','shopkeeper','entrepreneur','self employed','சிறு தொழில்','தொழில் முனைவோர்','கடை','வணிக','व्यवसाय','दुकान','कारोबार']))p.o='business';
+else if(has(s,['labour*','laborer','worker','coolie','daily wage','wage','cooli','கூலி','தொழிலாளி','தின','मज़दूर','मजदूर','दिहाड़ी']))p.o='worker';
+else if(has(s,['unemployed','jobless','housewife','other','வேலையில்லா','இல்லத்தரசி','बेरोज़गार','बेरोजगार','गृहिणी']))p.o='other';
+if(has(s,['scheduled caste','sc','எஸ்சி','एससी','अनुसूचित जाति']))p.c='sc';
+else if(has(s,['scheduled tribe','st','எஸ்டி','एसटी','अनुसूचित जनजाति']))p.c='st';
+else if(has(s,['mbc','dnc','எம்பிசி','एमबीसी']))p.c='mbc';
+else if(has(s,['bc','backward class','பிசி','பிற்படுத்தப்பட்ட','बीसी','पिछड़ा']))p.c='bc';
+else if(has(s,['minority','muslim','christian','சிறுபான்மை','இஸ்லாம்','கிறிஸ்தவ','अल्पसंख्यक','मुस्लिम','ईसाई']))p.c='min';
+else if(has(s,['general','oc','open category','பொது','ஓசி','सामान्य','जनरल']))p.c='gen';
+return p}
+function aiIncBucket(v){return v<3?'low':v<=8?'mid':'high'}
+function aiStripTok(text,words){var ws=words.map(function(w){return w.trim()});return text.split(' ').filter(function(tk){var l=tk.toLowerCase();if(!l)return false;return !ws.some(function(w){if(!w)return false;if(/^[\x00-\x7f]+$/.test(w))return l===w;return l===w||(w.length>=3&&l.indexOf(w)===0)})}).join(' ')}
+function aiSvcFind(s){var out=[];SVC.forEach(function(x){if(has(s,x[1]))x[0].forEach(function(n){if(out.indexOf(n)<0)out.push(n)})});return out}
+function aiSosItem(n){var f=null;SOS.forEach(function(g){g[3].forEach(function(i){if(i[0]===n)f=i})});return f}
+function aiSchemeFind(s){
+var res=[],all=allSch();
+ALIAS.forEach(function(a){if(has(s,a[1]))all.forEach(function(x){if(x.n.indexOf(a[0])>=0&&res.indexOf(x)<0)res.push(x)})});
+return res.slice(0,4)}
+/* ---------- UI ---------- */
+function aiEl(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function aiOpen(){var p=$('aip');if(!p)return;p.hidden=false;$('aif').style.display='none';if(!aiLog.length){aiGreet();if(aiOnlineReady()&&!aiDisclosed){aiDisclosed=true;aiBubble('bot',Y('Note: when you are online, your questions are sent to an AI service (Google Gemini) so I can answer naturally. Please do not type personal details like Aadhaar, OTP or PIN. Offline, I switch to a simpler built-in mode.','குறிப்பு: இணையத்தில் இருக்கும்போது, நான் இயல்பாகப் பதில் சொல்ல உங்கள் கேள்விகள் ஒரு AI சேவைக்கு (Google Gemini) அனுப்பப்படும். ஆதார், OTP, PIN போன்ற தனிப்பட்ட விவரங்களை உள்ளிட வேண்டாம். ஆஃப்லைனில் எளிய உள்ளமைந்த நிலைக்கு மாறுவேன்.','ध्यान दें: ऑनलाइन होने पर आपके सवाल एक AI सेवा (Google Gemini) को भेजे जाते हैं ताकि मैं स्वाभाविक जवाब दे सकूँ। कृपया आधार, OTP या PIN जैसी निजी जानकारी न लिखें। ऑफ़लाइन होने पर मैं सरल बिल्ट-इन मोड में चलता हूँ।'))}}aiUi();if(!matchMedia('(pointer:coarse)').matches)$('aii').focus()}
+function aiClose(){var p=$('aip');if(!p)return;p.hidden=true;$('aif').style.display='';if(window.speechSynthesis)speechSynthesis.cancel();if(!aiWakeOn)aiStopRec()}
+function aiBubble(who,text,chips){
+var m=$('aim');if(!m)return;var b=aiEl('div','aib '+(who==='me'?'aime':'aibot'));b.appendChild(aiEl('div',null,text));
+if(chips&&chips.length){var cw=aiEl('div','aich');chips.forEach(function(c){
+var e;if(c.tel){e=aiEl('a','aichip aitel','📞 '+c.label);e.href='tel:'+c.tel.replace(/[^0-9+]/g,'')}
+else if(c.url){e=aiEl('a','aichip','↗ '+c.label);e.href=c.url;e.target='_blank';e.rel='noopener noreferrer'}
+else{e=aiEl('button','aichip',c.label);e.type='button';e.onclick=function(){c.say?aiHandle(c.say,false):c.fn&&c.fn()}}
+cw.appendChild(e)});b.appendChild(cw)}
+m.appendChild(b);m.scrollTop=m.scrollHeight;return b}
+function aiSay(text,chips,voice){
+aiLog.push(['bot',text]);
+if($('aip')&&!$('aip').hidden)aiBubble('bot',text,chips);
+else{aiBubble('bot',text,chips);toast(text.length>110?text.slice(0,107)+'…':text)}
+if(voice)aiSpeak(text)}
+function aiSpeak(text){
+if(!window.speechSynthesis||S.aiMute)return;
+var code={en:'en-IN',ta:'ta-IN',hi:'hi-IN'}[S.lang]||'en-IN',vs=speechSynthesis.getVoices?speechSynthesis.getVoices():[];
+var v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().replace('_','-').indexOf(code.slice(0,2))===0});
+if(vs.length&&!v.length&&S.lang!=='en'){if(!aiVoiceNote){aiVoiceNote=true;aiBubble('bot',Y('','உங்கள் தொலைபேசியில் தமிழ் குரல் நிறுவப்படவில்லை, அதனால் பதில்களை எழுத்தில் மட்டும் காட்டுகிறேன். தொலைபேசி அமைப்புகள் > Text-to-speech-ல் தமிழ்க் குரலைச் சேர்க்கலாம்.','आपके फ़ोन में हिंदी आवाज़ इंस्टॉल नहीं है, इसलिए जवाब सिर्फ़ लिखकर दिखा रहा हूँ। फ़ोन की सेटिंग्स > Text-to-speech में हिंदी आवाज़ जोड़ सकते हैं।'))}return}
+speechSynthesis.cancel();
+var u=new SpeechSynthesisUtterance(text.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}↗]/gu,''));u.lang=code;if(v[0])u.voice=v[0];
+aiSpeaking++;u.onend=u.onerror=function(){setTimeout(function(){aiSpeaking=Math.max(0,aiSpeaking-1)},500)};
+speechSynthesis.speak(u)}
+function aiNav(p){if(location.hash.slice(1)!==p)location.hash=p}
+function aiPageChip(p){return{label:t(p),fn:function(){aiNav(p)}}}
+function aiSuggest(){return[
+{label:Y('Scheme finder','திட்ட தேடல்','योजना खोज'),say:Y('go to scheme finder','திட்ட தேடலுக்குப் போ','योजना खोज पर जाओ')},
+{label:Y('Emergency numbers','அவசர எண்கள்','आपातकालीन नंबर'),say:Y('emergency numbers','அவசர எண்கள்','आपातकालीन नंबर')},
+{label:Y('Bank complaint','வங்கி புகார்','बैंक शिकायत'),say:Y('how to complain about a bank','வங்கி மீது எப்படிப் புகார் செய்வது','बैंक की शिकायत कैसे करें')},
+{label:Y("What's new",'புதிது என்ன','नया क्या है'),say:Y("what's new",'புதிது என்ன','नया क्या है')}]}
+function aiGreet(){aiSay(Y("Hi! I'm "+AI_NAME+", your helper inside Jeevan Plus. I only know about this app. Try: “go to scheme finder”, “emergency numbers”, “how to complain about a bank”, or ask what's new. You can tap the mic and speak, or type.",
+'வணக்கம்! நான் ஜீவா, ஜீவன் பிளஸ் செயலியின் உதவியாளர். இந்தச் செயலியைப் பற்றி மட்டுமே எனக்குத் தெரியும். “திட்ட தேடலுக்குப் போ”, “அவசர எண்கள்”, “வங்கி மீது எப்படிப் புகார் செய்வது” என்று சொல்லிப் பாருங்கள், அல்லது புதிது என்ன என்று கேளுங்கள். மைக்கைத் தட்டிப் பேசலாம், அல்லது தட்டச்சு செய்யலாம்.',
+'नमस्ते! मैं जीवा हूँ, जीवन प्लस ऐप में आपका सहायक। मुझे सिर्फ़ इस ऐप के बारे में पता है। कहिए: “योजना खोज पर जाओ”, “आपातकालीन नंबर”, “बैंक की शिकायत कैसे करें”, या पूछिए कि नया क्या है। माइक दबाकर बोल सकते हैं, या लिख सकते हैं।'),aiSuggest())}
+function aiFallback(voice){aiSay(pick([
+Y("Sorry, I didn't get that. I only know about the Jeevan Plus app: schemes, bank rules, emergency numbers, weather, notes and settings. Try one of these.","மன்னிக்கவும், புரியவில்லை. எனக்கு ஜீவன் பிளஸ் செயலியைப் பற்றி மட்டுமே தெரியும்: திட்டங்கள், வங்கி விதிகள், அவசர எண்கள், வானிலை, குறிப்புகள், அமைப்புகள். இவற்றில் ஒன்றை முயற்சிக்கவும்.","माफ़ कीजिए, समझ नहीं आया। मुझे सिर्फ़ जीवन प्लस ऐप के बारे में पता है: योजनाएँ, बैंक नियम, आपातकालीन नंबर, मौसम, नोट्स और सेटिंग्स। इनमें से कुछ आज़माइए।")]),aiSuggest(),voice)}
+/* ---------- scheme finder dialogue ---------- */
+function aiAskNext(prof,voice){
+var q={age:[Y('How old are you?','உங்களுக்கு எத்தனை வயது?','आपकी उम्र कितनी है?')],
+g:[Y('Are you male or female?','நீங்கள் ஆணா பெண்ணா?','आप पुरुष हैं या महिला?')],
+o:[Y('What do you do? For example student, farmer, daily-wage worker, small business, artisan or street vendor.','நீங்கள் என்ன தொழில் செய்கிறீர்கள்? எ.கா. மாணவர், விவசாயி, தினக்கூலி, சிறு தொழில், கைவினைஞர், தெருவோர வியாபாரி.','आप क्या काम करते हैं? जैसे छात्र, किसान, दिहाड़ी मज़दूर, छोटा व्यवसाय, कारीगर या रेहड़ी-पटरी विक्रेता।')],
+inc:[Y('What is your family income per year? For example “2 lakh”.','உங்கள் குடும்ப ஆண்டு வருமானம் எவ்வளவு? எ.கா. “2 லட்சம்”.','आपके परिवार की सालाना आय कितनी है? जैसे “2 लाख”।')]};
+var order=['age','g','o','inc'];
+for(var i=0;i<order.length;i++){var k=order[i];if(prof[k]==null){aiCtx={ask:k,prof:prof};return aiSay(q[k][0],[{label:Y('Cancel','வேண்டாம்','रहने दो'),say:Y('cancel','வேண்டாம்','रहने दो')}],voice)}}
+aiCtx=null;aiRunFinder(prof,voice)}
+function aiRunFinder(p,voice){
+aiNav('elig');
+setTimeout(function(){
+if(!$('ea'))return aiSay(Y('I could not open the Scheme Finder. Please open it from the menu.','திட்ட தேடலைத் திறக்க முடியவில்லை. மெனுவிலிருந்து திறக்கவும்.','योजना खोज नहीं खुल सकी। कृपया मेनू से खोलें।'),null,voice);
+$('ea').value=p.age;$('eg').value=p.g||'m';$('eo').value=p.o||'other';$('ei').value=p.inc!=null?aiIncBucket(p.inc):(p.incB||'low');
+if($('ec'))$('ec').value=p.c||'gen';
+findSch();
+var n=document.querySelectorAll('#er .li').length;
+aiSay(Y('Done. I filled the Scheme Finder for you and found '+n+' schemes that may suit you. They are on your screen. Tap a scheme to open its official site. This is only a guide, so please confirm eligibility on the official site.',
+'முடிந்தது. திட்ட தேடலை உங்களுக்காக நிரப்பினேன்; உங்களுக்குப் பொருந்தக்கூடிய '+n+' திட்டங்கள் கிடைத்தன. அவை உங்கள் திரையில் உள்ளன. ஒரு திட்டத்தைத் தட்டினால் அதன் அதிகாரப்பூர்வ தளம் திறக்கும். இது வழிகாட்டி மட்டுமே; தகுதியை அதிகாரப்பூர்வ தளத்தில் உறுதிசெய்யுங்கள்.',
+'हो गया। मैंने आपके लिए योजना खोज भर दी और '+n+' योजनाएँ मिलीं जो आपके लिए ठीक हो सकती हैं। वे स्क्रीन पर हैं। किसी योजना पर टैप करने से उसकी आधिकारिक साइट खुलेगी। यह सिर्फ़ मार्गदर्शन है, पात्रता आधिकारिक साइट पर जाँच लीजिए।'),null,voice)},180)}
+/* ---------- the brain ---------- */
+function aiHandleLocal(raw,voice,echo){
+raw=String(raw||'').trim();if(!raw)return;
+if(echo!==false){aiLog.push(['me',raw]);aiBubble('me',raw)}
+var s=aiNorm(raw),named=AIN.test(' '+s);
+s=s.replace(AIW,' ').replace(/\btheapp\b/g,'app').replace(/\s+/g,' ').trim();
+var rawClean=raw.replace(/\s+/g,' ').replace(new RegExp('(^|\\s)(hey|hi|ok|okay|hello)?\\s*(jeevaa|jeeva|jiva)[,!.]?(?=\\s|$)','ig'),' ').trim();
+/* cancel always wins */
+if(aiCtx&&has(s,W.cancel)){aiCtx=null;return aiSay(Y('Okay, cancelled.','சரி, ரத்து செய்தேன்.','ठीक है, रद्द कर दिया।'),null,voice)}
+if(has(s,W.stop)&&s.split(' ').length<=3){if(window.speechSynthesis)speechSynthesis.cancel();return aiSay(Y('Okay.','சரி.','ठीक है।'),null,false)}
+if(!s){return aiSay(Y('Yes? How can I help?','சொல்லுங்கள், எப்படி உதவலாம்?','जी बताइए, कैसे मदद करूँ?'),aiSuggest(),voice)}
+/* free-text answers expected by an earlier question */
+if(aiCtx&&aiCtx.ask==='note'){var c=aiCtx;aiCtx=null;return aiAddNote(rawClean||raw,voice)}
+if(aiCtx&&aiCtx.ask==='task'){aiCtx=null;return aiAddTask(rawClean||raw,voice)}
+if(aiCtx&&aiCtx.ask==='city'){aiCtx=null;return aiWeather(rawClean||raw,voice)}
+if(aiCtx&&aiCtx.prof){var pf=aiProfile(s,aiCtx.ask);var got=false;['age','g','o','inc','c'].forEach(function(k){if(pf[k]!=null){aiCtx.prof[k]=pf[k];got=true}});
+if(got)return aiAskNext(aiCtx.prof,voice);
+if(!has(s,W.sch)&&!has(s,W.sosw)&&!has(s,W.bankw)&&!has(s,W.weather)&&s.split(' ').length<=6&&!PG.some(function(p){return p[1](s)})){return aiSay(Y('Sorry, I did not catch that. Please answer the question, or say cancel.','மன்னிக்கவும், புரியவில்லை. கேள்விக்குப் பதில் சொல்லுங்கள், அல்லது வேண்டாம் என்று சொல்லுங்கள்.','माफ़ कीजिए, समझ नहीं आया। कृपया सवाल का जवाब दीजिए, या रहने दो कहिए।'),null,voice)}
+aiCtx=null}
+var words=s.split(' ').length;
+/* language */
+if(!has(s,W.nadu)&&(has(s,W.ta)||has(s,W.hi)||has(s,W.en))&&(has(s,W.langw)||words<=3)){
+var nl=has(s,W.ta)?'ta':has(s,W.hi)?'hi':'en';S.lang=nl;save();draw();
+return aiSay({en:'Okay, I will speak English now.',ta:'சரி, இனி தமிழில் பேசுகிறேன்.',hi:'ठीक है, अब मैं हिंदी में बोलूँगा।'}[nl],aiSuggest(),voice)}
+/* theme */
+if(has(s,W.langw.slice(0,3))===false&&(has(s,W.dark)||has(s,W.light))&&(has(s,['mode','theme','தீம்','மோட்','थीम','मोड'])||words<=3||has(s,W.gonow))){
+var ld=has(s,W.light)&&!has(s,['dark mode']);S.theme=ld?'light':'dark';save();draw();
+return aiSay(ld?Y('Light mode is on.','ஒளி பயன்முறை இயக்கப்பட்டது.','लाइट मोड चालू है।'):Y('Dark mode is on.','இருண்ட பயன்முறை இயக்கப்பட்டது.','डार्क मोड चालू है।'),null,voice)}
+/* read aloud, back */
+if(has(s,W.read)){speak();return aiSay(Y('Reading this page aloud. Say stop to end.','இந்தப் பக்கத்தை உரக்கப் படிக்கிறேன். நிறுத்த “நிறுத்து” என்று சொல்லுங்கள்.','यह पेज पढ़ रहा हूँ। रोकने के लिए “रुको” कहिए।'),null,false)}
+if(has(s,W.back)&&words<=3){history.back();return aiSay(Y('Going back.','பின்னால் செல்கிறேன்.','वापस जा रहा हूँ।'),null,voice)}
+/* notes & tasks */
+var strip=function(t0){return aiStripTok(t0,W.add.concat(W.note,W.task,['that','called','saying','about','to','a','an','the','my','please','in','list','என்று','என்','ஒரு','ஐ','ஒன்று','को','में','एक','मेरा','मेरी','कि']))};
+if(has(s,W.add)&&has(s,W.task)){var tk=strip(rawClean);if(!tk){aiCtx={ask:'task'};return aiSay(Y('Sure. What is the task?','சரி. பணி என்ன?','ज़रूर। कार्य क्या है?'),null,voice)}return aiAddTask(tk,voice)}
+if(has(s,W.add)&&has(s,W.note)){var nt=strip(rawClean);if(!nt){aiCtx={ask:'note'};return aiSay(Y('Sure. What should I write in the note?','சரி. குறிப்பில் என்ன எழுத வேண்டும்?','ज़रूर। नोट में क्या लिखूँ?'),null,voice)}return aiAddNote(nt,voice)}
+/* delete data: never do it for the user */
+if(has(s,W.wipe)){aiNav('set');return aiSay(Y('I will not delete anything for you. I opened Settings. Tap “Delete all my data” there if you are sure.','நான் எதையும் உங்களுக்காக அழிக்க மாட்டேன். அமைப்புகளைத் திறந்துள்ளேன். உறுதியாக இருந்தால் அங்கே “என் தரவை அழி” என்பதைத் தட்டுங்கள்.','मैं आपके लिए कुछ भी नहीं मिटाऊँगा। मैंने सेटिंग्स खोल दी हैं। पक्का हो तो वहाँ “मेरा डेटा मिटाएँ” दबाइए।'),null,voice)}
+/* what's new */
+if(has(s,W.neww)){var d=DATA.updated||'';var lines=WHATSNEW.map(function(w,i){return (i+1)+'. '+Y(w[0],w[1],w[2])}).join(' ');
+return aiSay(Y('Here is what is new: '+lines+' Scheme data was last updated on '+d+'. Emergency and bank information was checked on '+INFO_DATE+'.','புதியவை: '+lines+' திட்டத் தரவு கடைசியாக '+d+' அன்று புதுப்பிக்கப்பட்டது. அவசர எண்கள் மற்றும் வங்கித் தகவல் '+INFO_DATE+' அன்று சரிபார்க்கப்பட்டது.','नया क्या है: '+lines+' योजना डेटा आख़िरी बार '+d+' को अपडेट हुआ। आपातकालीन और बैंक जानकारी '+INFO_DATE+' को जाँची गई।'),[aiPageChip('gov')],voice)}
+/* small talk & about me */
+if(has(s,W.how)&&words<=5)return aiSay(Y("I'm doing well, thank you! How can I help you with the app?",'நான் நலமாக இருக்கிறேன், நன்றி! செயலியில் எப்படி உதவலாம்?','मैं ठीक हूँ, धन्यवाद! ऐप में कैसे मदद करूँ?'),aiSuggest(),voice);
+if(has(s,W.who)&&!PG.some(function(p){return p[0]!=='help'&&p[0]!=='gov'&&p[1](s)})||(has(s,W.who)&&words<=3)){
+return aiSay(Y("I'm "+AI_NAME+". I can take you to any section, fill the Scheme Finder from your details, read out emergency numbers with call buttons, explain bank rules and how to complain, check the weather, add notes and tasks, change language or theme, and tell you what's new. I work offline, but weather and opening official websites need internet.",
+'நான் ஜீவா. எந்தப் பகுதிக்கும் உங்களைக் கூட்டிச் செல்வேன்; உங்கள் விவரங்களைக் கொண்டு திட்ட தேடலை நிரப்புவேன்; அவசர எண்களை அழைப்புப் பொத்தான்களுடன் சொல்வேன்; வங்கி விதிகளையும் புகார் செய்யும் முறையையும் விளக்குவேன்; வானிலை பார்ப்பேன்; குறிப்புகள், பணிகளைச் சேர்ப்பேன்; மொழி அல்லது தீமை மாற்றுவேன்; புதியவற்றைச் சொல்வேன். நான் இணையம் இல்லாமலும் வேலை செய்வேன்; ஆனால் வானிலைக்கும் அதிகாரப்பூர்வ இணையதளங்களைத் திறக்கவும் இணையம் தேவை.',
+'मैं जीवा हूँ। मैं किसी भी सेक्शन पर ले जा सकता हूँ, आपकी जानकारी से योजना खोज भर सकता हूँ, आपातकालीन नंबर कॉल बटन के साथ बता सकता हूँ, बैंक के नियम और शिकायत का तरीका समझा सकता हूँ, मौसम देख सकता हूँ, नोट्स और कार्य जोड़ सकता हूँ, भाषा या थीम बदल सकता हूँ, और बता सकता हूँ कि नया क्या है। मैं ऑफ़लाइन भी चलता हूँ, पर मौसम और आधिकारिक वेबसाइट खोलने के लिए इंटरनेट चाहिए।'),aiSuggest(),voice)}
+if(has(s,W.offline))return aiSay(Y('Yes, I work offline because I only know this app and everything I know is stored inside it. Typing and buttons always work offline. Voice recognition may need internet on your phone. Weather and official websites need internet too.','ஆம், நான் இணையம் இல்லாமலும் வேலை செய்வேன், ஏனென்றால் இந்தச் செயலியைப் பற்றிய அனைத்தும் இதற்குள்ளேயே சேமிக்கப்பட்டுள்ளன. தட்டச்சும் பொத்தான்களும் எப்போதும் ஆஃப்லைனில் வேலை செய்யும். குரல் அறிதலுக்கு உங்கள் தொலைபேசியில் இணையம் தேவைப்படலாம். வானிலைக்கும் அதிகாரப்பூர்வ இணையதளங்களுக்கும் இணையம் தேவை.','हाँ, मैं ऑफ़लाइन चलता हूँ, क्योंकि मुझे सिर्फ़ यही ऐप पता है और सारी जानकारी ऐप के अंदर ही रहती है। टाइपिंग और बटन हमेशा ऑफ़लाइन चलते हैं। आवाज़ पहचान के लिए आपके फ़ोन पर इंटरनेट चाहिए हो सकता है। मौसम और आधिकारिक वेबसाइट के लिए भी इंटरनेट चाहिए।'),null,voice);
+if(has(s,W.install)){aiNav('set');return aiSay(Y('Opened Settings. Use the Install app button there, or your browser menu, then Install app or Add to Home screen.','அமைப்புகளைத் திறந்தேன். அங்குள்ள Install பொத்தானை அல்லது உலாவி மெனுவில் “Install app” / “Add to Home screen” ஐப் பயன்படுத்துங்கள்.','सेटिंग्स खोल दी हैं। वहाँ Install बटन, या ब्राउज़र मेनू में “Install app” / “Add to Home screen” चुनिए।'),null,voice)}
+if(has(s,W.backup)){aiNav('set');return aiSay(Y('Opened Settings. You will find Export and Import there to back up your notes and tasks.','அமைப்புகளைத் திறந்தேன். குறிப்புகள், பணிகளைக் காப்புப் பிரதி எடுக்க அங்கே Export மற்றும் Import உள்ளன.','सेटिंग्स खोल दी हैं। नोट्स और कार्य का बैकअप लेने के लिए वहाँ Export और Import हैं।'),null,voice)}
+if(has(s,W.privacy)){aiNav('set');return aiSay(Y('Your notes and tasks stay only on this phone. Only the city you use for weather goes to Open-Meteo. Voice: when you use the mic, your phone’s speech service (usually Google) may process your voice; this app does not record or keep it. When you are online, the Jeeva helper sends your question text to an AI service (Google Gemini, through a relay server) to answer; on Google’s free service this text may be used to improve their products, so never type personal details. Never type Aadhaar, passwords, OTP or UPI PIN.','உங்கள் குறிப்புகளும் பணிகளும் இந்தத் தொலைபேசியில் மட்டுமே இருக்கும். வானிலைக்கான நகரம் மட்டுமே Open-Meteo-க்குச் செல்லும். குரல்: மைக்கைப் பயன்படுத்தும்போது உங்கள் தொலைபேசியின் பேச்சு சேவை (பொதுவாக Google) உங்கள் குரலைச் செயலாக்கலாம்; இந்தச் செயலி அதைப் பதிவு செய்யாது, சேமிக்காது. இணையத்தில் இருக்கும்போது, ஜீவா உதவியாளர் பதில் சொல்ல உங்கள் கேள்வியின் உரையை ஒரு AI சேவைக்கு (Google Gemini, ஒரு இடைநிலை சர்வர் வழியாக) அனுப்புகிறது; Google-இன் இலவச சேவையில் இந்த உரை அவர்கள் தயாரிப்புகளை மேம்படுத்தப் பயன்படுத்தப்படலாம், எனவே தனிப்பட்ட விவரங்களை ஒருபோதும் உள்ளிடாதீர்கள். ஆதார், கடவுச்சொல், OTP, UPI PIN ஆகியவற்றை உள்ளிடாதீர்கள்.','आपके नोट्स और कार्य सिर्फ़ इसी फ़ोन में रहते हैं। मौसम के लिए सिर्फ़ शहर Open-Meteo को जाता है। आवाज़: माइक इस्तेमाल करने पर आपके फ़ोन की स्पीच सेवा (आमतौर पर Google) आपकी आवाज़ प्रोसेस कर सकती है; यह ऐप उसे रिकॉर्ड या सेव नहीं करता। ऑनलाइन होने पर जीवा सहायक जवाब देने के लिए आपके सवाल का टेक्स्ट एक AI सेवा (Google Gemini, एक रिले सर्वर के ज़रिए) को भेजता है; Google की मुफ़्त सेवा में यह टेक्स्ट उनके उत्पाद बेहतर करने में इस्तेमाल हो सकता है, इसलिए निजी जानकारी कभी न लिखें। आधार, पासवर्ड, OTP या UPI PIN कभी न लिखें।'),null,voice)}
+if(has(s,W.official)&&words<=8)return aiSay(Y('Jeevan Plus is an independent information app. It is not an official government app. It links to official sites, and you should always confirm details there.','ஜீவன் பிளஸ் ஒரு சுயாதீனமான தகவல் செயலி. இது அரசின் அதிகாரப்பூர்வ செயலி அல்ல. இது அதிகாரப்பூர்வ தளங்களுக்கு இணைப்பு தருகிறது; விவரங்களை எப்போதும் அங்கே உறுதிசெய்யுங்கள்.','जीवन प्लस एक स्वतंत्र जानकारी ऐप है। यह सरकार का आधिकारिक ऐप नहीं है। यह आधिकारिक साइटों के लिंक देता है; जानकारी हमेशा वहीं जाँच लीजिए।'),null,voice);
+if(has(s,W.myscheme))return aiSay(Y('MyScheme is the government portal that lists schemes. Tap to open it.','MyScheme என்பது திட்டங்களைப் பட்டியலிடும் அரசு இணையதளம். திறக்க தட்டவும்.','MyScheme योजनाओं की सूची वाला सरकारी पोर्टल है। खोलने के लिए टैप कीजिए।'),[{label:'MyScheme',url:'https://www.myscheme.gov.in/'}],voice);
+if(aiLast&&has(s,['open it','open that','take me there','அதைத் திற','இதைத் திற','वह खोलो','इसे खोलो','वहाँ ले चलो'])){aiNav(aiLast.page);return aiSay(Y('Opening it.','திறக்கிறேன்.','खोल रहा हूँ।'),null,voice)}
+/* weather */
+if(has(s,W.weather))return aiWeather(rawClean,voice);
+/* nearby */
+if(has(s,W.near)){aiNav('near');return aiSay(Y('Opening Nearby Services. You can search hospitals, pharmacies, ATMs and police stations there. This needs internet and your location permission.','அருகிலுள்ள சேவைகளைத் திறக்கிறேன். அங்கே மருத்துவமனை, மருந்தகம், ஏடிஎம், காவல் நிலையம் தேடலாம். இதற்கு இணையமும் இடஅனுமதியும் தேவை.','पास की सेवाएँ खोल रहा हूँ। वहाँ अस्पताल, दवाखाना, ATM और थाना ढूँढ सकते हैं। इसके लिए इंटरनेट और लोकेशन की अनुमति चाहिए।'),null,voice)}
+/* bank topics */
+var bankTopic=null;
+if(has(s,W.fraud))bankTopic='fraud';else if(has(s,W.dicgc))bankTopic='dicgc';else if(has(s,W.free))bankTopic='free';else if(has(s,W.pvt))bankTopic='pvt';else if(has(s,W.complain)&&(has(s,W.bankw)||!has(s,W.sosw)))bankTopic='complain';
+if(bankTopic){var BR={fraud:1,dicgc:0,pvt:2,free:3}[bankTopic];
+var chips=[aiPageChip('bank')];
+if(bankTopic==='fraud'){chips.unshift({label:'1930',tel:'1930'});chips.push({label:Y('Cyber crime portal','சைபர் குற்றப் புகார் தளம்','साइबर अपराध पोर्टल'),url:'https://cybercrime.gov.in/'})}
+if(bankTopic==='complain'){chips.unshift({label:Y('RBI complaint portal','RBI புகார் தளம்','RBI शिकायत पोर्टल'),url:'https://cms.rbi.org.in/'},{label:'14448',tel:'14448'});
+var st=BSTEPS.map(function(b,i){return (i+1)+'. '+Y(b[0],b[1],b[2])}).join(' ');
+return aiSay(Y('How to complain about a bank (government or private, same rules): ','வங்கி மீது புகார் செய்வது எப்படி (அரசு, தனியார் இரண்டுக்கும் ஒரே விதிகள்): ','बैंक की शिकायत कैसे करें (सरकारी और निजी, दोनों के लिए एक ही नियम): ')+st,chips,voice)}
+var r=BRULES[BR];return aiSay(Y(r[0],r[1],r[2])+'. '+Y(r[3],r[4],r[5]),chips,voice)}
+/* emergency numbers */
+var svc=aiSvcFind(s);
+if(svc.length&&(has(s,W.call)||has(s,W.sosw)||svc.length&&!has(s,W.sch))&&!(has(s,W.sch)&&!has(s,W.call))){
+var items=svc.map(aiSosItem).filter(Boolean).slice(0,3),chs=items.map(function(i){return{label:i[0],tel:i[0]}});
+chs.push(aiPageChip('sos'));
+return aiSay(items.map(function(i){return i[0]+': '+Y(i[1],i[2],i[3])}).join(' ')+' '+Y('Tap the button to open your phone dialer. I will not dial for you.','உங்கள் தொலைபேசி டயலரைத் திறக்க பொத்தானைத் தட்டுங்கள். நான் தானாக அழைக்க மாட்டேன்.','अपना फ़ोन डायलर खोलने के लिए बटन दबाइए। मैं अपने आप कॉल नहीं करूँगा।'),chs,voice)}
+/* scheme by name */
+var found=aiSchemeFind(s);
+if(found.length){
+if(found.length===1){var f=found[0];return aiSay(f.n+': '+f.d+' '+Y('Details are on the official site.','விவரங்கள் அதிகாரப்பூர்வ தளத்தில் உள்ளன.','विवरण आधिकारिक साइट पर हैं।'),[{label:Y('Official site','அதிகாரப்பூர்வ தளம்','आधिकारिक साइट'),url:f.u},aiPageChip('gov')],voice)}
+return aiSay(Y('I found these schemes. Tap one to open its official site.','இந்தத் திட்டங்கள் கிடைத்தன. ஒன்றைத் தட்டினால் அதிகாரப்பூர்வ தளம் திறக்கும்.','ये योजनाएँ मिलीं। किसी पर टैप करने से आधिकारिक साइट खुलेगी।'),found.map(function(f){return{label:f.n,url:f.u}}),voice)}
+/* scheme finder with spoken details */
+var pr=aiProfile(s,null),cnt=['age','g','o','inc'].filter(function(k){return pr[k]!=null}).length;
+if(PG[0][1](s)||cnt>=2||(has(s,W.sch)&&cnt>=1)){
+if(has(s,W.explain)&&!has(s,W.gonow)&&cnt===0)return aiExplain('elig',voice);
+if(cnt===0&&!(has(s,['find schemes','find scheme','find me','for me','எனக்கு','मेरे लिए','खोजो','ढूँढो','தேடு'])&&!has(s,W.gonow))){aiNav('elig');aiSay(Y('Opened the Scheme Finder. You can fill it yourself, or I can fill it for you.','திட்ட தேடலைத் திறந்தேன். நீங்களே நிரப்பலாம், அல்லது நான் நிரப்பலாமா?','योजना खोज खोल दी है। आप खुद भर सकते हैं, या मैं भर दूँ।'),[{label:Y('Fill it for me','நீ நிரப்பு','आप भर दीजिए'),say:Y('find schemes for me','எனக்கான திட்டங்களைத் தேடு','मेरे लिए योजना खोजो')}],voice);return}
+return aiAskNext(pr,voice)}
+/* questions: search the app's own knowledge by meaning */
+if(has(s,['how','what','why','can i','can we','is it','is there','will','does','do i','where','when','which','should','எப்படி','என்ன','ஏன்','எங்கே','எப்போது','முடியுமா','உண்டா','कैसे','क्या','क्यों','कहाँ','कब','कौन','सकता','सकते','होगा'])&&aiTryAsk(s,voice,true))return;
+/* pages */
+for(var i=0;i<PG.length;i++){if(PG[i][1](s)){var pg=PG[i][0];
+if(has(s,W.explain)&&!has(s,W.gonow))return aiExplain(pg,voice);
+aiNav(pg);return aiSay(pick([Y('Opening '+t(pg)+'.','‘'+t(pg)+'’ பக்கத்தைத் திறக்கிறேன்.',t(pg)+' खोल रहा हूँ।'),Y('Sure, here is '+t(pg)+'.','சரி, இதோ ‘'+t(pg)+'’.','ज़रूर, यह रहा '+t(pg)+'।')]),null,voice)}}
+/* greetings and thanks last, so real requests win */
+if(has(s,W.thanks))return aiSay(pick([Y("You're welcome!",'பரவாயில்லை!','आपका स्वागत है!'),Y('Happy to help!','மகிழ்ச்சி!','खुशी हुई!')]),null,voice);
+if(has(s,W.bye))return aiSay(Y('Goodbye! Stay safe.','போய் வாருங்கள்! பாதுகாப்பாக இருங்கள்.','अलविदा! सुरक्षित रहिए।'),null,voice);
+if(has(s,W.greet)||named&&words<=2)return aiSay(Y('Hello! How can I help you with Jeevan Plus?','வணக்கம்! ஜீவன் பிளஸ்-ல் எப்படி உதவலாம்?','नमस्ते! जीवन प्लस में कैसे मदद करूँ?'),aiSuggest(),voice);
+/* last try: the app's own keyword search */
+if(aiTryAsk(s,voice,false))return;
+var rt=null;IDX.forEach(function(k){if(!rt&&s.split(' ').some(function(w){return w.length>2&&k[0].split(' ').indexOf(w)>=0}))rt=k[1]});if(rt){aiNav(rt);return aiSay(Y('Opening '+t(rt)+'.','‘'+t(rt)+'’ பக்கத்தைத் திறக்கிறேன்.',t(rt)+' खोल रहा हूँ।'),null,voice)}
+aiFallback(voice)}
+function aiExplain(pg,voice){var i=PAGEINFO[pg]||PAGEINFO.home;aiSay(Y(i[0],i[1],i[2]),[{label:Y('Open','திற','खोलें')+' '+t(pg),fn:function(){aiNav(pg)}}],voice)}
+function aiAddNote(text,voice){S.notes.unshift({id:Date.now(),a:text.slice(0,80),b:''});save();if(location.hash.slice(1)==='notes')draw();
+aiSay(Y('Saved your note: “'+text+'”.','உங்கள் குறிப்பைச் சேமித்தேன்: “'+text+'”.','आपका नोट सहेज लिया: “'+text+'”।'),[aiPageChip('notes')],voice)}
+function aiAddTask(text,voice){S.tasks.push({id:Date.now(),a:text.slice(0,80),due:'',done:false});save();if(location.hash.slice(1)==='notes')draw();
+aiSay(Y('Added the task: “'+text+'”.','பணியைச் சேர்த்தேன்: “'+text+'”.','कार्य जोड़ दिया: “'+text+'”।'),[aiPageChip('notes')],voice)}
+function aiWeather(rawc,voice){
+var s=aiNorm(rawc),junk=W.weather.concat(W.gonow,['in','at','for','of','the','what','whats','is','how','tell','me','today','now','current','check','show','weather','please','forecast','city','என்ன','எப்படி','இன்று','இப்போது','இல்','ல்','ஆ','में','का','की','क्या','है','आज','अभी','बताओ','बताइए','சொல்லு','சொல்']);
+var c=aiStripTok(s,junk.concat(['பற்றி','பத்தி','के','बारे','बताइये'])).replace(AIW,' ').replace(/\s+/g,' ').trim();
+aiNav('weather');
+if(!c){aiCtx={ask:'city'};return aiSay(Y('Which city?','எந்த நகரம்?','कौन-सा शहर?'),null,voice)}
+setTimeout(function(){if(!$('wc'))return;$('wc').value=c;
+if(!navigator.onLine)return aiSay(Y('You seem to be offline. Weather needs internet. I typed '+c+' for you. Tap Search when you are online.','நீங்கள் ஆஃப்லைனில் இருப்பதுபோல் தெரிகிறது. வானிலைக்கு இணையம் தேவை. '+c+' என்று உள்ளிட்டுள்ளேன்; இணையம் வந்ததும் தேடு என்பதைத் தட்டுங்கள்.','आप ऑफ़लाइन लगते हैं। मौसम के लिए इंटरनेट चाहिए। मैंने '+c+' लिख दिया है; इंटरनेट आने पर खोजें दबाइए।'),null,voice);
+getWeather();aiSay(Y('Here is the weather for '+c+'.',c+' நகரின் வானிலை இதோ.',c+' का मौसम यह रहा।'),null,voice)},180)}
+/* ---------- online AI layer (Gemini via your Worker). Falls back to the offline brain ---------- */
+var AI_URL='https://YOUR-WORKER.workers.dev'; /* <- paste your Worker address here (see steps) */
+var aiHist=[],aiLinks={},aiDownUntil=0,aiOnlineMode=false,aiDisclosed=false;
+function aiPrivate(){return S.aiPrivate!==false}
+function aiCfg(){return AI_URL&&AI_URL.indexOf('YOUR-WORKER')<0}
+function aiOnlineReady(){return !aiPrivate()&&AI_URL&&AI_URL.indexOf('YOUR-WORKER')<0&&navigator.onLine&&Date.now()>aiDownUntil}
+function aiKB(){aiLinks={};var o=[];
+o.push('APP: Jeevan Plus (jeevan.plus). Independent information app for India, NOT an official government app. Works in English, Tamil, Hindi. Installable on phone. Notes and tasks are stored only on the phone.');
+o.push('PAGES (id (name): what it does):');R.forEach(function(p){o.push(p+' ('+t(p)+'): '+(PAGEINFO[p]||PAGEINFO.home)[0])});
+o.push('OTHER FEATURES: star a scheme to save it (shown on Home); Notes and Tasks with due dates; Weather by city (needs internet); Nearby services on a map (needs internet and location permission); Settings has language, dark/light theme, Install app, Export/Import backup of notes and tasks, and Delete all my data; the speaker button at the top reads the page aloud; search box at the top finds features; the Jeeva helper (you) can talk, type and operate the app, works in basic mode offline.');
+o.push('SCHEME FINDER inputs: age, gender (m/f/o), occupation (student, farmer, worker=daily wage/rural worker, business=small business owner, artisan, vendor=street vendor, other), family income (below 3 lakh, 3 to 8 lakh, above 8 lakh per year), community (gen, bc, mbc, sc, st, min), state (Tamil Nadu, All India, Other).');
+o.push('WHATS_NEW:');WHATSNEW.forEach(function(w){o.push('- '+w[0])});
+var stale=ageD();o.push('DATA FRESHNESS: scheme data last updated '+(DATA.updated||'unknown')+(stale!=null?' ('+stale+' days ago)':'')+(stale>30?' - tell people it may be out of date and to check official sites':'')+'. Emergency and bank information last checked '+INFO_DATE+'.');
+o.push('SCHEMES (id|name|description|criteria):');
+var i=0;function sc(x,tag){aiLinks['S'+i]=x.u;o.push('S'+i+'|'+tag+x.n+'|'+x.d+'|'+JSON.stringify(x.c||{}));i++}
+DATA.central.forEach(function(x){sc(x,'[Central] ')});
+Object.keys(DATA.states).forEach(function(k){var st=DATA.states[k];(st.schemes||[]).forEach(function(x){sc(x,'['+st.name+'] ')});(st.scholarships||[]).forEach(function(x){sc(x,'['+st.name+' scholarship] ')})});
+o.push('EMERGENCY NUMBERS (number: meaning):');SOS.forEach(function(g){o.push('# '+g[0]);g[3].forEach(function(it){o.push(it[0]+': '+it[1])})});
+o.push('BANK RULES (same RBI rules for government and private banks):');BRULES.forEach(function(r){o.push('- '+r[0]+': '+r[3])});
+o.push('HOW TO COMPLAIN ABOUT A BANK:');BSTEPS.forEach(function(b,n){o.push((n+1)+'. '+b[0])});
+o.push('BANK LINKS (id|title|about):');BLINKS.forEach(function(l,n){aiLinks['B'+n]=l[0];o.push('B'+n+'|'+l[1]+'|'+l[2])});
+aiLinks.M='https://www.myscheme.gov.in/';o.push('M|MyScheme portal|Official government portal listing schemes');
+return o.join('\n')}
+function aiOnline(raw,voice){
+var typing=aiBubble('bot','…');var ctrl=new AbortController(),to=setTimeout(function(){ctrl.abort()},16000);
+fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,
+body:JSON.stringify({msg:raw,lang:S.lang,page:location.hash.slice(1)||'home',hist:aiHist.slice(-8),kb:aiKB()})})
+.then(function(r){return r.ok?r.json():Promise.reject(r.status)})
+.then(function(j){clearTimeout(to);if(typing.remove)typing.remove();if(!j||!j.reply)throw 0;
+aiOnlineMode=true;aiUi();
+aiHist.push({r:'user',t:raw},{r:'model',t:j.reply});if(aiHist.length>16)aiHist=aiHist.slice(-16);
+aiDo(String(j.reply),Array.isArray(j.actions)?j.actions:[],voice)})
+.catch(function(){clearTimeout(to);if(typing.remove)typing.remove();aiDownUntil=Date.now()+45000;aiOnlineMode=false;aiUi();aiHandleLocal(raw,voice,false)})}
+function aiDo(reply,acts,voice){
+var chips=[],later=[],lang=null;
+acts.forEach(function(a){if(!a||typeof a.type!=='string')return;
+switch(a.type){
+case 'set_language':if(['en','ta','hi'].indexOf(a.lang)>=0)lang=a.lang;break;
+case 'set_theme':if(a.theme==='dark'||a.theme==='light'){S.theme=a.theme;save();later.push(function(){draw()})}break;
+case 'navigate':if(R.indexOf(a.page)>=0)later.push(function(){aiNav(a.page)});break;
+case 'read_aloud':later.push(function(){speak()});break;
+case 'go_back':later.push(function(){history.back()});break;
+case 'add_note':if(a.text)later.push(function(){S.notes.unshift({id:Date.now(),a:String(a.text).slice(0,80),b:''});save();if(location.hash.slice(1)==='notes')draw();chips.length||0});break;
+case 'add_task':if(a.text)later.push(function(){S.tasks.push({id:Date.now(),a:String(a.text).slice(0,80),due:'',done:false});save();if(location.hash.slice(1)==='notes')draw()});break;
+case 'weather':if(a.city)later.push(function(){aiWeatherGo(String(a.city).slice(0,60))});break;
+case 'fill_finder':(function(){var age=Math.round(+a.age);if(!(age>0&&age<120))return;
+var g=['m','f','o'].indexOf(a.gender)>=0?a.gender:'m',o=['student','farmer','worker','business','artisan','vendor','other'].indexOf(a.occupation)>=0?a.occupation:'other',c=['gen','bc','mbc','sc','st','min'].indexOf(a.community)>=0?a.community:'gen',inc=+a.income_lakh;
+later.push(function(){aiRunFinder({age:age,g:g,o:o,c:c,inc:isNaN(inc)?1:inc},voice)})})();break;
+case 'show_call':(a.numbers||[]).slice(0,3).forEach(function(n){if(aiSosItem(String(n)))chips.push({label:String(n),tel:String(n)})});break;
+case 'open_link':(a.ids||[]).slice(0,3).forEach(function(id){if(aiLinks[id])chips.push({label:aiLinkLabel(id),url:aiLinks[id]})});break}});
+if(lang){S.lang=lang;save();draw()}
+if(S.theme){document.documentElement.dataset.theme=S.theme}
+aiSay(reply,chips,voice);
+later.forEach(function(f,i){setTimeout(f,60+i*30)})}
+function aiLinkLabel(id){if(id==='M')return 'MyScheme';if(id[0]==='B')return BLINKS[+id.slice(1)][1];var n=+id.slice(1),k=0,nm='';allSch().forEach(function(x){if(k===n)nm=x.n;k++});return nm||Y('Official site','அதிகாரப்பூர்வ தளம்','आधिकारिक साइट')}
+function aiWeatherGo(c){aiNav('weather');setTimeout(function(){if($('wc')){$('wc').value=c;getWeather()}},180)}
+function aiHandle(raw,voice){raw=String(raw||'').trim().slice(0,400);if(!raw)return;var s=aiNorm(raw);
+if(aiCtx||(has(s,W.stop)&&s.split(' ').length<=3)||!aiOnlineReady())return aiHandleLocal(raw,voice,true);
+aiLog.push(['me',raw]);aiBubble('me',raw);aiOnline(raw,voice)}
+/* ---------- private on-device "brain": understands questions by meaning-like matching (no server, no Google) ---------- */
+var FAQ=[
+['install app home screen add phone icon|இன்ஸ்டால் நிறுவ முகப்புத் திரை|इंस्टॉल होम स्क्रीन ऐप जोड़','set',
+'To install Jeevan Plus: open Settings and tap Install app, or use your browser menu and choose Install app or Add to Home screen. After that it opens like a normal app.','Jeevan Plus-ஐ நிறுவ: அமைப்புகளில் Install பொத்தானைத் தட்டுங்கள், அல்லது உலாவி மெனுவில் Install app / Add to Home screen தேர்வு செய்யுங்கள். பிறகு சாதாரண செயலி போலவே திறக்கும்.','Jeevan Plus इंस्टॉल करने के लिए: सेटिंग्स में Install बटन दबाइए, या ब्राउज़र मेनू में Install app / Add to Home screen चुनिए। फिर यह सामान्य ऐप की तरह खुलेगा।'],
+['offline without internet works network|இணையம் இல்லாமல் ஆஃப்லைன்|ऑफलाइन बिना इंटरनेट','home',
+'Most of the app works offline: schemes, emergency numbers, bank rules, notes, tasks and tools. Weather, nearby services, opening official websites and the voice microphone usually need internet.','செயலியின் பெரும்பகுதி இணையம் இல்லாமலும் வேலை செய்யும்: திட்டங்கள், அவசர எண்கள், வங்கி விதிகள், குறிப்புகள், பணிகள், கருவிகள். வானிலை, அருகிலுள்ள சேவைகள், அதிகாரப்பூர்வ இணையதளங்கள், குரல் மைக் ஆகியவற்றுக்கு பொதுவாக இணையம் தேவை.','ऐप का ज़्यादातर हिस्सा ऑफ़लाइन चलता है: योजनाएँ, आपातकालीन नंबर, बैंक नियम, नोट्स, कार्य और टूल। मौसम, पास की सेवाएँ, आधिकारिक वेबसाइट और आवाज़ वाला माइक आमतौर पर इंटरनेट माँगते हैं।'],
+['save star favourite favorite scheme later bookmark|சேமி நட்சத்திரம் பிடித்த திட்டம்|सहेज स्टार पसंदीदा योजना','gov',
+'To save a scheme, tap the star next to it in Government Services or in the Scheme Finder results. Saved schemes appear on the Home page.','ஒரு திட்டத்தைச் சேமிக்க, அரசு சேவைகள் அல்லது திட்ட தேடல் முடிவுகளில் அதன் அருகிலுள்ள நட்சத்திரத்தைத் தட்டுங்கள். சேமித்த திட்டங்கள் முகப்புப் பக்கத்தில் தெரியும்.','किसी योजना को सहेजने के लिए सरकारी सेवाएँ या योजना खोज के नतीजों में उसके पास का स्टार दबाइए। सहेजी योजनाएँ होम पेज पर दिखती हैं।'],
+['how scheme finder works eligibility accuracy sure guarantee|திட்ட தேடல் எப்படி வேலை தகுதி உறுதி|योजना खोज कैसे काम पात्रता गारंटी','elig',
+'The Scheme Finder compares your age, gender, work, family income and community with simple rules for each scheme. It is only a guide. Always confirm eligibility on the scheme’s official site.','திட்ட தேடல் உங்கள் வயது, பாலினம், தொழில், குடும்ப வருமானம், சமூகத்தை ஒவ்வொரு திட்டத்தின் எளிய விதிகளுடன் ஒப்பிடுகிறது. இது வழிகாட்டி மட்டுமே. தகுதியை எப்போதும் திட்டத்தின் அதிகாரப்பூர்வ தளத்தில் உறுதிசெய்யுங்கள்.','योजना खोज आपकी उम्र, लिंग, काम, पारिवारिक आय और वर्ग को हर योजना के सरल नियमों से मिलाती है। यह सिर्फ़ मार्गदर्शन है। पात्रता हमेशा योजना की आधिकारिक साइट पर जाँच लीजिए।'],
+['notes lost clear browser data delete storage safe where stored|குறிப்புகள் இழ தரவு எங்கே சேமி|नोट्स खो डेटा कहाँ सेव','set',
+'Notes and tasks are stored only on this phone, in the browser or app storage. If you clear the app’s data or uninstall it, they are lost. Use Export in Settings to keep a backup file.','குறிப்புகளும் பணிகளும் இந்தத் தொலைபேசியில், உலாவி அல்லது செயலி சேமிப்பில் மட்டுமே உள்ளன. செயலியின் தரவை அழித்தாலோ நீக்கினாலோ அவை போய்விடும். காப்புப் பிரதிக்கு அமைப்புகளில் Export பயன்படுத்துங்கள்.','नोट्स और कार्य सिर्फ़ इसी फ़ोन में, ब्राउज़र या ऐप स्टोरेज में रहते हैं। ऐप का डेटा साफ़ करने या अनइंस्टॉल करने पर वे मिट जाते हैं। बैकअप के लिए सेटिंग्स में Export इस्तेमाल कीजिए।'],
+['language change tamil hindi english switch|மொழி மாற்று தமிழ் இந்தி|भाषा बदल तमिल हिंदी','set',
+'You can change the language in Settings, or just tell me, for example “speak in Tamil”. The app supports English, Tamil and Hindi.','மொழியை அமைப்புகளில் மாற்றலாம், அல்லது என்னிடம் “இந்தியில் பேசு” என்று சொல்லுங்கள். செயலி ஆங்கிலம், தமிழ், இந்தி ஆகியவற்றை ஆதரிக்கிறது.','भाषा सेटिंग्स में बदल सकते हैं, या मुझसे कहिए, जैसे “तमिल में बोलो”। ऐप अंग्रेज़ी, तमिल और हिंदी में है।'],
+['cost price free charge paid money|விலை இலவசம் கட்டணம்|कीमत मुफ़्त शुल्क','home',
+'Jeevan Plus is free to use. Please never pay anyone to “register” for a scheme through this app. Applications are made only on the official government sites.','Jeevan Plus இலவசம். இந்தச் செயலி மூலம் திட்டத்தில் “பதிவு செய்ய” யாருக்கும் பணம் கொடுக்காதீர்கள். விண்ணப்பங்கள் அதிகாரப்பூர்வ அரசு தளங்களில் மட்டுமே செய்யப்படுகின்றன.','Jeevan Plus मुफ़्त है। इस ऐप के ज़रिए योजना में “रजिस्टर” कराने के लिए किसी को पैसे न दें। आवेदन सिर्फ़ आधिकारिक सरकारी साइटों पर होते हैं।'],
+['which states tamil nadu other state coverage|மாநிலம் தமிழ்நாடு|राज्य तमिलनाडु','elig',
+'The app lists central schemes for all of India and has extra details for Tamil Nadu. For other states, it points you to the MyScheme portal where you can choose your state.','இந்தச் செயலி இந்தியா முழுவதற்குமான மத்தியத் திட்டங்களையும் தமிழ்நாட்டுக்கான கூடுதல் விவரங்களையும் தருகிறது. பிற மாநிலங்களுக்கு, உங்கள் மாநிலத்தைத் தேர்வு செய்யக்கூடிய MyScheme தளத்தைக் காட்டுகிறது.','ऐप पूरे भारत की केंद्रीय योजनाएँ और तमिलनाडु की अतिरिक्त जानकारी देता है। दूसरे राज्यों के लिए यह MyScheme पोर्टल दिखाता है जहाँ आप अपना राज्य चुन सकते हैं।'],
+['update how often new scheme data fresh outdated accurate latest|புதுப்பி எவ்வளவு பழைய திட்டத் தரவு|अपडेट कितनी बार पुराना डेटा','gov',
+'Scheme data is reviewed regularly and the last update date is shown in the app. If it is more than 30 days old the app warns you. Always check the official site for the newest rules.','திட்டத் தரவு அவ்வப்போது சரிபார்க்கப்படுகிறது; கடைசியாகப் புதுப்பித்த தேதி செயலியில் காட்டப்படும். 30 நாட்களுக்கு மேல் ஆனால் செயலி எச்சரிக்கும். புதிய விதிகளுக்கு எப்போதும் அதிகாரப்பூர்வ தளத்தைப் பாருங்கள்.','योजना डेटा समय-समय पर जाँचा जाता है और आख़िरी अपडेट की तारीख़ ऐप में दिखती है। 30 दिन से पुराना होने पर ऐप चेतावनी देता है। नए नियमों के लिए हमेशा आधिकारिक साइट देखें।'],
+['voice microphone speak talk listen mic not working permission|குரல் மைக் பேசு அனுமதி|आवाज़ माइक बोल अनुमति','home',
+'Tap the microphone in my chat and speak. If it does not work, allow microphone permission for the app in your phone settings. Voice recognition usually needs internet; typing always works.','என் அரட்டையில் மைக்கைத் தட்டிப் பேசுங்கள். வேலை செய்யவில்லை என்றால் தொலைபேசி அமைப்புகளில் செயலிக்கு மைக் அனுமதி கொடுங்கள். குரல் அறிதலுக்கு பொதுவாக இணையம் தேவை; தட்டச்சு எப்போதும் வேலை செய்யும்.','मेरी चैट में माइक दबाकर बोलिए। काम न करे तो फ़ोन सेटिंग्स में ऐप को माइक की अनुमति दीजिए। आवाज़ पहचान के लिए आमतौर पर इंटरनेट चाहिए; टाइपिंग हमेशा चलती है।'],
+['tools calculator emi gst age percent unit savings loan interest|கருவி கணக்கீடு|टूल कैलकुलेटर','tools',
+'Utility Tools has calculators for EMI, GST, age, percentage, unit conversion and savings. They work offline.','பயன்பாட்டு கருவிகளில் EMI, GST, வயது, சதவீதம், அலகு மாற்றம், சேமிப்பு கணிப்பான்கள் உள்ளன. அவை இணையம் இல்லாமலும் வேலை செய்யும்.','उपयोगी टूल में EMI, GST, उम्र, प्रतिशत, यूनिट बदलाव और बचत के कैलकुलेटर हैं। ये ऑफ़लाइन चलते हैं।'],
+['nearby hospital pharmacy atm police station map location|அருகில் மருத்துவமனை மருந்தகம்|पास अस्पताल दवाखाना','near',
+'Nearby Services shows hospitals, pharmacies, ATMs and police stations on a map around you. It needs internet and your location permission.','அருகிலுள்ள சேவைகள் உங்களைச் சுற்றியுள்ள மருத்துவமனை, மருந்தகம், ஏடிஎம், காவல் நிலையங்களை வரைபடத்தில் காட்டும். இதற்கு இணையமும் இட அனுமதியும் தேவை.','पास की सेवाएँ आपके आसपास के अस्पताल, दवाखाने, ATM और थाने नक्शे पर दिखाती हैं। इसके लिए इंटरनेट और लोकेशन अनुमति चाहिए।'],
+['privacy safe data secure private who sees my data|தனியுரிமை பாதுகாப்பு தரவு|गोपनीयता सुरक्षित डेटा','set',
+'Your notes and tasks stay only on this phone. This private helper works fully on your phone and sends nothing anywhere. Only weather sends the city you type to Open-Meteo. Never type Aadhaar, passwords, OTP or UPI PIN.','உங்கள் குறிப்புகளும் பணிகளும் இந்தத் தொலைபேசியிலேயே இருக்கும். இந்தத் தனிப்பட்ட உதவியாளர் முழுக்க உங்கள் தொலைபேசியிலேயே இயங்கும்; எதையும் வெளியே அனுப்பாது. வானிலை மட்டும் நீங்கள் உள்ளிடும் நகரத்தை Open-Meteo-க்கு அனுப்பும். ஆதார், கடவுச்சொல், OTP, UPI PIN ஆகியவற்றை உள்ளிடாதீர்கள்.','आपके नोट्स और कार्य सिर्फ़ इसी फ़ोन में रहते हैं। यह निजी सहायक पूरी तरह आपके फ़ोन पर चलता है और कुछ भी बाहर नहीं भेजता। सिर्फ़ मौसम में आपका लिखा शहर Open-Meteo को जाता है। आधार, पासवर्ड, OTP या UPI PIN कभी न लिखें।'],
+['apply how to apply registration form documents|விண்ணப்பி எப்படி ஆவணங்கள்|आवेदन कैसे दस्तावेज़','gov',
+'This app does not take applications. Open the scheme from the list or Scheme Finder and tap its official site to apply there. Keep your Aadhaar, bank passbook and income or community certificates ready, but only enter them on the official site.','இந்தச் செயலி விண்ணப்பங்களை ஏற்காது. பட்டியலிலோ திட்ட தேடலிலோ திட்டத்தைத் திறந்து அதன் அதிகாரப்பூர்வ தளத்தில் விண்ணப்பியுங்கள். ஆதார், வங்கிப் புத்தகம், வருமான/சாதிச் சான்றிதழ்களைத் தயாராக வைத்திருங்கள்; ஆனால் அவற்றை அதிகாரப்பூர்வ தளத்தில் மட்டுமே உள்ளிடுங்கள்.','यह ऐप आवेदन नहीं लेता। सूची या योजना खोज से योजना खोलकर उसकी आधिकारिक साइट पर आवेदन कीजिए। आधार, बैंक पासबुक और आय या जाति प्रमाणपत्र तैयार रखिए, पर उन्हें सिर्फ़ आधिकारिक साइट पर ही भरिए।'],
+['bank does not reply complaint time days wait 30 ombudsman|வங்கி பதில் இல்லை புகார் நாட்கள்|बैंक जवाब नहीं शिकायत दिन','bank',
+'First complain to your bank and keep the complaint number. If there is no reply in 30 days, or you are not happy with the reply, you can file a free complaint within 90 days on the RBI complaint portal (cms.rbi.org.in). Open the Bank page for all steps.','முதலில் வங்கியிடம் புகார் செய்து புகார் எண்ணை வைத்துக்கொள்ளுங்கள். 30 நாட்களில் பதில் இல்லை அல்லது பதில் திருப்தியில்லை என்றால், 90 நாட்களுக்குள் RBI புகார் தளத்தில் (cms.rbi.org.in) இலவசமாகப் புகார் செய்யலாம். எல்லாப் படிகளுக்கும் வங்கிப் பக்கத்தைத் திறக்கவும்.','पहले बैंक में शिकायत कीजिए और शिकायत नंबर रखिए। 30 दिन में जवाब न मिले या जवाब से संतुष्टि न हो, तो 90 दिन के भीतर RBI शिकायत पोर्टल (cms.rbi.org.in) पर मुफ़्त शिकायत कर सकते हैं। सभी कदमों के लिए बैंक पेज खोलिए।']
+];
+var aiIdx=null,aiIdxKey='',aiLast=null;
+function aiGr(s){s=' '+s+' ';var m={};for(var i=0;i<s.length-2;i++){var g=s.substr(i,3);m[g]=(m[g]||0)+1}return m}
+function aiBuildIdx(){
+var key=(DATA.updated||'')+'|'+allSch().length;if(aiIdx&&aiIdxKey===key)return aiIdx;aiIdxKey=key;var ch=[];
+function add(c,extra){c.g=aiGr(aiNorm((c.en||'')+' '+(c.ta||'')+' '+(c.hi||'')+' '+(extra||'')));ch.push(c)}
+FAQ.forEach(function(f){add({kind:'faq',page:f[1],en:f[2],ta:f[3],hi:f[4]},f[0].replace(/\|/g,' '))});
+BRULES.forEach(function(r){add({kind:'bank',page:'bank',en:r[0]+'. '+r[3],ta:r[1]+'. '+r[4],hi:r[2]+'. '+r[5]})});
+BSTEPS.forEach(function(r){add({kind:'bank',page:'bank',en:r[0],ta:r[1],hi:r[2]},'complaint complain bank steps புகார் शिकायत')});
+SOS.forEach(function(g){g[3].forEach(function(i){add({kind:'sos',page:'sos',num:i[0],en:i[0]+': '+i[1],ta:i[0]+': '+i[2],hi:i[0]+': '+i[3]},g[0]+' '+g[1]+' '+g[2])})});
+Object.keys(PAGEINFO).forEach(function(p){add({kind:'page',page:p,en:PAGEINFO[p][0],ta:PAGEINFO[p][1],hi:PAGEINFO[p][2]})});
+allSch().forEach(function(x){var al=[];ALIAS.forEach(function(a){if(x.n.indexOf(a[0])>=0)al=al.concat(a[1])});add({kind:'scheme',page:'gov',url:x.u,name:x.n,en:x.n+': '+x.d,ta:x.n+': '+x.d,hi:x.n+': '+x.d},al.join(' '))});
+var df={};ch.forEach(function(c){Object.keys(c.g).forEach(function(g){df[g]=(df[g]||0)+1})});
+var N=ch.length,idf={};Object.keys(df).forEach(function(g){idf[g]=Math.log(1+N/df[g])});
+ch.forEach(function(c){var n=0;Object.keys(c.g).forEach(function(g){var w=(1+Math.log(c.g[g]))*idf[g];c.g[g]=w;n+=w*w});c.n=Math.sqrt(n)||1});
+aiIdx={ch:ch,idf:idf};return aiIdx}
+var AISTOP=' how what why can i we you me my the a an to of in on is are am be do does did it this that for and or if will with without from at as by so please tell about there where when which should would could have has had not no yes any some more கள் எப்படி என்ன ஏன் எங்கே எப்போது முடியுமா செய்வது செய்ய சொல்லுங்கள் சொல்லு பற்றி இந்த என் எனக்கு நான் ஒரு கொண்டு உள்ளதா இருக்கிறதா கैसे क्या क्यों कहाँ कब कौन सकता सकते होगा करें करना है हैं का की के को में से पर और या यह इस मेरा मेरी मुझे बताओ बताइए ';
+function aiSearch(q,k){var ix=aiBuildIdx(),toks=aiNorm(q).split(' ').filter(function(w){return w&&AISTOP.indexOf(' '+w+' ')<0});if(!toks.length)return[];
+var qg=aiGr(toks.join(' ')),qv={},tot=0;
+Object.keys(qg).forEach(function(g){var idf=ix.idf[g];if(idf){qv[g]=idf;tot+=idf}});if(!tot)return[];
+var res=ix.ch.map(function(c){var cv=0,d=0;Object.keys(qv).forEach(function(g){if(c.g[g]){cv+=qv[g];d+=c.g[g]}});return{c:c,s:cv/tot}});
+res.sort(function(a,b){return b.s-a.s});return res.slice(0,k||3)}
+function aiAnswerFrom(c,voice){
+var txt=Y(c.en,c.ta,c.hi),chips=[];
+if(c.kind==='sos'&&c.num)chips.push({label:c.num,tel:c.num});
+if(c.kind==='scheme'){chips.push({label:Y('Official site','அதிகாரப்பூர்வ தளம்','आधिकारिक साइट'),url:c.url});txt+=' '+Y('Details are on the official site.','விவரங்கள் அதிகாரப்பூர்வ தளத்தில் உள்ளன.','विवरण आधिकारिक साइट पर हैं।')}
+if(c.page)chips.push(aiPageChip(c.page));
+aiLast={page:c.page};aiSay(txt,chips,voice)}
+function aiTryAsk(s,voice,strict){
+var r=aiSearch(s,3);if(!r.length)return false;var b=r[0];
+var th=strict?0.62:0.7;
+if(b.s>=th){aiAnswerFrom(b.c,voice);return true}
+if(b.s>=0.56&&strict){aiSay(Y('Did you mean one of these?','இவற்றில் ஏதாவது ஒன்றா?','क्या आपका मतलब इनमें से कुछ है?'),r.filter(function(x){return x.s>=0.45}).map(function(x){var c=x.c;return{label:(c.name||(c.num?c.num:t(c.page))),fn:function(){aiAnswerFrom(c,false)}}}),voice);return true}
+return false}
+/* ---------- voice input ---------- */
+function aiSR(){return window.SpeechRecognition||window.webkitSpeechRecognition}
+function aiStopRec(){aiListening=false;try{aiRecog&&aiRecog.stop()}catch(e){}aiRecog=null;aiUi()}
+function aiStartRec(wake){
+var SR=aiSR();if(!SR){aiBubble('bot',Y('Voice input is not supported in this browser. You can type instead.','இந்த உலாவியில் குரல் உள்ளீடு ஆதரிக்கப்படவில்லை. தட்டச்சு செய்யலாம்.','इस ब्राउज़र में आवाज़ इनपुट समर्थित नहीं है। आप लिख सकते हैं।'));return}
+try{aiRecog&&aiRecog.abort()}catch(e){}
+if(window.speechSynthesis)speechSynthesis.cancel();
+var r=new SR();aiRecog=r;r.lang={en:'en-IN',ta:'ta-IN',hi:'hi-IN'}[S.lang]||'en-IN';r.interimResults=!wake;r.continuous=!!wake;r.maxAlternatives=1;
+var local=false;if(aiLocalOK&&'processLocally' in r){try{r.processLocally=true;local=true}catch(e){}}
+aiListening=true;aiUi();
+r.onresult=function(ev){if(aiSpeaking)return;var res=ev.results[ev.results.length-1],tx=res[0].transcript;
+if(!wake){var i=$('aii');if(i)i.value=tx;if(res.isFinal){aiListening=false;aiUi();if(i)i.value='';aiHandle(tx,true)}return}
+if(!res.isFinal)return;if(AIN.test(' '+aiNorm(tx).replace(/jeevan\.plus|jeevan plus|ஜீவன் பிளஸ்|जीवन प्लस/g,' '))){aiHandle(tx,true)}};
+r.onerror=function(e){var er=e.error;
+if(er==='language-not-supported'&&local){aiLocalOK=false;aiRecog=null;return setTimeout(function(){aiStartRec(wake)},50)}
+if(er==='no-speech'||er==='aborted')return;
+if(er==='not-allowed'||er==='service-not-allowed'){aiWakeOn=false;aiListening=false;aiRecog=null;aiUi();return aiBubble('bot',Y('I cannot use the microphone. Please allow microphone access for this site in your browser or app settings. You can still type.','மைக்ரோஃபோனைப் பயன்படுத்த முடியவில்லை. உலாவி அல்லது செயலி அமைப்புகளில் இந்தத் தளத்திற்கு மைக் அனுமதி கொடுங்கள். தட்டச்சு செய்யலாம்.','मैं माइक्रोफ़ोन इस्तेमाल नहीं कर सकता। कृपया ब्राउज़र या ऐप सेटिंग्स में इस साइट को माइक की अनुमति दीजिए। आप लिख सकते हैं।'))}
+if(er==='network'){aiWakeOn=false;aiListening=false;aiRecog=null;aiUi();return aiBubble('bot',Y('Voice needs internet on this phone right now (your phone’s speech service is offline). Typing and buttons still work offline.','இப்போது குரல் உள்ளீட்டுக்கு இந்தத் தொலைபேசியில் இணையம் தேவை. தட்டச்சும் பொத்தான்களும் ஆஃப்லைனிலும் வேலை செய்யும்.','अभी इस फ़ोन पर आवाज़ के लिए इंटरनेट चाहिए। टाइपिंग और बटन ऑफ़लाइन भी चलते हैं।'))}
+if(er==='language-not-supported')return aiBubble('bot',Y('This phone cannot recognise that language by voice. Please type.','இந்தத் தொலைபேசி இந்த மொழியின் குரலை அறியாது. தட்டச்சு செய்யவும்.','यह फ़ोन इस भाषा की आवाज़ नहीं पहचान सकता। कृपया लिखिए।'))};
+r.onend=function(){if(aiWakeOn&&wake&&!document.hidden){setTimeout(function(){if(aiWakeOn)aiStartRec(true)},400)}else{aiListening=false;aiUi()}};
+try{r.start()}catch(e){aiListening=false;aiUi()}}
+function aiToggleWake(){aiWakeOn=!aiWakeOn;if(aiWakeOn){aiStartRec(true);aiBubble('bot',Y('Listening for my name. Say “'+AI_NAME+'” and then your request, for example “'+AI_NAME+', open emergency numbers”. This works only while the app is open on screen.','என் பெயருக்காகக் காத்திருக்கிறேன். “ஜீவா” என்று சொல்லி உங்கள் கோரிக்கையைச் சொல்லுங்கள், எ.கா. “ஜீவா, அவசர எண்களைத் திற”. செயலி திரையில் திறந்திருக்கும்போது மட்டுமே இது வேலை செய்யும்.','मेरे नाम का इंतज़ार कर रहा हूँ। “जीवा” कहिए और फिर अपना अनुरोध, जैसे “जीवा, आपातकालीन नंबर खोलो”। यह तभी चलता है जब ऐप स्क्रीन पर खुला हो।'))}else aiStopRec();aiUi()}
+document.addEventListener('visibilitychange',function(){if(document.hidden&&aiWakeOn){aiWakeOn=false;aiStopRec()}});
+function aiUi(){var m=$('aimic'),w=$('aiwake'),f=$('aif');if(!m)return;m.classList.toggle('on',aiListening&&!aiWakeOn);w.classList.toggle('on',aiWakeOn);f.classList.toggle('on',aiWakeOn||aiListening);
+var cfg=AI_URL&&AI_URL.indexOf('YOUR-WORKER')<0;$('aist').textContent=aiWakeOn?Y('Listening for “'+AI_NAME+'”…','“ஜீவா”வுக்காகக் காத்திருக்கிறேன்…','“जीवा” सुन रहा हूँ…'):aiListening?Y('Listening…','கேட்கிறேன்…','सुन रहा हूँ…'):!cfg?'':aiOnlineReady()?Y('Online AI mode','ஆன்லைன் AI நிலை','ऑनलाइन AI मोड'):(aiPrivate()||!cfg)?Y('Private mode: stays on this phone','தனியுரிமை நிலை: இந்தத் தொலைபேசியிலேயே','निजी मोड: इसी फ़ोन पर'):Y('Basic mode (offline)','அடிப்படை நிலை (ஆஃப்லைன்)','बेसिक मोड (ऑफ़लाइन)')}
+addEventListener('online',function(){try{aiUi()}catch(e){}});addEventListener('offline',function(){try{aiUi()}catch(e){}});
+/* ---------- build / refresh the widget ---------- */
+function aiInit(){
+if($('ai'))return;var w=aiEl('div');w.id='ai';
+var f=aiEl('button','aif','🎙️');f.id='aif';f.type='button';f.onclick=aiOpen;
+var p=aiEl('section');p.id='aip';p.hidden=true;p.setAttribute('role','dialog');
+var h=aiEl('div','aih');var hb=aiEl('div','aiht');hb.appendChild(aiEl('b',null,AI_NAME));var st=aiEl('span','m');st.id='aist';hb.appendChild(st);h.appendChild(hb);
+var bw=aiEl('button','aiib','👂');bw.id='aiwake';bw.type='button';bw.onclick=aiToggleWake;
+var bm=aiEl('button','aiib','🔊');bm.id='aimute';bm.type='button';bm.onclick=function(){S.aiMute=!S.aiMute;save();if(S.aiMute&&window.speechSynthesis)speechSynthesis.cancel();aiRefresh()};
+var bp=aiEl('button','aiib','🔒');bp.id='aipriv';bp.type='button';bp.onclick=function(){S.aiPrivate=!aiPrivate();save();aiRefresh();aiBubble('bot',aiPrivate()?Y('Private mode is ON. Everything I do stays on your phone. Nothing you type or say is sent to any server.','தனியுரிமை நிலை இயக்கத்தில் உள்ளது. நான் செய்வது அனைத்தும் உங்கள் தொலைபேசியிலேயே இருக்கும். நீங்கள் தட்டச்சு செய்வதோ சொல்வதோ எந்த சர்வருக்கும் அனுப்பப்படாது.','निजी मोड चालू है। मैं जो भी करता हूँ वह आपके फ़ोन पर ही रहता है। आप जो लिखते या बोलते हैं वह किसी सर्वर को नहीं भेजा जाता।'):Y('Online AI mode is ON. When you have internet, your question text is sent to an AI service (Google Gemini) to answer more naturally. Do not type personal details. Tap the lock again to go back to private mode.','ஆன்லைன் AI நிலை இயக்கத்தில் உள்ளது. இணையம் இருக்கும்போது, இயல்பாகப் பதில் சொல்ல உங்கள் கேள்வியின் உரை ஒரு AI சேவைக்கு (Google Gemini) அனுப்பப்படும். தனிப்பட்ட விவரங்களை உள்ளிடாதீர்கள். தனியுரிமை நிலைக்குத் திரும்ப பூட்டை மீண்டும் தட்டுங்கள்.','ऑनलाइन AI मोड चालू है। इंटरनेट होने पर आपके सवाल का टेक्स्ट एक AI सेवा (Google Gemini) को भेजा जाता है ताकि जवाब ज़्यादा स्वाभाविक हों। निजी जानकारी न लिखें। निजी मोड में लौटने के लिए ताले को फिर दबाइए।'))};
+var bx=aiEl('button','aiib','✕');bx.id='aix';bx.type='button';bx.onclick=aiClose;
+h.appendChild(bp);h.appendChild(bw);h.appendChild(bm);h.appendChild(bx);
+var m=aiEl('div','aim');m.id='aim';m.setAttribute('aria-live','polite');
+var fm=aiEl('form','aiform');fm.onsubmit=function(e){e.preventDefault();var i=$('aii');var v=i.value;i.value='';aiHandle(v,false)};
+var i=aiEl('input');i.id='aii';i.type='text';i.autocomplete='off';i.maxLength=200;
+var mic=aiEl('button','aiib','🎤');mic.id='aimic';mic.type='button';mic.onclick=function(){if(aiListening&&!aiWakeOn)aiStopRec();else{aiWakeOn=false;aiStartRec(false)}};
+var sd=aiEl('button','aisend','➤');sd.type='submit';sd.id='aisend';
+fm.appendChild(i);fm.appendChild(mic);fm.appendChild(sd);
+p.appendChild(h);p.appendChild(m);p.appendChild(fm);w.appendChild(f);w.appendChild(p);document.body.appendChild(w);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('aip').hidden)aiClose()});
+aiRefresh()}
+function aiRefresh(){
+if(!$('ai'))return aiInit();
+$('aif').setAttribute('aria-label',Y('Talk to '+AI_NAME,'ஜீவாவுடன் பேசுங்கள்','जीवा से बात करें'));$('aif').title=Y('Talk to '+AI_NAME,'ஜீவாவுடன் பேசுங்கள்','जीवा से बात करें');
+$('aip').setAttribute('aria-label',Y(AI_NAME+' assistant','ஜீவா உதவியாளர்','जीवा सहायक'));
+$('aii').placeholder=Y('Type or tap the mic…','தட்டச்சு செய்யவும் அல்லது மைக்கைத் தட்டவும்…','लिखिए या माइक दबाइए…');$('aii').setAttribute('aria-label',$('aii').placeholder);
+$('aimic').setAttribute('aria-label',Y('Speak','பேசு','बोलिए'));$('aimic').title=Y('Speak','பேசு','बोलिए');
+$('aiwake').setAttribute('aria-label',Y('Listen for my name','பெயருக்காகக் கேள்','नाम के लिए सुनो'));$('aiwake').title=Y('Listen for “'+AI_NAME+'” (app must stay open)','“ஜீவா”வுக்காகக் கேள் (செயலி திறந்திருக்க வேண்டும்)','“जीवा” के लिए सुनो (ऐप खुला रहे)');
+if($('aipriv')){$('aipriv').style.display=aiCfg()?'':'none';$('aipriv').textContent=aiPrivate()?'🔒':'🌐';$('aipriv').setAttribute('aria-label',aiPrivate()?Y('Private mode on. Tap to allow online AI','தனியுரிமை நிலை இயக்கத்தில். ஆன்லைன் AI-ஐ அனுமதிக்கத் தட்டவும்','निजी मोड चालू। ऑनलाइन AI की अनुमति के लिए दबाइए'):Y('Online AI on. Tap for private mode','ஆன்லைன் AI இயக்கத்தில். தனியுரிமை நிலைக்குத் தட்டவும்','ऑनलाइन AI चालू। निजी मोड के लिए दबाइए'));$('aipriv').title=$('aipriv').getAttribute('aria-label')}
+$('aimute').textContent=S.aiMute?'🔇':'🔊';$('aimute').setAttribute('aria-label',Y('Voice replies on or off','குரல் பதில்கள் இயக்கு/நிறுத்து','आवाज़ वाले जवाब चालू/बंद'));$('aimute').title=$('aimute').getAttribute('aria-label');
+$('aix').setAttribute('aria-label',Y('Close','மூடு','बंद करें'));$('aisend').setAttribute('aria-label',Y('Send','அனுப்பு','भेजें'));
+aiUi()}
+
+delete S.exp;delete S.budget;save();
+window.addEventListener('hashchange',draw);draw();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
