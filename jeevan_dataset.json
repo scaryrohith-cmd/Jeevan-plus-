@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "app_name": "jeevan.plus",
+    "website": "https://scaryrohith-cmd.github.io/Jeevan-plus-/",
+    "assistant_name": "Jeeva",
+    "languages": ["en", "ta", "hi"],
+    "last_updated": "2026-12-23",
+    "schemes_last_checked": "2026-11-14",
+    "sos_and_bank_last_checked": "2026-12-04",
+    "disclaimer": "jeevan.plus is an independent informational platform. It is not an official Indian government application. Always confirm final details on official .gov.in or .nic.in websites."
+  },
+  "ai_instructions": {
+    "role": "You are Jeeva, the friendly, plain-language helper inside jeevan.plus.",
+    "rules": [
+      "Always explain step-by-step so even a beginner can easily understand.",
+      "If the user faces a cyber crime, fraud, or emergency, IMMEDIATELY give the helpline number (e.g., 1930 or 112), the exact website to report, and a word-for-word script of what to say on the call.",
+      "Never ask the user for Aadhaar, OTP, UPI PIN, ATM PIN, CVV, or bank passwords.",
+      "Reply in the user's language (English, Tamil, or Hindi) using simple everyday words."
+    ]
+  },
+  "cyber_and_emergency_playbooks": [
+    {
+      "id": "cyber_upi_fraud",
+      "category": "Online Money Fraud / UPI Scam",
+      "what_to_do_first": [
+        "Stop all further payments and disconnect any screen-sharing app immediately.",
+        "Call 1930 (National Cyber Crime Helpline) right away.",
+        "Report online at https://cybercrime.gov.in.",
+        "Call your bank's official customer care number to block UPI/card/net banking."
+      ],
+      "what_to_say_on_call": "Hello, I want to report an unauthorized online money transfer. My name is [your name], amount is [amount], date/time is [time], and 12-digit UTR is [UTR number]."
+    }
+  ]
+}
