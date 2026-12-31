@@ -1,0 +1,493 @@
+{
+ "version": 1,
+ "checked_on": "2026-12-31",
+ "assistant_rules": [
+  "Reply in the user's language.",
+  "Use short, easy sentences.",
+  "Give the steps one by one, then the number, then what to say.",
+  "For danger to life, give 112 first.",
+  "Never dial by itself.",
+  "Never ask for OTP, PIN or password.",
+  "If no entry matches, say you do not know and do not invent a number or link."
+ ],
+ "app": {
+  "name": "Jeevan Plus",
+  "sections": [
+   "schemes",
+   "jobs",
+   "bank rules",
+   "emergency numbers",
+   "weather",
+   "notes"
+  ],
+  "about": {
+   "en": "Jeevan Plus helps you find government schemes, jobs, bank rules, emergency numbers, weather and notes. Ask Jeeva by voice or text.",
+   "ta": "Jeevan Plus மூலம் அரசுத் திட்டங்கள், வேலைகள், வங்கி விதிகள், அவசர எண்கள், வானிலை, குறிப்புகளைப் பார்க்கலாம். ஜீவாவிடம் பேசியோ தட்டச்சு செய்தோ கேளுங்கள்.",
+   "hi": "Jeevan Plus में सरकारी योजनाएँ, नौकरी, बैंक नियम, आपातकालीन नंबर, मौसम और नोट्स हैं। जीवा से बोलकर या लिखकर पूछें।"
+  }
+ },
+ "problems": [
+  {
+   "id": "cyber_money",
+   "title": {
+    "en": "Money lost in online fraud",
+    "ta": "ஆன்லைன் மோசடியில் பணம் இழப்பு",
+    "hi": "ऑनलाइन ठगी में पैसा गया"
+   },
+   "keywords": [
+    "money",
+    "fraud",
+    "upi",
+    "otp",
+    "scam",
+    "cheated",
+    "பணம்",
+    "மோசடி",
+    "ஏமாற்ற",
+    "पैसा",
+    "ठगी",
+    "धोखा"
+   ],
+   "steps": {
+    "en": [
+     "Call 1930 now. Do not wait.",
+     "Call your bank. Ask them to block your card, UPI or account.",
+     "Keep screenshots, messages and the transaction number.",
+     "Write a complaint on cybercrime.gov.in."
+    ],
+    "ta": [
+     "உடனே 1930 ஐ அழையுங்கள். தாமதிக்க வேண்டாம்.",
+     "உங்கள் வங்கியை அழைத்து கார்டு, UPI அல்லது கணக்கை முடக்கச் சொல்லுங்கள்.",
+     "ஸ்கிரீன்ஷாட், மெசேஜ், பரிவர்த்தனை எண்ணை வைத்திருங்கள்.",
+     "cybercrime.gov.in இல் புகார் பதிவு செய்யுங்கள்."
+    ],
+    "hi": [
+     "तुरंत 1930 पर कॉल करें। देर न करें।",
+     "अपने बैंक को कॉल करके कार्ड, UPI या खाता बंद करवाएं।",
+     "स्क्रीनशॉट, मैसेज और ट्रांज़ैक्शन नंबर संभालकर रखें।",
+     "cybercrime.gov.in पर शिकायत दर्ज करें।"
+    ]
+   },
+   "what_to_say": {
+    "en": "I lost money in an online fraud. Amount is ___, date and time ___, my bank is ___, transaction number ___.",
+    "ta": "ஆன்லைன் மோசடியில் பணம் இழந்தேன். தொகை ___, தேதி, நேரம் ___, வங்கி ___, பரிவர்த்தனை எண் ___.",
+    "hi": "ऑनलाइन ठगी में मेरा पैसा गया है। रकम ___, तारीख और समय ___, बैंक ___, ट्रांज़ैक्शन नंबर ___।"
+   },
+   "call": [
+    "1930"
+   ],
+   "links": [
+    "https://cybercrime.gov.in"
+   ]
+  },
+  {
+   "id": "cyber_harass",
+   "title": {
+    "en": "Fake account, threats or photo misuse online",
+    "ta": "போலி கணக்கு, மிரட்டல், புகைப்படம் தவறாகப் பயன்படுத்துதல்",
+    "hi": "फ़र्ज़ी अकाउंट, धमकी या फोटो का गलत इस्तेमाल"
+   },
+   "keywords": [
+    "fake account",
+    "hack",
+    "threat",
+    "photo",
+    "blackmail",
+    "போலி",
+    "மிரட்ட",
+    "ஹேக்",
+    "फ़र्ज़ी",
+    "धमकी",
+    "हैक"
+   ],
+   "steps": {
+    "en": [
+     "Do not pay. Stop replying.",
+     "Take screenshots before you block.",
+     "Report on cybercrime.gov.in or call 1930.",
+     "Tell a person you trust."
+    ],
+    "ta": [
+     "பணம் கொடுக்காதீர்கள். பதில் அனுப்புவதை நிறுத்துங்கள்.",
+     "பிளாக் செய்வதற்கு முன் ஸ்கிரீன்ஷாட் எடுங்கள்.",
+     "cybercrime.gov.in இல் புகார் செய்யுங்கள் அல்லது 1930 ஐ அழையுங்கள்.",
+     "நீங்கள் நம்பும் ஒருவரிடம் சொல்லுங்கள்."
+    ],
+    "hi": [
+     "पैसे न दें। जवाब देना बंद करें।",
+     "ब्लॉक करने से पहले स्क्रीनशॉट लें।",
+     "cybercrime.gov.in पर रिपोर्ट करें या 1930 पर कॉल करें।",
+     "किसी भरोसेमंद व्यक्ति को बताएं।"
+    ]
+   },
+   "what_to_say": {
+    "en": "Someone is troubling me online. The account name is ___ and I have screenshots.",
+    "ta": "ஒருவர் ஆன்லைனில் தொந்தரவு செய்கிறார். கணக்குப் பெயர் ___. ஸ்கிரீன்ஷாட் உள்ளது.",
+    "hi": "कोई मुझे ऑनलाइन परेशान कर रहा है। अकाउंट का नाम ___ है, मेरे पास स्क्रीनशॉट हैं।"
+   },
+   "call": [
+    "1930"
+   ],
+   "links": [
+    "https://cybercrime.gov.in"
+   ]
+  },
+  {
+   "id": "lost_phone",
+   "title": {
+    "en": "Lost or stolen mobile",
+    "ta": "மொபைல் தொலைந்தது அல்லது திருடப்பட்டது",
+    "hi": "मोबाइल खो गया या चोरी हुआ"
+   },
+   "keywords": [
+    "lost phone",
+    "stolen",
+    "mobile",
+    "imei",
+    "தொலைந்த",
+    "திருட",
+    "खो गया",
+    "चोरी"
+   ],
+   "steps": {
+    "en": [
+     "Ask your SIM company to block the SIM.",
+     "Give a police complaint and keep the copy.",
+     "Block the phone on sancharsaathi.gov.in using its IMEI number."
+    ],
+    "ta": [
+     "சிம் நிறுவனத்திடம் சிம்மை முடக்கச் சொல்லுங்கள்.",
+     "காவல் நிலையத்தில் புகார் கொடுத்து நகலை வைத்திருங்கள்.",
+     "IMEI எண் கொண்டு sancharsaathi.gov.in இல் போனை முடக்குங்கள்."
+    ],
+    "hi": [
+     "सिम कंपनी से सिम बंद करवाएं।",
+     "पुलिस में शिकायत दें और उसकी कॉपी रखें।",
+     "IMEI नंबर से sancharsaathi.gov.in पर फोन ब्लॉक करें।"
+    ]
+   },
+   "what_to_say": {
+    "en": "My phone is lost. Model ___, IMEI ___, lost at ___ on ___.",
+    "ta": "என் போன் தொலைந்தது. மாடல் ___, IMEI ___, இடம் ___, தேதி ___.",
+    "hi": "मेरा फोन खो गया है। मॉडल ___, IMEI ___, जगह ___, तारीख ___।"
+   },
+   "call": [],
+   "links": [
+    "https://sancharsaathi.gov.in"
+   ]
+  },
+  {
+   "id": "emergency",
+   "title": {
+    "en": "Danger, accident or fire",
+    "ta": "ஆபத்து, விபத்து அல்லது தீ",
+    "hi": "खतरा, दुर्घटना या आग"
+   },
+   "keywords": [
+    "accident",
+    "fire",
+    "danger",
+    "ambulance",
+    "police",
+    "விபத்து",
+    "தீ",
+    "ஆபத்து",
+    "दुर्घटना",
+    "आग",
+    "खतरा"
+   ],
+   "steps": {
+    "en": [
+     "Go to a safe place.",
+     "Call 112. For an ambulance you can also call 108.",
+     "Say where you are first."
+    ],
+    "ta": [
+     "பாதுகாப்பான இடத்துக்குச் செல்லுங்கள்.",
+     "112 ஐ அழையுங்கள். ஆம்புலன்ஸுக்கு 108 ஐயும் அழைக்கலாம்.",
+     "நீங்கள் இருக்கும் இடத்தை முதலில் சொல்லுங்கள்."
+    ],
+    "hi": [
+     "सुरक्षित जगह पर जाएं।",
+     "112 पर कॉल करें। एम्बुलेंस के लिए 108 भी लगा सकते हैं।",
+     "सबसे पहले अपनी जगह बताएं।"
+    ]
+   },
+   "what_to_say": {
+    "en": "I am at ___. There is ___. ___ people are hurt.",
+    "ta": "நான் ___ இல் இருக்கிறேன். ___ நடந்துள்ளது. ___ பேருக்கு காயம்.",
+    "hi": "मैं ___ पर हूँ। यहाँ ___ हुआ है। ___ लोग घायल हैं।"
+   },
+   "call": [
+    "112",
+    "108"
+   ],
+   "links": []
+  },
+  {
+   "id": "women",
+   "title": {
+    "en": "A woman needs help",
+    "ta": "பெண்ணுக்கு உதவி தேவை",
+    "hi": "महिला को मदद चाहिए"
+   },
+   "keywords": [
+    "women",
+    "harassment",
+    "violence",
+    "பெண்",
+    "தொல்லை",
+    "வன்முறை",
+    "महिला",
+    "हिंसा",
+    "परेशान"
+   ],
+   "steps": {
+    "en": [
+     "If in danger now, call 112.",
+     "For help and advice, call 181."
+    ],
+    "ta": [
+     "உடனடி ஆபத்து என்றால் 112 ஐ அழையுங்கள்.",
+     "உதவி, ஆலோசனைக்கு 181 ஐ அழையுங்கள்."
+    ],
+    "hi": [
+     "अभी खतरा हो तो 112 पर कॉल करें।",
+     "मदद और सलाह के लिए 181 पर कॉल करें।"
+    ]
+   },
+   "what_to_say": {
+    "en": "I need help. I am at ___.",
+    "ta": "எனக்கு உதவி வேண்டும். நான் ___ இல் இருக்கிறேன்.",
+    "hi": "मुझे मदद चाहिए। मैं ___ पर हूँ।"
+   },
+   "call": [
+    "112",
+    "181"
+   ],
+   "links": []
+  },
+  {
+   "id": "child",
+   "title": {
+    "en": "A child needs help",
+    "ta": "குழந்தைக்கு உதவி தேவை",
+    "hi": "बच्चे को मदद चाहिए"
+   },
+   "keywords": [
+    "child",
+    "missing",
+    "abuse",
+    "குழந்தை",
+    "காணவில்லை",
+    "बच्चा",
+    "लापता"
+   ],
+   "steps": {
+    "en": [
+     "If in danger now, call 112.",
+     "Call 1098, the child helpline."
+    ],
+    "ta": [
+     "உடனடி ஆபத்து என்றால் 112 ஐ அழையுங்கள்.",
+     "குழந்தைகள் உதவி எண் 1098 ஐ அழையுங்கள்."
+    ],
+    "hi": [
+     "अभी खतरा हो तो 112 पर कॉल करें।",
+     "चाइल्ड हेल्पलाइन 1098 पर कॉल करें।"
+    ]
+   },
+   "what_to_say": {
+    "en": "A child needs help at ___.",
+    "ta": "___ இல் ஒரு குழந்தைக்கு உதவி தேவை.",
+    "hi": "___ पर एक बच्चे को मदद चाहिए।"
+   },
+   "call": [
+    "1098",
+    "112"
+   ],
+   "links": []
+  },
+  {
+   "id": "elder",
+   "title": {
+    "en": "Help for senior citizens",
+    "ta": "முதியோர் உதவி",
+    "hi": "बुज़ुर्गों के लिए मदद"
+   },
+   "keywords": [
+    "old age",
+    "senior",
+    "elder",
+    "முதியோர்",
+    "வயதான",
+    "बुज़ुर्ग",
+    "वरिष्ठ"
+   ],
+   "steps": {
+    "en": [
+     "Call 14567, the senior citizen helpline."
+    ],
+    "ta": [
+     "முதியோர் உதவி எண் 14567 ஐ அழையுங்கள்."
+    ],
+    "hi": [
+     "वरिष्ठ नागरिक हेल्पलाइन 14567 पर कॉल करें।"
+    ]
+   },
+   "what_to_say": {
+    "en": "I am a senior citizen, or I am calling for one. The problem is ___.",
+    "ta": "நான் ஒரு முதியவர், அல்லது முதியவருக்காக அழைக்கிறேன். பிரச்சனை ___.",
+    "hi": "मैं वरिष्ठ नागरिक हूँ, या उनके लिए कॉल कर रहा हूँ। समस्या ___ है।"
+   },
+   "call": [
+    "14567"
+   ],
+   "links": []
+  },
+  {
+   "id": "stress",
+   "title": {
+    "en": "Feeling very stressed or sad",
+    "ta": "மிகுந்த மன அழுத்தம் அல்லது சோகம்",
+    "hi": "बहुत तनाव या उदासी"
+   },
+   "keywords": [
+    "stress",
+    "sad",
+    "depressed",
+    "exam fear",
+    "suicide",
+    "want to die",
+    "மன அழுத்தம்",
+    "சோகம்",
+    "தற்கொலை",
+    "तनाव",
+    "उदास",
+    "आत्महत्या"
+   ],
+   "steps": {
+    "en": [
+     "You do not have to handle this alone. Call 14416 (Tele-MANAS).",
+     "Tell someone near you now.",
+     "If your life is in danger, call 112."
+    ],
+    "ta": [
+     "இதை தனியாக சமாளிக்க வேண்டாம். 14416 (Tele-MANAS) ஐ அழையுங்கள்.",
+     "அருகில் உள்ள ஒருவரிடம் இப்போதே சொல்லுங்கள்.",
+     "உயிருக்கு ஆபத்து என்றால் 112 ஐ அழையுங்கள்."
+    ],
+    "hi": [
+     "आपको अकेले नहीं झेलना है। 14416 (Tele-MANAS) पर कॉल करें।",
+     "पास के किसी व्यक्ति को अभी बताएं।",
+     "जान को खतरा हो तो 112 पर कॉल करें।"
+    ]
+   },
+   "what_to_say": {
+    "en": "I am not feeling okay and I need to talk.",
+    "ta": "எனக்கு மனம் சரியில்லை. பேச வேண்டும்.",
+    "hi": "मुझे ठीक महसूस नहीं हो रहा। मुझे बात करनी है।"
+   },
+   "call": [
+    "14416",
+    "112"
+   ],
+   "links": []
+  },
+  {
+   "id": "consumer",
+   "title": {
+    "en": "Bad product, no refund or online shopping problem",
+    "ta": "தரமற்ற பொருள், பணம் திரும்ப வராதது",
+    "hi": "खराब सामान या रिफंड न मिलना"
+   },
+   "keywords": [
+    "refund",
+    "product",
+    "shop",
+    "order",
+    "பொருள்",
+    "ரீஃபண்ட்",
+    "सामान",
+    "रिफंड"
+   ],
+   "steps": {
+    "en": [
+     "First complain to the shop or company.",
+     "Keep the bill and photos.",
+     "If not solved, call 1915 (8 am to 8 pm)."
+    ],
+    "ta": [
+     "முதலில் கடை அல்லது நிறுவனத்திடம் புகார் செய்யுங்கள்.",
+     "பில், புகைப்படங்களை வைத்திருங்கள்.",
+     "தீரவில்லை என்றால் 1915 ஐ அழையுங்கள் (காலை 8 - இரவு 8)."
+    ],
+    "hi": [
+     "पहले दुकान या कंपनी से शिकायत करें।",
+     "बिल और फोटो रखें।",
+     "हल न हो तो 1915 पर कॉल करें (सुबह 8 से रात 8)।"
+    ]
+   },
+   "what_to_say": {
+    "en": "I bought ___ from ___ on ___. The problem is ___.",
+    "ta": "___ அன்று ___ இடம் ___ வாங்கினேன். பிரச்சனை ___.",
+    "hi": "मैंने ___ को ___ से ___ खरीदा। समस्या ___ है।"
+   },
+   "call": [
+    "1915"
+   ],
+   "links": [
+    "https://consumerhelpline.gov.in"
+   ]
+  },
+  {
+   "id": "tn_govt",
+   "title": {
+    "en": "Problem with a Tamil Nadu government service",
+    "ta": "தமிழ்நாடு அரசு சேவையில் பிரச்சனை",
+    "hi": "तमिलनाडु सरकारी सेवा में समस्या"
+   },
+   "keywords": [
+    "ration",
+    "pension",
+    "road",
+    "water",
+    "certificate",
+    "scheme",
+    "ரேஷன்",
+    "ஓய்வூதிய",
+    "சாலை",
+    "தண்ணீர்",
+    "சான்றிதழ்",
+    "राशन",
+    "पेंशन",
+    "पानी"
+   ],
+   "steps": {
+    "en": [
+     "Call 1100, the CM Helpline, or use cmhelpline.tnega.org.",
+     "Note the complaint number."
+    ],
+    "ta": [
+     "முதலமைச்சர் உதவி எண் 1100 ஐ அழையுங்கள் அல்லது cmhelpline.tnega.org பயன்படுத்துங்கள்.",
+     "புகார் எண்ணைக் குறித்துக்கொள்ளுங்கள்."
+    ],
+    "hi": [
+     "CM हेल्पलाइन 1100 पर कॉल करें या cmhelpline.tnega.org खोलें।",
+     "शिकायत नंबर लिख लें।"
+    ]
+   },
+   "what_to_say": {
+    "en": "I am from ___ district. My problem is ___.",
+    "ta": "நான் ___ மாவட்டம். என் பிரச்சனை ___.",
+    "hi": "मैं ___ ज़िले से हूँ। मेरी समस्या ___ है।"
+   },
+   "call": [
+    "1100"
+   ],
+   "links": [
+    "https://cmhelpline.tnega.org"
+   ]
+  }
+ ]
+}
