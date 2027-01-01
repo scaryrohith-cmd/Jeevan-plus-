@@ -422,6 +422,34 @@ var n=document.querySelectorAll('#er .li').length;
 aiSay(Y('Done. I filled the Scheme Finder for you and found '+n+' schemes that may suit you. They are on your screen. Tap a scheme to open its official site. This is only a guide, so please confirm eligibility on the official site.',
 'முடிந்தது. திட்ட தேடலை உங்களுக்காக நிரப்பினேன்; உங்களுக்குப் பொருந்தக்கூடிய '+n+' திட்டங்கள் கிடைத்தன. அவை உங்கள் திரையில் உள்ளன. ஒரு திட்டத்தைத் தட்டினால் அதன் அதிகாரப்பூர்வ தளம் திறக்கும். இது வழிகாட்டி மட்டுமே; தகுதியை அதிகாரப்பூர்வ தளத்தில் உறுதிசெய்யுங்கள்.',
 'हो गया। मैंने आपके लिए योजना खोज भर दी और '+n+' योजनाएँ मिलीं जो आपके लिए ठीक हो सकती हैं। वे स्क्रीन पर हैं। किसी योजना पर टैप करने से उसकी आधिकारिक साइट खुलेगी। यह सिर्फ़ मार्गदर्शन है, पात्रता आधिकारिक साइट पर जाँच लीजिए।'),null,voice)},180)}
+/* ---------- knowledge.json: problem help for Jeeva ---------- */
+var KB=[],KBS=[],kbLast=null;
+fetch('knowledge.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(j){KB=j.problems||[];KBS=j.schemes||[]}).catch(function(){});
+/* entries are in priority order; "a+b" means both words must be present */
+function aiKbFind(s){for(var i=0;i<KB.length;i++){var k=KB[i].keywords||[];for(var n=0;n<k.length;n++){if(k[n].split('+').every(function(w){return has(s,[aiNorm(w)])}))return KB[i]}}return null}
+function aiKbAnswer(p,voice){var l=p.title[S.lang]?S.lang:'en';
+var text=p.title[l]+'. '+p.steps[l].map(function(x,i){return (i+1)+'. '+x}).join(' ')+' '+Y('What to say: ','என்ன சொல்ல வேண்டும்: ','क्या कहें: ')+'“'+p.what_to_say[l]+'”';
+var chips=(p.call||[]).map(function(n){return{label:n,tel:n}}).concat((p.links||[]).map(function(u){return{label:u.replace('https://',''),url:u}}));
+aiSay(text,chips,voice)}
+/* scheme details: what / who / documents / how to apply */
+var KBQ={apply:['apply','application','fill','form','register','registration','how to join','how to get','how to open','விண்ணப்ப','நிரப்ப','பதிவு','சேர்வது','எப்படி பெற','आवेदन','अप्लाई','भरें','भरना','पंजीकरण','कैसे मिल','कैसे खोल','कैसे जुड़'],
+docs:['document*','papers','proof','ஆவண','சான்றிதழ்','दस्तावेज़','दस्तावेज','कागज़','कागज'],
+who:['eligib*','who can','qualify','age limit','can i get','யார்','தகுதி','पात्र','कौन','योग्य'],
+what:['what','about','benefit','details','explain','tell me','என்ன','பற்றி','பத்தி','பயன்','विवरण','क्या','बारे','फायदा','लाभ'],
+link:['link','website','site','லிங்க்','இணையதள','लिंक','वेबसाइट']};
+function aiKbScheme(s){var p=null;for(var i=0;i<KBS.length&&!p;i++){if(KBS[i].aliases.some(function(a){return has(s,[aiNorm(a)])}))p=KBS[i]}
+var asked=Object.keys(KBQ).filter(function(k){return has(s,KBQ[k].map(aiNorm))});
+if(!p){/* follow-up such as "who can get it" */
+if(!(kbLast&&s.split(' ').length<=7&&asked.some(function(k){return k==='docs'||k==='who'||k==='apply'})&&!aiSchemeFind(s).length&&!has(s,['job','exam','upsc','ssc','tnpsc','neet','jee','bank','complain','வேலை','தேர்வு','नौकरी','परीक्षा'])))return null;p=kbLast}
+return{p:p,asked:asked}}
+function aiKbSchemeAnswer(m,voice){var p=m.p,l=S.lang==='ta'||S.lang==='hi'?S.lang:'en';kbLast=p;
+var keys=m.asked.filter(function(k){return k!=='link'});
+if(keys.indexOf('docs')>=0||keys.indexOf('who')>=0||keys.indexOf('apply')>=0)keys=keys.filter(function(k){return k!=='what'});
+if(!keys.length)keys=m.asked.length?['what']:['what','who','docs','apply'];
+var head={what:Y('About: ','திட்டம்: ','योजना: '),who:Y('Who can get it: ','யார் பெறலாம்: ','कौन ले सकता है: '),docs:Y('Documents: ','ஆவணங்கள்: ','दस्तावेज़: '),apply:Y('How to apply: ','விண்ணப்பிக்கும் முறை: ','आवेदन कैसे करें: ')};
+var text=p.name+'. '+['what','who','docs','apply'].filter(function(k){return keys.indexOf(k)>=0}).map(function(k){return head[k]+p[k][l]}).join(' ')+' '+Y('Please confirm on the official site.','அதிகாரப்பூர்வ தளத்தில் உறுதிசெய்யவும்.','आधिकारिक साइट पर पुष्टि करें।');
+var chips=(p.call||[]).map(function(n){return{label:n,tel:n}});chips.push({label:p.url.replace('https://',''),url:p.url});
+aiSay(text,chips,voice)}
 /* ---------- the brain ---------- */
 function aiHandleLocal(raw,voice,echo){
 raw=String(raw||'').trim();if(!raw)return;
@@ -459,6 +487,8 @@ if(has(s,W.add)&&has(s,W.task)){var tk=strip(rawClean);if(!tk){aiCtx={ask:'task'
 if(has(s,W.add)&&has(s,W.note)){var nt=strip(rawClean);if(!nt){aiCtx={ask:'note'};return aiSay(Y('Sure. What should I write in the note?','சரி. குறிப்பில் என்ன எழுத வேண்டும்?','ज़रूर। नोट में क्या लिखूँ?'),null,voice)}return aiAddNote(nt,voice)}
 /* delete data: never do it for the user */
 if(has(s,W.wipe)){aiNav('set');return aiSay(Y('I will not delete anything for you. I opened Settings. Tap “Delete all my data” there if you are sure.','நான் எதையும் உங்களுக்காக அழிக்க மாட்டேன். அமைப்புகளைத் திறந்துள்ளேன். உறுதியாக இருந்தால் அங்கே “என் தரவை அழி” என்பதைத் தட்டுங்கள்.','मैं आपके लिए कुछ भी नहीं मिटाऊँगा। मैंने सेटिंग्स खोल दी हैं। पक्का हो तो वहाँ “मेरा डेटा मिटाएँ” दबाइए।'),null,voice)}
+var kp=aiKbFind(s);if(kp){aiCtx=null;return aiKbAnswer(kp,voice)}
+var ks=aiKbScheme(s);if(ks){aiCtx=null;return aiKbSchemeAnswer(ks,voice)}
 /* what's new */
 if(has(s,W.neww)){var d=DATA.updated||'';var lines=WHATSNEW.map(function(w,i){return (i+1)+'. '+Y(w[0],w[1],w[2])}).join(' ');
 return aiSay(Y('Here is what is new: '+lines+' Scheme data was last updated on '+d+'. Emergency and bank information was checked on '+INFO_DATE+'.','புதியவை: '+lines+' திட்டத் தரவு கடைசியாக '+d+' அன்று புதுப்பிக்கப்பட்டது. அவசர எண்கள் மற்றும் வங்கித் தகவல் '+INFO_DATE+' அன்று சரிபார்க்கப்பட்டது.','नया क्या है: '+lines+' योजना डेटा आख़िरी बार '+d+' को अपडेट हुआ। आपातकालीन और बैंक जानकारी '+INFO_DATE+' को जाँची गई।'),[aiPageChip('gov')],voice)}
@@ -594,7 +624,7 @@ later.forEach(function(f,i){setTimeout(f,60+i*30)})}
 function aiLinkLabel(id){if(id==='M')return 'MyScheme';if(id[0]==='G')return GUIDES[+id.slice(1)].label;if(id[0]==='B')return BLINKS[+id.slice(1)][1];var n=+id.slice(1),k=0,nm='';allSch().forEach(function(x){if(k===n)nm=x.n;k++});return nm||Y('Official site','அதிகாரப்பூர்வ தளம்','आधिकारिक साइट')}
 function aiWeatherGo(c){aiNav('weather');setTimeout(function(){if($('wc')){$('wc').value=c;getWeather()}},180)}
 function aiHandle(raw,voice){raw=String(raw||'').trim().slice(0,400);if(!raw)return;var s=aiNorm(raw);
-if(aiCtx||(has(s,W.stop)&&s.split(' ').length<=3)||!aiOnlineReady())return aiHandleLocal(raw,voice,true);
+if(aiCtx||(has(s,W.stop)&&s.split(' ').length<=3)||aiKbFind(s)||aiKbScheme(s)||!aiOnlineReady())return aiHandleLocal(raw,voice,true);
 aiLog.push(['me',raw]);aiBubble('me',raw);aiOnline(raw,voice)}
 /* ---------- private on-device "brain": understands questions by meaning-like matching (no server, no Google) ---------- */
 var FAQ=[
