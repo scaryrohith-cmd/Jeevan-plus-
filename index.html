@@ -819,5 +819,55 @@ aiUi()}
 
 delete S.exp;delete S.budget;save();
 window.addEventListener('hashchange',draw);draw();
+/* ---------- first-time setup and voice guide ---------- */
+(function(){
+var CODE={ta:'ta-IN',en:'en-IN',hi:'hi-IN'},run=0,idle,keep;
+var TXT={
+ta:{name:'தமிழ்',pick:'உங்கள் மொழி தமிழ் என்றால், தமிழ் என்பதைத் தொடுங்கள்.',read:'எனக்குப் படிக்கத் தெரியும்',help:'பேசி உதவுங்கள்',sread:'உங்களுக்கு நன்றாகப் படிக்கத் தெரிந்தால், இந்தப் பொத்தானைத் தொடுங்கள்.',shelp:'படிக்கத் தெரியாவிட்டால், அல்லது நான் பேசி உதவ வேண்டும் என்றால், இந்தப் பொத்தானைத் தொடுங்கள்.',mic:'இந்தச் செயலியில் எதைப் பற்றி விவரம் வேண்டுமானாலும், மைக் பொத்தானைத் தொட்டுக் கேளுங்கள்.',hello:'நான் ஜீவா. உங்களுடன் இருந்து உதவுகிறேன். உங்களுக்கு என்ன வேண்டும்? கீழே உள்ள மைக் பொத்தானைத் தொட்டுச் சொல்லுங்கள்.',idle:'உதவி வேண்டுமா? மைக் பொத்தானைத் தொட்டு என்னிடம் கேளுங்கள்.',tapped:'நீங்கள் தொட்டது: ',field:'இங்கே உங்கள் விவரத்தை நிரப்புங்கள்: ',here:'நீங்கள் இப்போது இருக்கும் பகுதி: ',ask:'என்னிடம் கேளுங்கள்',hear:'ஒலி கேட்க இங்கே தொடுங்கள்'},
+en:{name:'English',pick:'If your language is English, touch English.',read:'I can read',help:'Help me by voice',sread:'If you can read well, touch this button.',shelp:'If you cannot read, or you want me to help by speaking, touch this button.',mic:'If you need details about anything in this app, touch the mic button and ask.',hello:'I am Jeeva. I will stay with you and help. What do you need? Touch the mic button below and tell me.',idle:'Do you need help? Touch the mic button and ask me.',tapped:'You touched: ',field:'Fill in this box: ',here:'You are now in: ',ask:'Ask me',hear:'Touch here to hear'},
+hi:{name:'हिन्दी',pick:'अगर आपकी भाषा हिन्दी है, तो हिन्दी को छुएँ।',read:'मैं पढ़ सकता हूँ',help:'बोलकर मदद करें',sread:'अगर आप अच्छी तरह पढ़ सकते हैं, तो यह बटन छुएँ।',shelp:'अगर आप पढ़ नहीं सकते, या चाहते हैं कि मैं बोलकर मदद करूँ, तो यह बटन छुएँ।',mic:'इस ऐप की किसी भी चीज़ के बारे में जानना हो, तो माइक बटन छूकर पूछें।',hello:'मैं जीवा हूँ। मैं आपके साथ रहकर मदद करूँगी। आपको क्या चाहिए? नीचे माइक बटन छूकर बताइए।',idle:'मदद चाहिए? माइक बटन छूकर मुझसे पूछें।',tapped:'आपने छुआ: ',field:'यहाँ अपनी जानकारी भरें: ',here:'अब आप यहाँ हैं: ',ask:'मुझसे पूछें',hear:'सुनने के लिए यहाँ छुएँ'}};
+var css=document.createElement('style');css.textContent='#main{padding-bottom:180px!important}#ob{position:fixed;inset:0;z-index:9999;background:#0B1120;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;overflow:auto}#ob button{width:100%;max-width:380px;min-height:84px;font-size:28px;font-weight:700;border-radius:18px;border:3px solid #334155;background:#1E293B;color:#fff;font-family:inherit}#ob button.glow{border-color:#FACC15;box-shadow:0 0 12px 6px #FACC15;transform:scale(1.04)}#ob #obh{min-height:56px;font-size:20px;background:#2563EB}.obglow{box-shadow:0 0 12px 8px #FACC15!important}#glang{position:fixed;right:16px;bottom:170px;z-index:60;width:48px;height:48px;border-radius:50%;font-size:22px;border:1px solid #64748B;background:#1E293B;color:#fff}#gask{position:fixed;left:16px;bottom:90px;z-index:60;min-height:64px;padding:0 22px;border-radius:32px;border:3px solid #FACC15;background:#2563EB;color:#fff;font-size:20px;font-weight:700}';document.head.appendChild(css);
+/* speak one sentence; always calls done, even if the phone has no such voice */
+function say(text,l,done){var over=false,tm;function end(){if(over)return;over=true;clearTimeout(tm);done&&done()}
+tm=setTimeout(end,Math.max(2500,text.length*130));
+if(!window.speechSynthesis||S.aiMute)return;
+var u=new SpeechSynthesisUtterance(text);u.lang=CODE[l];u.rate=0.9;
+var v=speechSynthesis.getVoices().filter(function(x){return x.lang.toLowerCase().indexOf(l)===0})[0];if(v)u.voice=v;
+u.onend=end;keep=u;speechSynthesis.speak(u)}
+function stop(){run++;if(window.speechSynthesis)speechSynthesis.cancel()}
+/* speak the lines one after another, glowing the matching button */
+function tour(items){stop();var me=run;(function next(i){if(me!==run)return;var els=document.querySelectorAll('#ob button');els.forEach(function(b){b.classList.remove('glow')});
+var it=items[i];if(!it)return;if(it[2])it[2].classList.add('glow');say(it[0],it[1],function(){next(i+1)})})(0)}
+function screen(){var o=$('ob');if(!o){o=document.createElement('div');o.id='ob';o.setAttribute('role','dialog');document.body.appendChild(o)}o.innerHTML='';return o}
+function btn(o,label,fn,id){var b=document.createElement('button');b.type='button';b.textContent=label;if(id)b.id=id;b.onclick=fn;o.appendChild(b);return b}
+function pickLang(){clearTimeout(idle);var o=screen(),items=[];
+btn(o,'🔊 தொடுங்கள் · Tap · छुएँ',function(){tour(items)},'obh');
+['ta','en','hi'].forEach(function(l){var b=btn(o,TXT[l].name,function(){stop();S.lang=l;save();draw();pickMode()});b.lang=l;items.push([TXT[l].pick,l,b])});
+tour(items)}
+function pickMode(){var l=S.lang,x=TXT[l],o=screen(),items=[];
+btn(o,'🔊 '+x.hear,function(){tour(items)},'obh');
+items.push([x.sread,l,btn(o,'📖 '+x.read,function(){finish('read')})]);
+items.push([x.shelp,l,btn(o,'🗣️ '+x.help,function(){finish('help')})]);
+tour(items)}
+function finish(mode){stop();S.mode=mode;save();$('ob').remove();location.hash='home';draw();extras();
+var x=TXT[S.lang];
+if(mode==='read'){var f=$('aif');f.classList.add('obglow');setTimeout(function(){f.classList.remove('obglow')},9000);toast(x.mic);say(x.mic,S.lang)}
+else{say(x.hello,S.lang);wait()}}
+function extras(){var g=$('glang');if(!g){g=document.createElement('button');g.id='glang';g.type='button';g.textContent='🌐';g.setAttribute('aria-label','Language / மொழி / भाषा');g.onclick=pickLang;document.body.appendChild(g)}
+var a=$('gask');if(S.mode!=='help'){a&&a.remove();return}
+if(!a){a=document.createElement('button');a.id='gask';a.type='button';a.onclick=function(){stop();aiOpen();aiStartRec(false)};document.body.appendChild(a)}
+a.textContent='🎤 '+TXT[S.lang].ask}
+function free(){return S.mode==='help'&&!$('ob')&&!aiListening&&!aiSpeaking&&$('aip').hidden&&!document.hidden}
+function wait(){clearTimeout(idle);idle=setTimeout(function(){if(free())say(TXT[S.lang].idle,S.lang)},30000)}
+/* guided mode: say what was touched; the tap itself still works normally */
+document.addEventListener('click',function(e){if(S.mode!=='help'||$('ob'))return;wait();
+var el=e.target.closest('a,button,select,input,textarea');if(!el||el.closest('#ai')||el.id==='gask'||el.id==='glang'||el.getAttribute('onclick')==='speak()')return;
+var field=/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName),lab=(field?((el.labels&&el.labels[0]&&el.labels[0].firstChild&&el.labels[0].firstChild.textContent)||el.getAttribute('aria-label')||el.placeholder):(el.getAttribute('aria-label')||el.innerText))||'';
+lab=lab.replace(/\s+/g,' ').trim().slice(0,80);if(!lab)return;stop();say((field?TXT[S.lang].field:TXT[S.lang].tapped)+lab,S.lang)},true);
+window.addEventListener('hashchange',function(){if(S.mode!=='help'||$('ob')||location.hash==='#home')return;wait();setTimeout(function(){if(!free())return;var h=$('main').querySelector('h1,h2');if(h){stop();say(TXT[S.lang].here+h.innerText,S.lang)}},700)});
+/* in guided mode every Jeeva answer is also spoken */
+var plain=aiSay;aiSay=function(text,chips,voice){plain(text,chips,voice||S.mode==='help')};
+if(TXT[S.lang]&&S.mode){extras();wait()}else pickLang();
+})();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
