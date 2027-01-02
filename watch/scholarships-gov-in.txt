@@ -38,7 +38,6 @@ Grievance Redressal Officers
 Public
 Dashboard
 Find Institutes
-List of Applicants Processed for Scholarships
 Nodal
 Officers (Scheme-wise)
 Nodal Officers (District-wise
@@ -94,10 +93,10 @@ Officers
 Public
 Fellowship
 Announcements
-The PM-USP – Central Sector Scheme Of Scholarship For College And University Students (CSSS) scheme is now open for fresh applications. Last date to submit applications by student is 30-11-2026.
+The PM-USP – Central Sector Scheme Of Scholarship For College And University Students (CSSS) scheme is now open for fresh applications. Last date to submit applications by student is 31-12-2026.
 The PM YASASVI Central Sector Scheme Of Top Class Education In Schools For OBC, EBC And DNT Students is now open for receiving Fresh applications. Students who do not belong to Rajasthan, Keralam and Karnataka can submit their applications. Students from these three states (Rajasthan, Keralam and Karnataka) need to wait for some time more.
 All disabled students must first login in the UDID portal and provide consent to share their UDID details and then submit application in NSP. Otherwise, they will not be able to submit their application.
-Renewal applications for the "PM-USP – Central Sector Scheme Of Scholarship For College And University Students (CSSS) (Merit Based Scheme)" and "PM USP Special Scholarship Scheme For Jammu Kashmir And Ladakh (Merit Based Scheme)" is currently open in NSP. Closing dates for student application is 31-10-2026 and closing date for institute verification is : 15-11-2026 and closing date for L2 verification is : 30/11/2026
+Renewal applications for the "PM-USP – Central Sector Scheme Of Scholarship For College And University Students (CSSS) (Merit Based Scheme)" and "PM USP Special Scholarship Scheme For Jammu Kashmir And Ladakh (Merit Based Scheme)" is currently open in NSP. Closing dates for student application is 31-12-2026 and closing date for institute verification is : 15-01-2027 and closing date for L2 verification is : 31-01-2027
 The Portal is open for Academic year 2026-27 from 1'st June 2026 onwards.
 Students may apply for one merit-based scholarship scheme and one or more welfare-based scholarship schemes from AY 2026–27, as per scheme eligibility criteria.
 NPCI has launched Bharat Aadhaar Seeding Enabler (BASE) platform to facilitate Aadhaar Seeding and De-seeding
@@ -109,7 +108,7 @@ Dear Student , if you are getting error 904 while doing face authentication, kin
 It has been observed in some cases that student’s / parent’s / legal guardian’s face authentication for generation of OTR is getting failed as they (Aadhaar Holder) have locked the biometrics for authentication in their Aadhaar. In such cases students / parents / legal guardians are advised to check their Biometric Lock / Unlock status by using mAadhaar mobile app or My Aadhaar web portal.
 Before proceeding for face authentication through NSP OTR app, kindly ensure that the Biometric Lock / Unlock status should be as “Unlocked” for authentication in Aadhaar.
 To lock or unlock the Biometric in Aadhaar, please click on the “Lock/Unlock Aadhaar” option on myAdhaar web portal(please refer to the link:
-https://uidai.gov.in/en/contact-support/have-any-question/1012-english-uk/faqs/aadhaar-online-services/aadhaar-lock-unlock.html ).
+https://myaadhaar.uidai.gov.in/lock-unlock-aadhaar/en ).
 For assistance, please watch the video .
 The Portal is open for One Time Registration(OTR) for students. Apply now
 One Time Registration (OTR) is a unique number allotted to the student
